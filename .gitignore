@@ -108,3 +108,6 @@ build/
 *.bak
 *.mdf
 *.ldf
+
+# In-progress academic year (hidden until completed)
+Nam4/
