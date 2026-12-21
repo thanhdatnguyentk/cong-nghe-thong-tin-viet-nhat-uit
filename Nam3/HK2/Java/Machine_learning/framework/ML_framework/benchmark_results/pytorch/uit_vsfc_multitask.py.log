@@ -1,0 +1,23 @@
+﻿Device: cuda
+Train=11426 Dev=1583 Test=3166
+Vocabulary size: 2504
+Epoch 1/20 | lr=0.001000 | train_loss=1.5753 (sent=0.7822 topic=0.7930) | train_sent_acc=58.73% | train_topic_acc=71.78% | dev_loss=0.1828 | dev_sent_acc=74.98% | dev_topic_acc=75.62% | epoch_time=9.367s
+Epoch 2/20 | lr=0.001000 | train_loss=1.0628 (sent=0.4545 topic=0.6082) | train_sent_acc=83.45% | train_topic_acc=77.11% | dev_loss=0.1354 | dev_sent_acc=86.92% | dev_topic_acc=75.49% | epoch_time=8.594s
+Epoch 3/20 | lr=0.001000 | train_loss=0.8277 (sent=0.3259 topic=0.5017) | train_sent_acc=89.14% | train_topic_acc=80.38% | dev_loss=0.1146 | dev_sent_acc=89.89% | dev_topic_acc=80.54% | epoch_time=8.532s
+Epoch 4/20 | lr=0.001000 | train_loss=0.6864 (sent=0.2700 topic=0.4164) | train_sent_acc=91.27% | train_topic_acc=84.73% | dev_loss=0.1031 | dev_sent_acc=89.77% | dev_topic_acc=83.77% | epoch_time=8.583s
+Epoch 5/20 | lr=0.001000 | train_loss=0.5810 (sent=0.2270 topic=0.3540) | train_sent_acc=92.74% | train_topic_acc=87.33% | dev_loss=0.1041 | dev_sent_acc=90.78% | dev_topic_acc=83.32% | epoch_time=8.921s
+Epoch 6/20 | lr=0.001000 | train_loss=0.5040 (sent=0.1948 topic=0.3092) | train_sent_acc=93.81% | train_topic_acc=89.30% | dev_loss=0.1130 | dev_sent_acc=90.40% | dev_topic_acc=85.09% | epoch_time=8.865s
+Epoch 7/20 | lr=0.001000 | train_loss=0.4278 (sent=0.1613 topic=0.2665) | train_sent_acc=94.73% | train_topic_acc=90.98% | dev_loss=0.1143 | dev_sent_acc=90.33% | dev_topic_acc=85.28% | epoch_time=9.536s
+Epoch 8/20 | lr=0.001000 | train_loss=0.3695 (sent=0.1448 topic=0.2246) | train_sent_acc=95.30% | train_topic_acc=92.90% | dev_loss=0.1131 | dev_sent_acc=89.77% | dev_topic_acc=85.53% | epoch_time=8.783s
+Epoch 9/20 | lr=0.001000 | train_loss=0.3096 (sent=0.1181 topic=0.1915) | train_sent_acc=96.23% | train_topic_acc=93.88% | dev_loss=0.1200 | dev_sent_acc=90.33% | dev_topic_acc=85.28% | epoch_time=8.682s
+Epoch 10/20 | lr=0.001000 | train_loss=0.2796 (sent=0.1083 topic=0.1713) | train_sent_acc=96.60% | train_topic_acc=94.76% | dev_loss=0.1186 | dev_sent_acc=90.78% | dev_topic_acc=85.79% | epoch_time=8.890s
+Epoch 11/20 | lr=0.001000 | train_loss=0.2401 (sent=0.0957 topic=0.1444) | train_sent_acc=97.03% | train_topic_acc=95.67% | dev_loss=0.1429 | dev_sent_acc=90.46% | dev_topic_acc=84.71% | epoch_time=9.160s
+Epoch 12/20 | lr=0.001000 | train_loss=0.2156 (sent=0.0930 topic=0.1226) | train_sent_acc=96.98% | train_topic_acc=96.55% | dev_loss=0.1246 | dev_sent_acc=89.89% | dev_topic_acc=86.67% | epoch_time=9.000s
+Epoch 13/20 | lr=0.001000 | train_loss=0.1841 (sent=0.0743 topic=0.1099) | train_sent_acc=97.75% | train_topic_acc=96.97% | dev_loss=0.1289 | dev_sent_acc=89.58% | dev_topic_acc=86.10% | epoch_time=8.927s
+Epoch 14/20 | lr=0.001000 | train_loss=0.1574 (sent=0.0620 topic=0.0954) | train_sent_acc=98.14% | train_topic_acc=97.31% | dev_loss=0.1393 | dev_sent_acc=89.83% | dev_topic_acc=84.78% | epoch_time=8.984s
+Epoch 15/20 | lr=0.001000 | train_loss=0.1487 (sent=0.0585 topic=0.0902) | train_sent_acc=98.23% | train_topic_acc=97.63% | dev_loss=0.1465 | dev_sent_acc=89.45% | dev_topic_acc=86.10% | epoch_time=9.289s
+Epoch 16/20 | lr=0.001000 | train_loss=0.1314 (sent=0.0555 topic=0.0758) | train_sent_acc=98.35% | train_topic_acc=97.92% | dev_loss=0.1459 | dev_sent_acc=89.58% | dev_topic_acc=86.10% | epoch_time=9.516s
+Epoch 17/20 | lr=0.001000 | train_loss=0.1261 (sent=0.0557 topic=0.0704) | train_sent_acc=98.37% | train_topic_acc=98.09% | dev_loss=0.1437 | dev_sent_acc=89.89% | dev_topic_acc=86.67% | epoch_time=8.754s
+Epoch 18/20 | lr=0.001000 | train_loss=0.1124 (sent=0.0516 topic=0.0609) | train_sent_acc=98.57% | train_topic_acc=98.43% | dev_loss=0.1510 | dev_sent_acc=89.13% | dev_topic_acc=86.23% | epoch_time=8.784s
+Epoch 19/20 | lr=0.001000 | train_loss=0.0898 (sent=0.0383 topic=0.0516) | train_sent_acc=99.00% | train_topic_acc=98.54% | dev_loss=0.1599 | dev_sent_acc=89.83% | dev_topic_acc=85.53% | epoch_time=9.181s
+Epoch 20/20 | lr=0.001000 | train_loss=0.0861 (sent=0.0389 topic=0.0472) | train_sent_acc=98.96% | train_topic_acc=98.84% | dev_loss=0.1510 | dev_sent_acc=90.33% | dev_topic_acc=85.66% | epoch_time=9.417s

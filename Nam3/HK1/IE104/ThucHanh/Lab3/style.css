@@ -1,0 +1,138 @@
+/* General setup */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  min-width: 1000px;
+  max-width: 1400px;
+
+  font-family: sans-serif, 
+}
+
+/* Layout */
+
+section {
+  float: left;
+  width: 50%;
+}
+
+aside {
+  float: left;
+  width: 30%;
+}
+
+nav {
+  float: left;
+  width: 20%;
+}
+
+footer {
+  clear: both;
+}
+
+header, section, aside, nav, footer {
+  padding: 20px;
+}
+
+/* header and footer */
+
+header, footer {
+  border-top: 5px solid #a66;
+  border-bottom: 5px solid #a66;
+}
+
+/* WRITE YOUR CODE BELOW HERE */
+
+@font-face {
+  font-family: serif;
+    src: url(abhaya-libre/AbhayaLibre-Regular.ttf) format('truetype');
+} /*<!-- Bai3.1: 23520261 Nguyễn Thành Đạt-->*/
+
+@font-face {
+  font-family: sans-serif;
+  src: url(lemon_milk/LEMONMILK-RegularItalic.otf) format('opentype');
+} /*<!-- Bai3.1: 23520261 Nguyễn Thành Đạt-->*/
+
+body {
+  font-family: serif;  /*<!-- Bai3.1: 23520261 Nguyễn Thành Đạt-->*/
+  font-size: 10px;  /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+  line-height: 140%; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+  letter-spacing: 1px; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+}
+
+h1, h2 {
+  font-family: sans-serif; /*<!-- Bai3.1: 23520261 Nguyễn Thành Đạt-->*/
+} 
+
+h1 {
+  font-size: 3em; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+  text-align: center; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+  letter-spacing: 2px; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+}
+
+h2 {
+  font-size: 2em; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+  letter-spacing: 1px; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+}
+
+section h2 + p {
+  text-indent: 20px; /*<!-- Bai3.2: 23520261 Nguyễn Thành Đạt-->*/
+}
+
+a:link, a:visited, a:hover, a:active {
+  color: #a66; /*<!-- Bai3.3: 23520261 Nguyễn Thành Đạt-->*/
+}
+
+a:hover, a:focus {
+   text-decoration: none; /*<!-- Bai3.3: 23520261 Nguyễn Thành Đạt-->*/
+}
+
+a:focus {
+  outline: none;  /*<!-- Bai3.3: 23520261 Nguyễn Thành Đạt-->*/
+}
+
+a:active {
+  color :aqua;
+}  /*<!-- Bai3.3: 23520261 Nguyễn Thành Đạt-->*/
+
+section > p > a {
+  background-image: url(external-link-52.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: 1em 1em;
+  padding-right: 1.5em;
+}  /*<!-- Bai3.3: 23520261 Nguyễn Thành Đạt-->*/
+
+nav > ul > li {
+  border: 1px solid #a66; /*<!-- Bai3.4: 23520261 Nguyễn Thành Đạt-->*/
+  margin-bottom: 1.4em; /*<!-- Bai3.4: 23520261 Nguyễn Thành Đạt-->*/
+
+  text-align: center; /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+  font-size: 2em; /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+  height: 2em;  /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+  width: 8em; /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+  padding-bottom: 2em;  /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+  padding-top: 1em; /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+  list-style: none; /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+  
+} 
+
+nav > ul > li > a {
+  text-decoration: none; 
+} /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+
+
+nav > ul > li:hover {
+  background-color: #a66;
+} /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+
+nav > ul > li:hover > a {
+  color: white;
+} /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/
+
+section > ol {
+  list-style-type: lower-alpha;
+} /*<!-- Bai3.5: 23520261 Nguyễn Thành Đạt-->*/

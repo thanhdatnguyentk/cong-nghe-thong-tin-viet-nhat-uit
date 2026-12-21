@@ -1,0 +1,70 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileKernelsPtx UP-TO-DATE
+> Task :core:ensureKernelsPtx NO-SOURCE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :examples:compileJava NO-SOURCE
+> Task :examples:ensureKernelsPtx NO-SOURCE
+> Task :examples:processResources NO-SOURCE
+> Task :examples:classes UP-TO-DATE
+
+> Task :examples:runTrainSentiment
+Loading Movie Review dataset...
+Total reviews: 10662
+Vocabulary size: 16517
+[GpuMemoryPool] Model params: 3,036,290. Base Memory: 46 MB. Allocating: 512 MB
+[GpuMemoryPool] Initialized with 512 MB
+[CUDAOps] Loaded PTX kernels from: D:\My\University\Nam3\HK2\Java\Machine_learning\framework\ML_framework\examples\..\bin\kernels.ptx
+[CUDAOps] Resolving PTX function symbols...
+[CUDAOps] PTX function resolution complete.
+[CUDAOps] Creating CUDA streams...
+[CUDAOps] Binding streams to cuBLAS/cuDNN handles...
+[CUDAOps] CUDA initialization complete.
+
+Training on 8529 samples...
+[DashboardServer] Started at http://localhost:7070 [Task: generic]
+  Batch 100/534 - loss: 0.7245
+  Batch 200/534 - loss: 0.6970
+  Batch 300/534 - loss: 0.6997
+  Batch 400/534 - loss: 0.6590
+  Batch 500/534 - loss: 0.7894
+Epoch 1/10 - loss: 0.6999 - train_acc: 53.02% - test_acc: 61.98%
+  Batch 100/534 - loss: 0.5072
+  Batch 200/534 - loss: 0.6927
+  Batch 300/534 - loss: 0.4765
+  Batch 400/534 - loss: 0.8607
+  Batch 500/534 - loss: 0.3614
+Epoch 2/10 - loss: 0.4783 - train_acc: 76.34% - test_acc: 70.79%
+  Batch 100/534 - loss: 0.4153
+  Batch 200/534 - loss: 0.1983
+  Batch 300/534 - loss: 0.2261
+  Batch 400/534 - loss: 0.7645
+  Batch 500/534 - loss: 0.0110
+Epoch 3/10 - loss: 0.1890 - train_acc: 92.95% - test_acc: 70.37%
+  Batch 100/534 - loss: 0.2403
+  Batch 200/534 - loss: 0.0248
+  Batch 300/534 - loss: 0.0927
+  Batch 400/534 - loss: 0.2666
+  Batch 500/534 - loss: 0.0654
+Epoch 4/10 - loss: 0.0901 - train_acc: 97.00% - test_acc: 72.01%
+  Batch 100/534 - loss: 0.1380
+  Batch 200/534 - loss: 0.0060
+  Batch 300/534 - loss: 0.2062
+  Batch 400/534 - loss: 0.0033
+  Batch 500/534 - loss: 0.0029
+Epoch 5/10 - loss: 0.0634 - train_acc: 97.95% - test_acc: 68.54%
+  Batch 100/534 - loss: 0.0041
+  Batch 200/534 - loss: 0.1592
+  Batch 300/534 - loss: 0.0143
+  Batch 400/534 - loss: 0.0044
+  Batch 500/534 - loss: 0.0009
+Epoch 6/10 - loss: 0.0378 - train_acc: 98.75% - test_acc: 72.11%
+  Batch 100/534 - loss: 0.0003
+  Batch 200/534 - loss: 0.2232
+  Batch 300/534 - loss: 0.0004
+  Batch 400/534 - loss: 0.1016
+  Batch 500/534 - loss: 0.0092
+Epoch 7/10 - loss: 0.0365 - train_acc: 98.94% - test_acc: 73.98%

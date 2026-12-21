@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<!-- Learnie Project | IE104 | Nhóm Learnie | 2025 -->
+<head>
+  <!-- Cấu hình cơ bản & giao diện cho toàn trang -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnie | Học tiếng&nbsp;Anh thông&nbsp;minh&nbsp;hơn, dễ&nbsp;hơn và vui&nbsp;hơn.</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__navbar container">
+      <!-- Logo Learnie -->
+      <a class="site-header__brand" href="index.html" aria-label="Learnie">
+        <img class="brand-logo-image" src="images/icons/Learnie_logo.svg" alt="" aria-hidden="true" loading="lazy" width="426" height="143" />
+      </a>
+      <!-- Nút menu dành cho mobile -->
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mainNav">
+        <span class="menu-toggle__icon">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </span>
+      </button>
+      <!-- Thanh điều hướng (navigation) -->
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a class="main-nav__link main-nav__link--active" href="index.html">Trang&nbsp;chủ</a>
+        <a class="main-nav__link" href="courses.html">Khóa&nbsp;học</a>
+        <a class="main-nav__link" href="about.html">Về&nbsp;chúng&nbsp;tôi</a>
+        <a class="main-nav__link" href="contact.html">Liên&nbsp;hệ</a>
+      </nav>
+      <!-- Nút đổi theme (light/dark) -->
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện" aria-pressed="false">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section bên trang chủ + Nút kêu gọi hành động -->
+    <section class="hero-section hero-section--home reveal">
+      <div class="hero-section__inner container">
+        <h1 class="hero-section__title">Học tiếng&nbsp;Anh thông&nbsp;minh&nbsp;hơn, dễ&nbsp;hơn và&nbsp;vui&nbsp;hơn cùng Learnie!</h1>
+        <p class="hero-section__description">Luyện&nbsp;tập qua câu&nbsp;hỏi thực tế, được chấm&nbsp;điểm tự động và giải&nbsp;thích chi tiết giúp bạn tự tin sử dụng tiếng&nbsp;Anh mỗi ngày.</p>
+        <div class="hero-section__actions">
+          <a class="btn btn--primary" href="courses.html">Vào học ngay <span class="btn__icon">➜</span></a>
+        </div>
+      </div>
+    </section>
+    <!-- Giới thiệu tính năng nổi bật của trang web (Feature Carosel) -->
+    <section class="section section--features reveal">
+      <div class="container">
+        <div class="section__heading">
+          <h2 class="section__title">Tính&nbsp;năng nổi bật</h2>
+          <p class="section__description">Learnie cung cấp trải nghiệm học&nbsp;tập toàn diện với nhiều tính&nbsp;năng hỗ trợ hiệu quả.</p>
+        </div>
+        <div class="feature-carousel" data-feature-carousel>
+          <button class="feature-carousel__control feature-carousel__control--prev" type="button" aria-label="Xem tính năng trước" data-carousel-prev>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="feature-carousel__viewport">
+            <div class="feature-list feature-carousel__track">
+              <article class="feature-card">
+                <div class="feature-card__figure" aria-hidden="true">
+                  <span class="feature-card__icon">📘</span>
+                </div>
+                <div class="feature-card__content">
+                  <h3 class="feature-card__title">Quiz tương tác theo chủ&nbsp;đề</h3>
+                  <p class="feature-card__description">Làm bài qua các tình huống đời sống như ăn uống, du lịch, công việc…</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__figure" aria-hidden="true">
+                  <span class="feature-card__icon">🔍</span>
+                </div>
+                <div class="feature-card__content">
+                  <h3 class="feature-card__title">Giải&nbsp;thích chi tiết sau mỗi câu</h3>
+                  <p class="feature-card__description">Hiểu rõ vì sao đáp án đúng để tránh lặp lại lỗi cũ.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__figure" aria-hidden="true">
+                  <span class="feature-card__icon">📊</span>
+                </div>
+                <div class="feature-card__content">
+                  <h3 class="feature-card__title">Chấm&nbsp;điểm &amp; theo&nbsp;dõi tiến&nbsp;độ</h3>
+                  <p class="feature-card__description">Nhận điểm ngay sau khi làm bài, xem kết&nbsp;quả và điểm&nbsp;cao nhất của bạn.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__figure" aria-hidden="true">
+                  <span class="feature-card__icon">🎯</span>
+                </div>
+                <div class="feature-card__content">
+                  <h3 class="feature-card__title">Làm&nbsp;lại để ghi nhớ tốt hơn</h3>
+                  <p class="feature-card__description">Ôn lại những câu sai, luyện&nbsp;lại bài để củng cố từ&nbsp;vựng và phản xạ.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__figure" aria-hidden="true">
+                  <span class="feature-card__icon">📱</span>
+                </div>
+                <div class="feature-card__content">
+                  <h3 class="feature-card__title">Học mọi lúc, mọi nơi</h3>
+                  <p class="feature-card__description">Truy cập dễ dàng trên mọi thiết bị – chỉ cần vài phút mỗi ngày.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <button class="feature-carousel__control feature-carousel__control--next" type="button" aria-label="Xem tính năng tiếp theo" data-carousel-next>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Các dòng số liệu nổi bật của Learnie -->
+    <section class="section section--stats section--alt reveal">
+      <div class="container">
+        <div class="section__heading">
+          <h2 class="section__title">Được tin dùng bởi hàng ngàn học&nbsp;viên</h2>
+        </div>
+        <div class="stats-list">
+          <div class="stats-card">
+            <span class="stats-card__icon">👥</span>
+            <p class="stats-card__value">10,000+</p>
+            <p class="stats-card__label">người&nbsp;học</p>
+          </div>
+          <div class="stats-card">
+            <span class="stats-card__icon">⭐</span>
+            <p class="stats-card__value">4.8/5</p>
+            <p class="stats-card__label">đánh giá tích cực</p>
+          </div>
+          <div class="stats-card">
+            <span class="stats-card__icon">🎯</span>
+            <p class="stats-card__value">50+</p>
+            <p class="stats-card__label">chủ&nbsp;đề học</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Danh sách các chủ đề quiz phổ biến -->
+    <section class="section section--topics reveal">
+      <div class="container">
+        <div class="section__heading">
+          <h2 class="section__title">Chủ&nbsp;đề phổ biến</h2>
+          <p class="section__description">Khám phá các chủ&nbsp;đề học tiếng&nbsp;Anh thú vị và phù hợp với bạn.</p>
+        </div>
+        <div class="topic-grid">
+          <article class="topic-card topic-card--food">
+            <div class="topic-card__thumb">
+              <picture class="topic-card__media" aria-hidden="true">
+                <source srcset="images/food.webp" type="image/webp" />
+                <img src="images/food.jpg" alt="Ảnh minh họa chủ đề Đồ ăn &amp; Thức uống" loading="lazy" width="1080" height="720" />
+              </picture>
+              <div class="topic-card__overlay">
+                <div class="topic-card__labels">
+                  <span class="topic-card__label">Đồ ăn &amp; Thức uống</span>
+                  <span class="topic-card__label topic-card__label--sub">Food &amp; Drinks</span>
+                </div>
+                <p class="topic-card__description">Học từ&nbsp;vựng về Đồ&nbsp;ăn, Thức&nbsp;uống và nhà hàng.</p>
+              </div>
+            </div>
+            <button class="topic-card__cta" type="button" data-topic="food">Khám phá <span class="btn__icon">➜</span></button>
+          </article>
+          <article class="topic-card topic-card--travel">
+            <div class="topic-card__thumb">
+              <picture class="topic-card__media" aria-hidden="true">
+                <source srcset="images/travel.webp" type="image/webp" />
+                <img src="images/travel.jpg" alt="Ảnh minh họa chủ đề Du lịch" loading="lazy" width="1280" height="720" />
+              </picture>
+              <div class="topic-card__overlay">
+                <div class="topic-card__labels">
+                  <span class="topic-card__label">Du lịch</span>
+                  <span class="topic-card__label topic-card__label--sub">Travel</span>
+                </div>
+                <p class="topic-card__description">Giao tiếp khi đi du lịch, đặt phòng và hỏi đường.</p>
+              </div>
+            </div>
+            <button class="topic-card__cta" type="button" data-topic="travel">Khám phá <span class="btn__icon">➜</span></button>
+          </article>
+          <article class="topic-card topic-card--animals">
+            <div class="topic-card__thumb">
+              <picture class="topic-card__media" aria-hidden="true">
+                <source srcset="images/animals.webp" type="image/webp" />
+                <img src="images/animals.jpg" alt="Ảnh minh họa chủ đề Động vật" loading="lazy" width="1280" height="720" />
+              </picture>
+              <div class="topic-card__overlay">
+                <div class="topic-card__labels">
+                  <span class="topic-card__label">Động vật</span>
+                  <span class="topic-card__label topic-card__label--sub">Animals</span>
+                </div>
+                <p class="topic-card__description">Từ vựng về các loài động vật và môi trường sống.</p>
+              </div>
+            </div>
+            <button class="topic-card__cta" type="button" data-topic="animals">Khám phá <span class="btn__icon">➜</span></button>
+          </article>
+          <article class="topic-card topic-card--business">
+            <div class="topic-card__thumb">
+              <picture class="topic-card__media" aria-hidden="true">
+                <source srcset="images/business.webp" type="image/webp" />
+                <img src="images/business.jpg" alt="Ảnh minh họa chủ đề Kinh doanh" loading="lazy" width="1280" height="670" />
+              </picture>
+              <div class="topic-card__overlay">
+                <div class="topic-card__labels">
+                  <span class="topic-card__label">Kinh doanh</span>
+                  <span class="topic-card__label topic-card__label--sub">Business</span>
+                </div>
+                <p class="topic-card__description">Tiếng&nbsp;Anh chuyên ngành cho văn phòng và kinh doanh.</p>
+              </div>
+            </div>
+            <button class="topic-card__cta" type="button" data-topic="business">Khám phá <span class="btn__icon">➜</span></button>
+          </article>
+          <article class="topic-card topic-card--sport">
+            <div class="topic-card__thumb">
+              <picture class="topic-card__media" aria-hidden="true">
+                <source srcset="images/sport.webp" type="image/webp" />
+                <img src="images/sport.jpg" alt="Ảnh minh họa chủ đề Thể thao" loading="lazy" width="1280" height="720" />
+              </picture>
+              <div class="topic-card__overlay">
+                <div class="topic-card__labels">
+                  <span class="topic-card__label">Thể thao</span>
+                  <span class="topic-card__label topic-card__label--sub">Sports</span>
+                </div>
+                <p class="topic-card__description">Học từ&nbsp;vựng về các môn Thể&nbsp;thao và hoạt động.</p>
+              </div>
+            </div>
+            <button class="topic-card__cta" type="button" data-topic="sports">Khám phá <span class="btn__icon">➜</span></button>
+          </article>
+          <article class="topic-card topic-card--tech">
+            <div class="topic-card__thumb">
+              <picture class="topic-card__media" aria-hidden="true">
+                <source srcset="images/tech.webp" type="image/webp" />
+                <img src="images/tech.jpg" alt="Ảnh minh họa chủ đề Công nghệ" loading="lazy" width="1019" height="720" />
+              </picture>
+              <div class="topic-card__overlay">
+                <div class="topic-card__labels">
+                  <span class="topic-card__label">Công nghệ</span>
+                  <span class="topic-card__label topic-card__label--sub">Technology</span>
+                </div>
+                <p class="topic-card__description">Từ&nbsp;vựng Công&nbsp;nghệ, máy tính và thiết bị điện tử.</p>
+              </div>
+            </div>
+            <button class="topic-card__cta" type="button" data-topic="tech">Khám phá <span class="btn__icon">➜</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Newssletter - Nhận mẹo học mỗi tuần-->
+    <section class="section newsletter-section reveal">
+      <div class="container">
+        <div class="section__heading">
+          <h2 class="section__title">Nhận mẹo học tiếng&nbsp;Anh hữu ích mỗi tuần</h2>
+          <p class="section__description">Đăng ký để nhận email tổng hợp tips, từ&nbsp;vựng và mini-quiz luyện&nbsp;tập hàng tuần - hoàn&nbsp;toàn miễn phí!</p>
+        </div>
+        <form class="newsletter-form" action="#" method="post">
+          <label class="visually-hidden" for="newsletterEmail">Email của bạn</label>
+          <input class="newsletter-form__input" type="email" id="newsletterEmail" placeholder="Email của bạn" required />
+          <button class="btn btn--primary btn--small" type="submit">Đăng ký</button>
+        </form>
+      </div>
+    </section>
+    <!-- Nút CTA kêu gọi hành động để chuyển sang Khóa học -->
+    <section class="hero-section hero-section--cta reveal">
+      <div class="hero-section__inner container">
+        <h2 class="hero-section__subtitle">Sẵn&nbsp;sàng bắt&nbsp;đầu<br />hành&nbsp;trình học tiếng&nbsp;Anh của bạn?</h2>
+        <p class="hero-section__description">Tham gia cùng hàng nghìn học&nbsp;viên đang luyện&nbsp;tập mỗi ngày<br />và nâng trình tiếng&nbsp;Anh của bạn qua quiz vui nhộn, hiệu quả.</p>
+        <div class="hero-section__actions">
+          <a class="btn btn--primary" href="courses.html">Vào học ngay <span class="btn__icon">➜</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <!-- Cột Logo + slogan của Learnie -->
+    <div class="footer__grid container">
+      <div class="footer__column footer__column--brand">
+        <div class="footer__brand">
+          <img class="footer__brand-logo" src="images/icons/Learnie_logo.svg" alt="Learnie" loading="lazy" width="426" height="143" />
+          <p class="footer__description">Học tiếng&nbsp;Anh thông&nbsp;minh&nbsp;hơn, dễ&nbsp;hơn và vui&nbsp;hơn.</p>
+        </div>
+      </div>
+      <div class="footer__column">
+        <h3 class="footer__heading">Liên kết nhanh</h3>
+        <!-- Cột "Liên kết nhanh" -->
+        <ul class="footer__links">
+          <li><a class="footer__link" href="index.html">Trang&nbsp;chủ</a></li>
+          <li><a class="footer__link" href="courses.html">Khóa&nbsp;học</a></li>
+          <li><a class="footer__link" href="about.html">Về&nbsp;chúng&nbsp;tôi</a></li>
+          <li><a class="footer__link" href="contact.html">Liên&nbsp;hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h3 class="footer__heading">Kết nối với chúng tôi</h3>
+        <!-- Cột "Kết nối tới learnie qua mxh + giờ làm việc" -->
+        <ul class="footer__links footer__links--icons">
+          <li>
+            <a class="footer__link-icon" href="https://facebook.com" target="_blank" rel="noopener">
+              <img src="images/icons/facebook.svg" alt="Learnie trên Facebook" loading="lazy" width="28" height="28" />
+            </a>
+          </li>
+          <li>
+            <a class="footer__link-icon" href="https://instagram.com" target="_blank" rel="noopener">
+              <img src="images/icons/instagram.svg" alt="Learnie trên Instagram" loading="lazy" width="28" height="28" />
+            </a>
+          </li>
+          <li>
+            <a class="footer__link-icon" href="mailto:contact@learnie.vn">
+              <img src="images/icons/gmail.svg" alt="Gửi email cho Learnie" loading="lazy" width="28" height="28" />
+            </a>
+          </li>
+        </ul>
+        <div class="footer__hours">
+          <h4 class="footer__hours-title">Giờ làm việc</h4>
+          <p class="footer__hours-text">Thứ 2 – Thứ 6: 09:00 – 18:00<br />Thứ 7: 09:00 – 12:00<br /><span>(Nghỉ Chủ nhật và ngày lễ)</span></p>
+        </div>
+      </div>
+    </div>
+    <!-- Bản quyền -->
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner container">© 2025 Learnie. All rights reserved.</div>
+    </div>
+  </footer>
+  <!-- Thêm tương tác & logic cho menu, theme, slider, animation và nút khám phá -->
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

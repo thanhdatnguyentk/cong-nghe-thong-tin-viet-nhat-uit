@@ -1,0 +1,6 @@
+
+from .iterative_mcan import IterativeMCAN
+from .iterative_saaa import IterativeSAAA
+from .interative_hierarchical_co_attention import IterativeHierarchicalCoAttention
+from .simple_multimodal import SimpleMultimodal
+from .co_attention_multimodal import CoAttentionMultimodal

@@ -1,0 +1,31 @@
+HƯỚNG DẪN CHẠY PROJECT GIS LAB 2 - NHÀ HÁT THÀNH PHỐ HCM
+
+1. CÁCH CHẠY PROJECT ĐỂ XEM MÔ HÌNH 3D
+--------------------------------------------------
+Dự án sử dụng dữ liệu GeoJSON cục bộ. Do bảo mật của trình duyệt, bạn không thể mở trực tiếp file `index.html`. Vui lòng sử dụng một trong các cách sau:
+
+Cách 1: Dùng Python (Nhanh nhất nếu máy đã cài Python)
+- Mở thư mục chứa project (`lab_2`).
+- Nhấn Shift + Chuột phải, chọn "Open PowerShell window here" hoặc "Open Terminal".
+- Gõ lệnh: python -m http.server 8080
+- Mở trình duyệt web (Chrome/Edge/Firefox) và truy cập vào: http://localhost:8080
+
+Cách 2: Dùng VS Code
+- Mở toàn bộ thư mục `lab_2` bằng phần mềm Visual Studio Code.
+- Cài đặt extension có tên "Live Server" (của Ritwick Dey).
+- Chuột phải vào file `index.html` -> Chọn "Open with Live Server".
+
+2. CÁC TÍNH NĂNG CHÍNH CẦN KIỂM TRA
+--------------------------------------------------
+- Giao diện ArcGIS SceneView 3D hiển thị nền vệ tinh (Satellite).
+- Tòa nhà Nhà hát Lớn Sài Gòn được đẩy khối 3D (extrusion) thành 6 phần với màu sắc và chiều cao khác nhau.
+- Thử bật/tắt các tầng kiến trúc ở thanh Sidebar bên trái.
+- Dùng chuột nhấn chuột trái vào mô hình để xem Bảng thông tin (Popup).
+- Cuộn chuột để Phóng to/Thu nhỏ (Zoom), Nhấn giữ chuột phải để Xoay (Orbit).
+- Có thể xem nhãn 3D ghi tên và độ cao trên từng phân khu.
+
+3. THÔNG TIN BỘ MÃ NGUỒN
+--------------------------------------------------
+- File chính: index.html, style.css
+- Dữ liệu 3D Map: data/geojson/NhaHat_ThanhPho_LoD3_wgs84.geojson
+- Script xử lý: scripts/build_nhathanhpho_lod3.py

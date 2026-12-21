@@ -1,0 +1,27 @@
+[p2] device=cuda
+[p2] loading IMDb...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Generating train split:   0%|          | 0/25000 [00:00<?, ? examples/s]
+Generating train split:  72%|███████▏  | 18000/25000 [00:00<00:00, 173677.98 examples/s]
+Generating train split: 100%|██████████| 25000/25000 [00:00<00:00, 195251.37 examples/s]
+
+Generating test split:   0%|          | 0/25000 [00:00<?, ? examples/s]
+Generating test split: 100%|██████████| 25000/25000 [00:00<00:00, 295386.83 examples/s]
+
+Generating unsupervised split:   0%|          | 0/50000 [00:00<?, ? examples/s]
+Generating unsupervised split:  58%|█████▊    | 29000/50000 [00:00<00:00, 283412.13 examples/s]
+Generating unsupervised split: 100%|██████████| 50000/50000 [00:00<00:00, 306017.77 examples/s]
+[p2] training/loading WordPiece tokenizer...
+[p2] vocab size=30000 pad_id=0
+[p2] encoding corpora...
+[p2] train=20000 val=5000 test=25000 seq_len=300
+[p2] params=6,733,697
+[p2] ep01 train_loss=0.4057 val_loss=0.3050 val_acc=87.00% test_acc=84.50% (17.8s)
+[p2] ep02 train_loss=0.1769 val_loss=0.2923 val_acc=88.30% test_acc=86.18% (17.9s)
+[p2] ep03 train_loss=0.0852 val_loss=0.3620 val_acc=87.84% test_acc=84.97% (18.3s)
+[p2] ep04 train_loss=0.0411 val_loss=0.4549 val_acc=87.48% test_acc=84.59% (17.9s)
+[p2] ep05 train_loss=0.0219 val_loss=0.5402 val_acc=86.86% test_acc=83.35% (18.2s)
+[p2] early stop
+[p2] best val_acc=88.30% test_acc=86.18%
+[p2] done. logs=/home/huy/ai_final/logs/p2_metrics.json ckpt=/home/huy/ai_final/checkpoints/p2_bilstm.pt

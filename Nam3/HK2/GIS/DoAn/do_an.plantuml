@@ -1,0 +1,267 @@
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.5. Sơ đồ trình tự xóa điểm du lịch
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống quản lý\nđiểm du lịch" as System
+database "CSDL điểm du lịch" as DB
+
+Admin -> UI : Chọn điểm du lịch
+activate UI
+UI -> System : Gửi yêu cầu xóa
+activate System
+
+System -> DB : Kiểm tra ràng buộc
+activate DB
+alt Dòng sự kiện chính
+    DB --> System : [Không có ràng buộc]
+    System -> DB : Xóa dữ liệu
+    DB --> System : Xác nhận xóa
+    System --> UI : Trả thông báo thành công
+    UI --> Admin : Hiển thị kết quả thành công
+else Dòng sự kiện khác
+    DB --> System : [Có ràng buộc]
+    System --> UI : Trả thông báo lỗi
+    UI --> Admin : Hiển thị lỗi ràng buộc
+end
+deactivate DB
+
+deactivate System
+deactivate UI
+@enduml
+
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.6. Sơ đồ trình tự quản lý dịch vụ hỗ trợ
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống quản lý\ndịch vụ hỗ trợ" as System
+database "CSDL dịch vụ hỗ trợ" as DB
+
+Admin -> UI : Nhập thông tin dịch vụ
+activate UI
+UI -> System : Gửi dữ liệu dịch vụ
+activate System
+
+System -> DB : Kiểm tra tính hợp lệ
+activate DB
+alt Dòng sự kiện chính
+    DB --> System : [Dữ liệu hợp lệ]
+    System -> DB : Lưu thông tin
+    DB --> System : Xác nhận lưu
+    System --> UI : Trả thông báo thành công
+    UI --> Admin : Hiển thị thông báo hoàn tất
+else Dòng sự kiện khác
+    DB --> System : [Dữ liệu không hợp lệ]
+    System --> UI : Trả thông báo lỗi
+    UI --> Admin : Hiển thị lỗi và yêu cầu nhập lại
+end
+deactivate DB
+
+deactivate System
+deactivate UI
+@enduml
+
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.7. Sơ đồ trình tự quản lý loại hình du lịch
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống quản lý\nloại hình du lịch" as System
+database "CSDL loại hình du lịch" as DB
+
+Admin -> UI : Nhập thông tin loại hình mới
+activate UI
+UI -> System : Gửi yêu cầu lưu
+activate System
+
+System -> DB : Kiểm tra trùng lặp tên
+activate DB
+alt Dòng sự kiện chính
+    DB --> System : [Không trùng lặp]
+    System -> DB : Lưu mới loại hình
+    DB --> System : Xác nhận lưu
+    System --> UI : Trả kết quả thành công
+    UI --> Admin : Hiển thị danh sách cập nhật
+else Dòng sự kiện khác
+    DB --> System : [Trùng lặp tên]
+    System --> UI : Trả thông báo lỗi
+    UI --> Admin : Hiển thị cảnh báo trùng lặp
+end
+deactivate DB
+
+deactivate System
+deactivate UI
+@enduml
+
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.8. Sơ đồ trình tự quản lý thông báo
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống quản lý\nthông báo" as System
+database "CSDL thông báo" as DB
+
+Admin -> UI : Tạo thông báo mới
+activate UI
+UI -> System : Gửi nội dung thông báo
+activate System
+
+System -> DB : Kiểm tra địa điểm liên kết
+activate DB
+alt Dòng sự kiện chính
+    DB --> System : [Địa điểm tồn tại]
+    System -> DB : Lưu thông báo
+    DB --> System : Xác nhận lưu
+    System --> UI : Trả kết quả thành công
+    UI --> Admin : Hiển thị thông báo đã phát hành
+else Dòng sự kiện khác
+    DB --> System : [Địa điểm không tồn tại]
+    System --> UI : Trả thông báo lỗi
+    UI --> Admin : Hiển thị lỗi liên kết
+end
+deactivate DB
+
+deactivate System
+deactivate UI
+@enduml
+
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.9. Sơ đồ trình tự cập nhật dữ liệu thời tiết
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống cập nhật\ndữ liệu" as System
+participant "API thời tiết" as API
+database "CSDL WeatherInfo" as DB
+
+Admin -> UI : Chọn cập nhật thời tiết
+activate UI
+UI -> System : Yêu cầu đồng bộ
+activate System
+
+System -> API : Gửi yêu cầu lấy dữ liệu
+activate API
+alt Dòng sự kiện chính
+    API --> System : [Dữ liệu hợp lệ]
+    System -> DB : Cập nhật thông tin
+    activate DB
+    DB --> System : Xác nhận cập nhật
+    deactivate DB
+    System --> UI : Trả kết quả thành công
+    UI --> Admin : Hiển thị thời tiết mới nhất
+else Dòng sự kiện khác
+    API --> System : [Lỗi kết nối]
+    System --> UI : Trả thông báo lỗi
+    UI --> Admin : Hiển thị lỗi cập nhật
+end
+deactivate API
+
+deactivate System
+deactivate UI
+@enduml
+
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.10. Sơ đồ trình tự cập nhật dữ liệu giao thông
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống cập nhật\ndữ liệu" as System
+participant "API giao thông" as API
+database "CSDL TrafficInfo" as DB
+
+Admin -> UI : Yêu cầu quét giao thông
+activate UI
+UI -> System : Gửi lệnh cập nhật
+activate System
+
+System -> API : Truy vấn dữ liệu
+activate API
+alt Dòng sự kiện chính
+    API --> System : [Có dữ liệu]
+    System -> DB : Lưu trữ tình trạng
+    activate DB
+    DB --> System : Xác nhận lưu
+    deactivate DB
+    System --> UI : Trả kết quả thành công
+    UI --> Admin : Hiển thị tình trạng giao thông
+else Dòng sự kiện khác
+    API --> System : [Không có dữ liệu]
+    System --> UI : Trả thông báo lỗi
+    UI --> Admin : Hiển thị lỗi không có dữ liệu
+end
+deactivate API
+
+deactivate System
+deactivate UI
+@enduml
+
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.11. Sơ đồ trình tự quản lý đánh giá
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống quản lý\nđánh giá" as System
+database "CSDL đánh giá" as DB
+
+Admin -> UI : Yêu cầu danh sách đánh giá
+activate UI
+UI -> System : Gửi yêu cầu lấy danh sách
+activate System
+
+System -> DB : Truy vấn danh sách
+activate DB
+alt Dòng sự kiện chính
+    DB --> System : [Có đánh giá]
+    System --> UI : Trả danh sách đánh giá
+    UI --> Admin : Hiển thị danh sách
+else Dòng sự kiện khác
+    DB --> System : [Không có đánh giá]
+    System --> UI : Trả kết quả rỗng
+    UI --> Admin : Hiển thị thông báo không có đánh giá
+end
+deactivate DB
+
+deactivate System
+deactivate UI
+@enduml
+
+@startuml
+skinparam sequenceMessageAlign center
+caption Hình 3.10.2.12. Sơ đồ trình tự kiểm duyệt đánh giá
+
+actor "Quản trị viên" as Admin
+boundary "Giao diện quản trị" as UI
+control "Hệ thống quản lý\nđánh giá" as System
+database "CSDL đánh giá" as DB
+
+Admin -> UI : Chọn đánh giá cần duyệt
+activate UI
+UI -> System : Gửi yêu cầu thay đổi trạng thái
+activate System
+
+System -> DB : Kiểm tra tồn tại
+activate DB
+alt Dòng sự kiện chính
+    DB --> System : [Đánh giá tồn tại]
+    System -> DB : Cập nhật trạng thái
+    DB --> System : Xác nhận thay đổi
+    System --> UI : Trả thông báo thành công
+    UI --> Admin : Cập nhật danh sách hiển thị
+else Dòng sự kiện khác
+    DB --> System : [Đánh giá không tồn tại]
+    System --> UI : Trả thông báo lỗi
+    UI --> Admin : Hiển thị lỗi hệ thống
+end
+deactivate DB
+
+deactivate System
+deactivate UI
+@enduml

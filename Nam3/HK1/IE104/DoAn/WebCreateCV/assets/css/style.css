@@ -1,0 +1,871 @@
+/* ======================================================= */
+/* 2. Định kiểu cho Trang Giới thiệu (AboutPage/GioiThieu) */
+/* ======================================================= */
+
+/* --- Thiết lập chung cho main content --- */
+.gioithieu-page {
+    max-width: 1200px; /* Chiều rộng tối đa của nội dung trang */
+    margin: 0 auto; /* Căn giữa trang */
+    padding: 20px;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Đổi font chữ */
+}
+
+/* ======================================================= */
+/* 2.5. Định kiểu cho HERO SLIDER (MỚI)                   */
+/* ======================================================= */
+
+/* --- Container chính của Slider --- */
+.hero-slider {
+    position: relative; /* Quan trọng để chứa các nút và slide */
+    width: 100%;
+    height: 250px; /* Đặt chiều cao cố định cho slider, bạn có thể thay đổi */
+    border-radius: 10px;
+    overflow: hidden; /* Ẩn các slide không active */
+    margin-bottom: 40px;
+    background-color: #f4f4f9; /* Màu nền lót khi ảnh đang tải */
+}
+
+.slider-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* --- Từng Slide --- */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Styling cho ảnh nền */
+    background-size: cover;
+    background-position: center;
+
+    /* Hiệu ứng Fade */
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    
+    /* Căn giữa nội dung bên trong slide */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Slide đang được chọn */
+.slide.active {
+    opacity: 1; 
+    z-index: 2; /* Nằm trên các slide khác */
+}
+
+/* --- Nội dung (Text, Button) trên Slide --- */
+.slide-content {
+    text-align: center;
+    padding: 30px;
+    /* Thêm 1 lớp nền mờ để chữ dễ đọc trên mọi ảnh */
+    background-color: rgba(0, 0, 0, 0.4); 
+    border-radius: 8px;
+    color: white; /* Đổi màu chữ sang trắng */
+    max-width: 90%;
+}
+
+/* Định kiểu lại h1, p cho nền tối */
+.slide-content h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #FFFFFF; /* Màu trắng */
+    margin-bottom: 15px;
+}
+
+.slide-content p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #f0f0f0; /* Màu trắng ngà */
+    max-width: 600px;
+    margin: 0 auto 25px;
+    line-height: 1.6;
+}
+
+/* Giữ style nút cũ, không cần thêm */
+.slide-content .btn-primary {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+
+}
+
+.slide-content .btn-primary:hover {
+    background-color: #0056b3;
+}
+.image-wrapper.hidden {
+    display: none;
+  }
+
+/* --- Nút điều khiển (Prev/Next) --- */
+.slider-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    line-height: 1;
+    transition: background-color 0.3s ease;
+}
+
+.slider-nav:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.slider-nav.prev, .swiper-nav.prev {
+    left: 15px;
+}
+
+.slider-nav.next, .swiper-nav.next {
+    right: 15px;
+}
+
+/* --- Dấu chấm (Dots) --- */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.5); /* Màu mờ */
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active {
+    background-color: #FFFFFF; /* Màu active */
+    border-color: #FFFFFF;
+}
+/* --- Phần Portfolio/Danh mục --- */
+.portfolio-section {
+    padding: 20px 0;
+}
+
+.portfolio-section.hidden {
+    display: none;
+}
+
+.portfolio-section h2 {
+    font-size: 1.6em;
+    color: #222;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 12px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.portfolio-section h2::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+    transition: width 0.3s ease;
+}
+
+.portfolio-section:hover h2::before {
+    width: 120px;
+}
+
+/* --- Lưới (Grid) cho các Card --- */
+.portfolio-grid {
+    display: grid;
+    /* Chia thành 3 cột bằng nhau, tự động điều chỉnh */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Khoảng cách giữa các card */
+}
+
+/* --- Định kiểu cho từng Card --- */
+.portfolio-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Giúp ảnh không tràn ra ngoài border-radius */
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px); /* Hiệu ứng nổi lên khi di chuột */
+}
+
+
+
+.portfolio-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: transform 0.3s ease; 
+}
+
+.image-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden; 
+    border-top-left-radius: 8px; 
+    border-top-right-radius: 8px;
+    position: relative; 
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 300px; 
+    object-fit: cover; 
+    transition: transform 0.6s ease-out; 
+    
+    transform: translateY(4); 
+}
+
+.portfolio-card:hover .image-wrapper img {
+    transform: translateY(200px); /* ảnh trượt xuống sâu hơn */
+    transition-delay: 0.1s; /* có thể giữ hoặc bỏ */
+  }
+  
+
+/* Giữ lại hiệu ứng nổi của Card khi hover */
+.portfolio-card:hover {
+    transform: translateY(-200px); 
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    font-size: 1.2em;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.card-content p {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+/* Định kiểu cho Tag Premium */
+.portfolio-card .tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ffc107; /* Màu vàng nổi bật */
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+/* ======================================================= */
+/* 2.6. Định kiểu cho Bố cục 2 cột và Sidebar Lọc         */
+/* ======================================================= */
+
+/* Container Chính - Dùng Flexbox để chia 2 cột */
+.portfolio-container {
+    display: flex;
+    gap: 40px; /* Khoảng cách giữa sidebar và nội dung */
+    padding-top: 20px;
+}
+
+/* Sidebar Lọc (Cột trái) */
+.portfolio-sidebar {
+    flex: 0 0 250px; /* Cố định chiều rộng 250px */
+    padding: 20px;
+    background-color: #f8f9fa; /* Thêm màu nền nhẹ */
+    border-radius: 12px; /* Bo góc */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Thêm shadow nhẹ */
+    height: fit-content; /* Giúp sidebar không chiếm hết chiều cao */
+}
+
+.sidebar-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #384959; /* Đường viền màu xanh */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Nội dung Portfolio (Cột phải) */
+.portfolio-content {
+    flex: 1; /* Chiếm phần không gian còn lại */
+}
+
+.portfolio-content h2 {
+    font-size: 1.5em;
+    color: #222;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.portfolio-content > h2:first-child {
+    font-size: 1.8em;
+    color: #111;
+    margin-bottom: 30px;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.portfolio-content > h2:first-child::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+    border-radius: 2px;
+}
+
+/* Menu Lọc - Dạng danh sách */
+.filter-menu {
+    display: flex;
+    flex-direction: column; /* Xếp các nút theo cột */
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    /* Thiết lập lại style nút thành dạng danh sách */
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 10px 12px; /* Tăng padding cho dễ click hơn */
+    color: #555;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 400; /* Bỏ in đậm */
+    border-radius: 6px;
+}
+
+.filter-btn:hover {
+    color: #007bff; /* Thay đổi màu khi hover */
+    background: rgba(0, 123, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.filter-btn.active {
+    color: #fff; /* Màu chữ trắng khi active */
+    font-weight: 600; /* In đậm khi active */
+    background: linear-gradient(135deg, #384959 0%, #2f3a44 100%);
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3);
+}
+
+/* Style cho các mục lọc dạng Checkbox (Type) */
+.filter-type {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 0.95em;
+    color: #555;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.filter-type:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.filter-type input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #384959;
+}
+
+
+
+.Category-Selector1 .row {
+    flex-wrap: nowrap; /* Ngăn các thẻ xuống dòng */
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    padding-bottom: 10px; /* Thêm padding cho thanh cuộn */
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+}
+
+/* ======================================================= */
+/* RESPONSIVE DESIGN - MEDIA QUERIES                      */
+/* ======================================================= */
+
+/* Tablet và màn hình nhỏ hơn (max-width: 992px) */
+@media (max-width: 992px) {
+    .portfolio-container {
+        flex-direction: column; /* Chuyển sang layout dọc */
+        gap: 30px;
+    }
+
+    .portfolio-sidebar {
+        flex: 1 1 auto; /* Cho sidebar chiếm toàn bộ chiều rộng */
+        width: 100%;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .portfolio-content {
+        width: 100%;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .hero-slider {
+        height: 200px; /* Giảm chiều cao slider trên tablet */
+    }
+
+    /* Ẩn tag trên màn hình tablet */
+    .Category-Selector1 {
+        display: none;
+    }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    .gioithieu-page {
+        padding: 15px;
+    }
+
+    .hero-slider {
+        height: 180px; /* Giảm chiều cao slider trên mobile */
+        margin-bottom: 30px;
+    }
+
+    .slider-nav, .swiper-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    .slider-nav.prev, .swiper-nav.prev {
+        left: 10px;
+    }
+    .slider-nav.next, .swiper-nav.next {
+        right: 10px;
+    }
+
+    .portfolio-container {
+        gap: 20px;
+    }
+
+    .portfolio-sidebar {
+        padding: 15px;
+    }
+
+    .sidebar-title {
+        font-size: 1.05em;
+    }
+
+    .filter-btn {
+        font-size: 0.9em;
+        padding: 8px 0;
+    }
+
+    .portfolio-content h2 {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+    }
+
+    .portfolio-section h2 {
+        font-size: 1.5em;
+        margin-top: 30px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr; /* 1 cột trên mobile */
+        gap: 15px;
+    }
+
+    .image-wrapper {
+        height: 180px; /* Giảm chiều cao ảnh */
+    }
+
+    .card-content h3 {
+        font-size: 1.1em;
+    }
+
+    .card-content p {
+        font-size: 0.85em;
+    }
+    
+    /* Ẩn tag trên màn hình mobile */
+    .Category-Selector1 {
+        display: none;
+    }
+}
+
+/* Mobile nhỏ (max-width: 480px) */
+@media (max-width: 480px) {
+    .gioithieu-page {
+        padding: 10px;
+    }
+
+    .hero-slider {
+        height: 150px;
+        border-radius: 8px;
+    }
+
+    .slider-nav, .swiper-nav {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+        padding: 0;
+    }
+
+    .slider-dots {
+        bottom: 10px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .portfolio-sidebar {
+        padding: 12px;
+    }
+
+    .sidebar-title {
+        font-size: 1em;
+        margin-bottom: 10px;
+    }
+
+    .filter-menu {
+        gap: 3px;
+    }
+
+    .portfolio-content h2 {
+        font-size: 1.2em;
+    }
+
+    .portfolio-section h2 {
+        font-size: 1.3em;
+        margin-top: 25px;
+    }
+    
+    /* Ẩn tag trên màn hình mobile nhỏ */
+    .Category-Selector1 {
+        display: none;
+    }
+}
+
+/* ======================================================= */
+/* 3. Template Editor Styles (từ Templates.js)           */
+/* ======================================================= */
+
+/* --- Link Edit Modal --- */
+.link-edit-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.link-edit-modal-content {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0,0,0,0.08);
+    width: 90%;
+    max-width: 480px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.link-edit-modal-content h3 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.link-edit-modal-content label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #3b3b3b;
+    font-size: 14px;
+}
+
+.link-edit-modal-content input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.link-edit-modal-content input[type="text"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    outline: none;
+}
+
+.link-edit-modal-button-container {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.link-edit-modal-cancel-btn {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    background: #f5f5f5;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #3b3b3b;
+}
+
+.link-edit-modal-cancel-btn:hover {
+    background: #e8e8e8;
+    border-color: #ccc;
+}
+
+.link-edit-modal-save-btn {
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    border: 1px solid #0056b3;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.link-edit-modal-save-btn:hover {
+    background: #0056b3;
+    border-color: #003d82;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Flag Edit Modal --- */
+.flag-edit-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.flag-edit-modal > div {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 500px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.flag-edit-modal h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.flag-edit-modal label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+}
+
+.flag-edit-modal input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    text-transform: lowercase;
+}
+
+.flag-edit-modal p {
+    margin: 0 0 16px 0;
+    font-size: 12px;
+    color: #999;
+}
+
+.flag-edit-modal-button-container {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.flag-edit-modal button {
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.flag-edit-modal .cancel-btn {
+    border: 1px solid #ddd;
+    background: #f5f5f5;
+}
+
+.flag-edit-modal .cancel-btn:hover {
+    background: #e8e8e8;
+}
+
+.flag-edit-modal .save-btn {
+    padding: 10px 20px;
+    background: rgb(0, 123, 255);
+    color: white;
+    border: 1px solid rgb(0, 86, 179);
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.flag-edit-modal .save-btn:hover {
+    background: #218838;
+}
+
+/* --- Editable Styles in Iframe --- */
+.editable-in-iframe {
+    outline: 2px dashed rgba(59,130,246,0.85);
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.editable-in-iframe:focus {
+    outline: 2px solid rgba(37,99,235,0.9);
+    box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+}
+
+/* Styles for editable flag elements */
+.editable-flag-in-iframe {
+    outline: 2px dashed rgba(16,185,129,0.85);
+    padding: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.editable-flag-in-iframe:hover {
+    outline: 2px solid rgba(5,150,105,0.9);
+    box-shadow: 0 6px 18px rgba(5,150,105,0.12);
+}
+
+/* Styles for link edit icons */
+.editable-link-icon {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    z-index: 100;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    transition: all 0.2s;
+    opacity: 0;
+}
+
+a:hover .editable-link-icon {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.editable-link-icon:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* --- Image Upload Styles --- */
+.img-upload-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.img-upload-overlay {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.img-upload-wrapper:hover .img-upload-overlay {
+    display: flex;
+}
+
+.img-upload-input {
+    display: none;
+}

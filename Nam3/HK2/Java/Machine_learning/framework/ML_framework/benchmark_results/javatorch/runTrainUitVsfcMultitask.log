@@ -1,0 +1,55 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :core:compileJava
+
+> Task :core:compileKernelsPtx UP-TO-DATE
+> Task :core:ensureKernelsPtx NO-SOURCE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes
+> Task :core:jar
+> Task :examples:compileJava NO-SOURCE
+> Task :examples:ensureKernelsPtx NO-SOURCE
+> Task :examples:processResources NO-SOURCE
+> Task :examples:classes UP-TO-DATE
+
+> Task :examples:runTrainUitVsfcMultitask
+[MixedPrecision] Disabled ù using standard FP32 compute.
+Loading UIT-VSFC dataset from: examples/data/uit-vsfc
+Train=11426 Dev=1583 Test=3166
+Sentiment classes=3, Topic classes=4
+Config | model=lstm device=cpu epochs=20 batchSize=32 maxLen=64 alpha=1.000 beta=1.000 seed=42 selection=weighted runId=uit_vsfc_lstm_20260607_015932_cpu
+Training controls | lr=0.001000 minLr=0.000100 schedule=none warmupEpochs=0 earlyStopPatience=0 minDelta=0.000000
+Vocabulary size: 2488
+[DashboardServer] Started at http://localhost:7070 [Task: generic]
+Epoch 1/20 | lr=0.001000 | train_loss=1.7177 (sent=0.8514 topic=0.8663) | train_sent_acc=47.31% | train_topic_acc=71.32% | dev_sent_macro_f1=0.2247 | dev_topic_macro_f1=0.2105 | dev_joint=0.4510 | objective=0.2176 | epoch_time=2365.757s
+Epoch 2/20 | lr=0.001000 | train_loss=1.6938 (sent=0.8437 topic=0.8501) | train_sent_acc=48.70% | train_topic_acc=71.47% | dev_sent_macro_f1=0.2247 | dev_topic_macro_f1=0.2105 | dev_joint=0.4510 | objective=0.2176 | epoch_time=2344.726s
+Epoch 3/20 | lr=0.001000 | train_loss=1.6965 (sent=0.8432 topic=0.8534) | train_sent_acc=48.56% | train_topic_acc=71.47% | dev_sent_macro_f1=0.2245 | dev_topic_macro_f1=0.2105 | dev_joint=0.4504 | objective=0.2175 | epoch_time=2334.844s
+Epoch 4/20 | lr=0.001000 | train_loss=1.6884 (sent=0.8403 topic=0.8481) | train_sent_acc=48.14% | train_topic_acc=71.51% | dev_sent_macro_f1=0.2287 | dev_topic_macro_f1=0.2105 | dev_joint=0.4529 | objective=0.2196 | epoch_time=2331.109s
+Epoch 5/20 | lr=0.001000 | train_loss=1.6877 (sent=0.8428 topic=0.8448) | train_sent_acc=47.87% | train_topic_acc=71.58% | dev_sent_macro_f1=0.2245 | dev_topic_macro_f1=0.2105 | dev_joint=0.4504 | objective=0.2175 | epoch_time=2334.466s
+Epoch 6/20 | lr=0.001000 | train_loss=1.6843 (sent=0.8377 topic=0.8466) | train_sent_acc=48.68% | train_topic_acc=71.57% | dev_sent_macro_f1=0.2245 | dev_topic_macro_f1=0.2105 | dev_joint=0.4504 | objective=0.2175 | epoch_time=2344.400s
+Epoch 7/20 | lr=0.001000 | train_loss=1.6840 (sent=0.8360 topic=0.8480) | train_sent_acc=49.65% | train_topic_acc=71.63% | dev_sent_macro_f1=0.2245 | dev_topic_macro_f1=0.2105 | dev_joint=0.4504 | objective=0.2175 | epoch_time=2352.099s
+Epoch 8/20 | lr=0.001000 | train_loss=1.6839 (sent=0.8373 topic=0.8466) | train_sent_acc=48.08% | train_topic_acc=71.62% | dev_sent_macro_f1=0.2247 | dev_topic_macro_f1=0.2105 | dev_joint=0.4510 | objective=0.2176 | epoch_time=2333.718s
+Epoch 9/20 | lr=0.001000 | train_loss=1.6820 (sent=0.8363 topic=0.8458) | train_sent_acc=48.39% | train_topic_acc=71.59% | dev_sent_macro_f1=0.2289 | dev_topic_macro_f1=0.2105 | dev_joint=0.4536 | objective=0.2197 | epoch_time=2345.030s
+Epoch 10/20 | lr=0.001000 | train_loss=1.6809 (sent=0.8350 topic=0.8459) | train_sent_acc=49.19% | train_topic_acc=71.63% | dev_sent_macro_f1=0.2063 | dev_topic_macro_f1=0.2105 | dev_joint=0.2565 | objective=0.2084 | epoch_time=2341.119s
+Epoch 11/20 | lr=0.001000 | train_loss=1.6843 (sent=0.8390 topic=0.8453) | train_sent_acc=48.29% | train_topic_acc=71.64% | dev_sent_macro_f1=0.2256 | dev_topic_macro_f1=0.2105 | dev_joint=0.4510 | objective=0.2180 | epoch_time=2350.566s
+Epoch 12/20 | lr=0.001000 | train_loss=1.6766 (sent=0.8349 topic=0.8417) | train_sent_acc=48.38% | train_topic_acc=71.64% | dev_sent_macro_f1=0.2256 | dev_topic_macro_f1=0.2105 | dev_joint=0.4510 | objective=0.2180 | epoch_time=2357.746s
+Epoch 13/20 | lr=0.001000 | train_loss=1.6770 (sent=0.8345 topic=0.8425) | train_sent_acc=48.24% | train_topic_acc=71.67% | dev_sent_macro_f1=0.2297 | dev_topic_macro_f1=0.2105 | dev_joint=0.4536 | objective=0.2201 | epoch_time=2355.756s
+Epoch 14/20 | lr=0.001000 | train_loss=1.7047 (sent=0.8510 topic=0.8537) | train_sent_acc=48.13% | train_topic_acc=71.61% | dev_sent_macro_f1=0.2061 | dev_topic_macro_f1=0.2105 | dev_joint=0.2558 | objective=0.2083 | epoch_time=2366.722s
+Epoch 15/20 | lr=0.001000 | train_loss=1.6847 (sent=0.8362 topic=0.8485) | train_sent_acc=49.01% | train_topic_acc=71.63% | dev_sent_macro_f1=0.2061 | dev_topic_macro_f1=0.2105 | dev_joint=0.2558 | objective=0.2083 | epoch_time=2363.409s
+Epoch 16/20 | lr=0.001000 | train_loss=1.6776 (sent=0.8346 topic=0.8430) | train_sent_acc=48.49% | train_topic_acc=71.66% | dev_sent_macro_f1=0.2052 | dev_topic_macro_f1=0.2105 | dev_joint=0.2552 | objective=0.2079 | epoch_time=2353.535s
+Epoch 17/20 | lr=0.001000 | train_loss=1.6738 (sent=0.8332 topic=0.8406) | train_sent_acc=49.19% | train_topic_acc=71.66% | dev_sent_macro_f1=0.2052 | dev_topic_macro_f1=0.2105 | dev_joint=0.2552 | objective=0.2079 | epoch_time=7566.633s
+Epoch 18/20 | lr=0.001000 | train_loss=1.6755 (sent=0.8359 topic=0.8395) | train_sent_acc=48.74% | train_topic_acc=71.67% | dev_sent_macro_f1=0.2258 | dev_topic_macro_f1=0.2105 | dev_joint=0.4517 | objective=0.2181 | epoch_time=4248.912s
+Epoch 19/20 | lr=0.001000 | train_loss=1.6775 (sent=0.8337 topic=0.8438) | train_sent_acc=48.59% | train_topic_acc=71.68% | dev_sent_macro_f1=0.2289 | dev_topic_macro_f1=0.2104 | dev_joint=0.4529 | objective=0.2196 | epoch_time=3319.377s
+Epoch 20/20 | lr=0.001000 | train_loss=1.6734 (sent=0.8327 topic=0.8407) | train_sent_acc=48.72% | train_topic_acc=71.67% | dev_sent_macro_f1=0.2059 | dev_topic_macro_f1=0.2104 | dev_joint=0.2546 | objective=0.2082 | epoch_time=3276.914s
+Loaded best checkpoint from: D:\My\University\Nam3\HK2\Java\Machine_learning\framework\ML_framework\examples\benchmark\results\JavaTorch\uit_vsfc_multitask\uit_vsfc_lstm_20260607_015932_cpu\best_model.bin
+[DashboardServer] Auto-terminating JVM for automated batch script.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 15h 33m 39s
+5 actionable tasks: 3 executed, 2 up-to-date

@@ -1,0 +1,38 @@
+[p1] device=cuda
+Files already downloaded and verified
+/home/huy/ai_final/venv/lib/python3.12/site-packages/torchvision/datasets/cifar.py:83: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  entry = pickle.load(f, encoding="latin1")
+Files already downloaded and verified
+[p1] params=4,692,426
+[p1] ep01 train_loss=1.7290 test_loss=1.1937 test_acc=56.90% (13.1s)
+[p1] ep02 train_loss=1.2841 test_loss=1.2812 test_acc=58.87% (11.8s)
+[p1] ep03 train_loss=1.0389 test_loss=0.8158 test_acc=70.72% (11.9s)
+[p1] ep04 train_loss=0.8837 test_loss=1.0015 test_acc=68.48% (12.7s)
+[p1] ep05 train_loss=0.7863 test_loss=0.6021 test_acc=78.73% (13.3s)
+[p1] ep06 train_loss=0.7219 test_loss=0.5771 test_acc=79.80% (13.3s)
+[p1] ep07 train_loss=0.6737 test_loss=0.5510 test_acc=80.87% (13.6s)
+[p1] ep08 train_loss=0.6359 test_loss=0.5245 test_acc=82.16% (13.1s)
+[p1] ep09 train_loss=0.6092 test_loss=0.6317 test_acc=79.12% (13.0s)
+[p1] ep10 train_loss=0.5859 test_loss=0.5526 test_acc=80.67% (13.1s)
+[p1] ep11 train_loss=0.5731 test_loss=0.6097 test_acc=79.77% (13.1s)
+[p1] ep12 train_loss=0.5561 test_loss=0.4933 test_acc=83.23% (13.2s)
+[p1] ep13 train_loss=0.5395 test_loss=0.4283 test_acc=84.97% (13.3s)
+[p1] ep14 train_loss=0.5244 test_loss=0.4450 test_acc=84.84% (13.4s)
+[p1] ep15 train_loss=0.5114 test_loss=0.4796 test_acc=84.00% (13.2s)
+[p1] ep16 train_loss=0.4998 test_loss=0.4281 test_acc=85.54% (13.5s)
+[p1] ep17 train_loss=0.4769 test_loss=0.4749 test_acc=83.77% (13.4s)
+[p1] ep18 train_loss=0.4715 test_loss=0.4346 test_acc=85.06% (13.5s)
+[p1] ep19 train_loss=0.4538 test_loss=0.4187 test_acc=85.44% (13.5s)
+[p1] ep20 train_loss=0.4353 test_loss=0.4954 test_acc=83.74% (13.5s)
+[p1] ep21 train_loss=0.4140 test_loss=0.4266 test_acc=85.49% (13.3s)
+[p1] ep22 train_loss=0.3960 test_loss=0.3614 test_acc=87.65% (14.0s)
+[p1] ep23 train_loss=0.3659 test_loss=0.3050 test_acc=89.82% (13.7s)
+[p1] ep24 train_loss=0.3425 test_loss=0.3153 test_acc=89.10% (14.3s)
+[p1] ep25 train_loss=0.3149 test_loss=0.3039 test_acc=90.05% (14.2s)
+[p1] ep26 train_loss=0.2754 test_loss=0.2511 test_acc=91.57% (12.9s)
+[p1] ep27 train_loss=0.2427 test_loss=0.2312 test_acc=92.11% (13.3s)
+[p1] ep28 train_loss=0.2189 test_loss=0.2092 test_acc=93.23% (12.9s)
+[p1] ep29 train_loss=0.1968 test_loss=0.2005 test_acc=93.13% (12.9s)
+[p1] ep30 train_loss=0.1849 test_loss=0.1978 test_acc=93.20% (12.6s)
+[p1] best test_acc=93.23%
+[p1] done. logs=/home/huy/ai_final/logs/p1_metrics.json ckpt=/home/huy/ai_final/checkpoints/p1_vgg13bn.pt

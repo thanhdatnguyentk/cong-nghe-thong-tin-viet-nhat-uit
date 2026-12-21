@@ -1,0 +1,23 @@
+BÁO CÁO PHÂN PHỐI LOẠI CÂU HỎI TRÊN DATASET
+========================================
+Tổng số mẫu: 5090
+
+PHÂN PHỐI TỔNG THỂ:
+Loại câu hỏi  Số lượng
+    Có/Không      1648
+      Cái gì      1120
+        Khác       816
+    Số lượng       668
+     Màu sắc       369
+   Con người       208
+    Nơi chốn       169
+     Tại sao        68
+ Như thế nào        21
+   Thời gian         3
+
+CHI TIẾT THEO TỪNG TẬP (SPLIT):
+q_type  Con người  Cái gì  Có/Không  Khác  Màu sắc  Như thế nào  Nơi chốn  Số lượng  Thời gian  Tại sao
+split                                                                                                  
+dev            40     251       347   173       62            3        25       129          1       17
+test           37     257       332   150       79            5        33       138          1       14
+train         131     612       969   493      228           13       111       401          1       37

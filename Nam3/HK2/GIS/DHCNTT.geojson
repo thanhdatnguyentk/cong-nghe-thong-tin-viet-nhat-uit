@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "DHCNTT",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "TenTruong": "ĐH Công nghệ thông tin (UIT)", "NamTLap": 2006, "NganhDaoTao": "CNTT", "SoLuongSV": 10000 }, "geometry": { "type": "Point", "coordinates": [ 106.803815148101236, 10.869825622745894 ] } }
+]
+}

@@ -1,0 +1,161 @@
+﻿Device: cuda
+  Epoch 1 batch 100/782  loss=1.9697
+  Epoch 1 batch 200/782  loss=1.9324
+  Epoch 1 batch 300/782  loss=1.7900
+  Epoch 1 batch 400/782  loss=1.7206
+  Epoch 1 batch 500/782  loss=1.6446
+  Epoch 1 batch 600/782  loss=1.6325
+  Epoch 1 batch 700/782  loss=1.6277
+Epoch 1/20  avg_loss=1.7924  train_acc=0.3446  test_acc=0.4628
+  Epoch 2 batch 100/782  loss=1.3226
+  Epoch 2 batch 200/782  loss=1.5054
+  Epoch 2 batch 300/782  loss=1.5415
+  Epoch 2 batch 400/782  loss=1.3950
+  Epoch 2 batch 500/782  loss=1.3307
+  Epoch 2 batch 600/782  loss=1.4470
+  Epoch 2 batch 700/782  loss=1.5873
+Epoch 2/20  avg_loss=1.4838  train_acc=0.4608  test_acc=0.5045
+  Epoch 3 batch 100/782  loss=1.2896
+  Epoch 3 batch 200/782  loss=1.4238
+  Epoch 3 batch 300/782  loss=1.5024
+  Epoch 3 batch 400/782  loss=1.2523
+  Epoch 3 batch 500/782  loss=1.2394
+  Epoch 3 batch 600/782  loss=1.3944
+  Epoch 3 batch 700/782  loss=1.5357
+Epoch 3/20  avg_loss=1.3737  train_acc=0.5045  test_acc=0.5391
+  Epoch 4 batch 100/782  loss=1.2231
+  Epoch 4 batch 200/782  loss=1.2357
+  Epoch 4 batch 300/782  loss=1.4362
+  Epoch 4 batch 400/782  loss=1.1500
+  Epoch 4 batch 500/782  loss=1.1521
+  Epoch 4 batch 600/782  loss=1.2741
+  Epoch 4 batch 700/782  loss=1.4920
+Epoch 4/20  avg_loss=1.2971  train_acc=0.5321  test_acc=0.5618
+  Epoch 5 batch 100/782  loss=1.1669
+  Epoch 5 batch 200/782  loss=1.2011
+  Epoch 5 batch 300/782  loss=1.3551
+  Epoch 5 batch 400/782  loss=1.1100
+  Epoch 5 batch 500/782  loss=1.0227
+  Epoch 5 batch 600/782  loss=1.1757
+  Epoch 5 batch 700/782  loss=1.5450
+Epoch 5/20  avg_loss=1.2345  train_acc=0.5595  test_acc=0.5840
+  Epoch 6 batch 100/782  loss=1.0400
+  Epoch 6 batch 200/782  loss=1.1543
+  Epoch 6 batch 300/782  loss=1.3097
+  Epoch 6 batch 400/782  loss=0.9583
+  Epoch 6 batch 500/782  loss=1.0221
+  Epoch 6 batch 600/782  loss=1.1857
+  Epoch 6 batch 700/782  loss=1.3722
+Epoch 6/20  avg_loss=1.1764  train_acc=0.5790  test_acc=0.5995
+  Epoch 7 batch 100/782  loss=0.9902
+  Epoch 7 batch 200/782  loss=1.0223
+  Epoch 7 batch 300/782  loss=1.2326
+  Epoch 7 batch 400/782  loss=0.9516
+  Epoch 7 batch 500/782  loss=0.8838
+  Epoch 7 batch 600/782  loss=1.0348
+  Epoch 7 batch 700/782  loss=1.2893
+Epoch 7/20  avg_loss=1.1248  train_acc=0.6006  test_acc=0.6169
+  Epoch 8 batch 100/782  loss=0.9506
+  Epoch 8 batch 200/782  loss=1.0276
+  Epoch 8 batch 300/782  loss=1.2455
+  Epoch 8 batch 400/782  loss=0.8660
+  Epoch 8 batch 500/782  loss=0.9431
+  Epoch 8 batch 600/782  loss=1.1116
+  Epoch 8 batch 700/782  loss=1.2128
+Epoch 8/20  avg_loss=1.0796  train_acc=0.6182  test_acc=0.6335
+  Epoch 9 batch 100/782  loss=0.8807
+  Epoch 9 batch 200/782  loss=1.0635
+  Epoch 9 batch 300/782  loss=1.1453
+  Epoch 9 batch 400/782  loss=0.8313
+  Epoch 9 batch 500/782  loss=0.7902
+  Epoch 9 batch 600/782  loss=1.0308
+  Epoch 9 batch 700/782  loss=1.1214
+Epoch 9/20  avg_loss=1.0368  train_acc=0.6333  test_acc=0.6469
+  Epoch 10 batch 100/782  loss=0.8744
+  Epoch 10 batch 200/782  loss=1.0042
+  Epoch 10 batch 300/782  loss=1.0849
+  Epoch 10 batch 400/782  loss=0.7999
+  Epoch 10 batch 500/782  loss=0.8766
+  Epoch 10 batch 600/782  loss=0.9080
+  Epoch 10 batch 700/782  loss=1.1414
+Epoch 10/20  avg_loss=1.0002  train_acc=0.6467  test_acc=0.6612
+  Epoch 11 batch 100/782  loss=0.7396
+  Epoch 11 batch 200/782  loss=0.9431
+  Epoch 11 batch 300/782  loss=1.0230
+  Epoch 11 batch 400/782  loss=0.7997
+  Epoch 11 batch 500/782  loss=0.7952
+  Epoch 11 batch 600/782  loss=0.9360
+  Epoch 11 batch 700/782  loss=1.1003
+Epoch 11/20  avg_loss=0.9626  train_acc=0.6608  test_acc=0.6653
+  Epoch 12 batch 100/782  loss=0.7068
+  Epoch 12 batch 200/782  loss=0.8955
+  Epoch 12 batch 300/782  loss=1.0225
+  Epoch 12 batch 400/782  loss=0.7918
+  Epoch 12 batch 500/782  loss=0.7695
+  Epoch 12 batch 600/782  loss=0.9489
+  Epoch 12 batch 700/782  loss=0.9444
+Epoch 12/20  avg_loss=0.9293  train_acc=0.6742  test_acc=0.6780
+  Epoch 13 batch 100/782  loss=0.7517
+  Epoch 13 batch 200/782  loss=0.9228
+  Epoch 13 batch 300/782  loss=0.9694
+  Epoch 13 batch 400/782  loss=0.7655
+  Epoch 13 batch 500/782  loss=0.7482
+  Epoch 13 batch 600/782  loss=0.8419
+  Epoch 13 batch 700/782  loss=1.0113
+Epoch 13/20  avg_loss=0.9014  train_acc=0.6822  test_acc=0.6861
+  Epoch 14 batch 100/782  loss=0.7318
+  Epoch 14 batch 200/782  loss=0.9634
+  Epoch 14 batch 300/782  loss=0.9994
+  Epoch 14 batch 400/782  loss=0.7272
+  Epoch 14 batch 500/782  loss=0.7111
+  Epoch 14 batch 600/782  loss=0.7841
+  Epoch 14 batch 700/782  loss=0.9650
+Epoch 14/20  avg_loss=0.8742  train_acc=0.6935  test_acc=0.6861
+  Epoch 15 batch 100/782  loss=0.7261
+  Epoch 15 batch 200/782  loss=0.8603
+  Epoch 15 batch 300/782  loss=0.9118
+  Epoch 15 batch 400/782  loss=0.6880
+  Epoch 15 batch 500/782  loss=0.6742
+  Epoch 15 batch 600/782  loss=0.8864
+  Epoch 15 batch 700/782  loss=0.9420
+Epoch 15/20  avg_loss=0.8453  train_acc=0.7024  test_acc=0.6988
+  Epoch 16 batch 100/782  loss=0.7092
+  Epoch 16 batch 200/782  loss=0.7490
+  Epoch 16 batch 300/782  loss=0.8636
+  Epoch 16 batch 400/782  loss=0.7614
+  Epoch 16 batch 500/782  loss=0.7083
+  Epoch 16 batch 600/782  loss=0.7797
+  Epoch 16 batch 700/782  loss=0.9517
+Epoch 16/20  avg_loss=0.8187  train_acc=0.7143  test_acc=0.7006
+  Epoch 17 batch 100/782  loss=0.5822
+  Epoch 17 batch 200/782  loss=0.8246
+  Epoch 17 batch 300/782  loss=0.7858
+  Epoch 17 batch 400/782  loss=0.6849
+  Epoch 17 batch 500/782  loss=0.7403
+  Epoch 17 batch 600/782  loss=0.7538
+  Epoch 17 batch 700/782  loss=0.8166
+Epoch 17/20  avg_loss=0.7954  train_acc=0.7210  test_acc=0.7030
+  Epoch 18 batch 100/782  loss=0.6008
+  Epoch 18 batch 200/782  loss=0.7900
+  Epoch 18 batch 300/782  loss=0.8760
+  Epoch 18 batch 400/782  loss=0.7116
+  Epoch 18 batch 500/782  loss=0.7484
+  Epoch 18 batch 600/782  loss=0.7407
+  Epoch 18 batch 700/782  loss=0.8535
+Epoch 18/20  avg_loss=0.7718  train_acc=0.7268  test_acc=0.7103
+  Epoch 19 batch 100/782  loss=0.5873
+  Epoch 19 batch 200/782  loss=0.6802
+  Epoch 19 batch 300/782  loss=0.7836
+  Epoch 19 batch 400/782  loss=0.7174
+  Epoch 19 batch 500/782  loss=0.7104
+  Epoch 19 batch 600/782  loss=0.7987
+  Epoch 19 batch 700/782  loss=0.8070
+Epoch 19/20  avg_loss=0.7494  train_acc=0.7399  test_acc=0.7157
+  Epoch 20 batch 100/782  loss=0.5405
+  Epoch 20 batch 200/782  loss=0.7532
+  Epoch 20 batch 300/782  loss=0.7792
+  Epoch 20 batch 400/782  loss=0.6646
+  Epoch 20 batch 500/782  loss=0.6128
+  Epoch 20 batch 600/782  loss=0.8067
+  Epoch 20 batch 700/782  loss=0.8300
+Epoch 20/20  avg_loss=0.7279  train_acc=0.7451  test_acc=0.7149

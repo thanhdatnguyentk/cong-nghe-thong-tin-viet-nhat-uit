@@ -1,0 +1,355 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileKernelsPtx UP-TO-DATE
+> Task :core:ensureKernelsPtx NO-SOURCE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :examples:compileJava NO-SOURCE
+> Task :examples:ensureKernelsPtx NO-SOURCE
+> Task :examples:processResources NO-SOURCE
+> Task :examples:classes UP-TO-DATE
+
+> Task :examples:runTrainViTCifar10
+Preparing CIFAR-10 data...
+Loading subsets of CIFAR-10 clusters...
+Initializing Vision Transformer (ViT)...
+Moving ViT to GPU...
+[CUDAOps] Loaded PTX kernels from: D:\My\University\Nam3\HK2\Java\Machine_learning\framework\ML_framework\examples\..\bin\kernels.ptx
+[CUDAOps] Resolving PTX function symbols...
+[CUDAOps] PTX function resolution complete.
+[CUDAOps] Creating CUDA streams...
+[CUDAOps] Binding streams to cuBLAS/cuDNN handles...
+[CUDAOps] CUDA initialization complete.
+Starting Training Loop...
+[DashboardServer] Started at http://localhost:7070 [Task: generic]
+  [Epoch 1/20] Batch 10/156 | Loss: 7.3850 | Acc: 0.1281 | LR: 0.000500
+  [Epoch 1/20] Batch 20/156 | Loss: 6.2462 | Acc: 0.1387 | LR: 0.000500
+  [Epoch 1/20] Batch 30/156 | Loss: 5.5168 | Acc: 0.1479 | LR: 0.000500
+  [Epoch 1/20] Batch 40/156 | Loss: 5.5007 | Acc: 0.1504 | LR: 0.000500
+  [Epoch 1/20] Batch 50/156 | Loss: 4.9566 | Acc: 0.1538 | LR: 0.000500
+  [Epoch 1/20] Batch 60/156 | Loss: 4.6741 | Acc: 0.1504 | LR: 0.000500
+  [Epoch 1/20] Batch 70/156 | Loss: 4.5350 | Acc: 0.1519 | LR: 0.000500
+  [Epoch 1/20] Batch 80/156 | Loss: 4.2343 | Acc: 0.1503 | LR: 0.000500
+  [Epoch 1/20] Batch 90/156 | Loss: 4.4807 | Acc: 0.1463 | LR: 0.000500
+  [Epoch 1/20] Batch 100/156 | Loss: 4.0114 | Acc: 0.1443 | LR: 0.000500
+  [Epoch 1/20] Batch 110/156 | Loss: 3.9777 | Acc: 0.1430 | LR: 0.000500
+  [Epoch 1/20] Batch 120/156 | Loss: 3.8374 | Acc: 0.1412 | LR: 0.000500
+  [Epoch 1/20] Batch 130/156 | Loss: 3.8712 | Acc: 0.1406 | LR: 0.000500
+  [Epoch 1/20] Batch 140/156 | Loss: 3.7318 | Acc: 0.1394 | LR: 0.000500
+  [Epoch 1/20] Batch 150/156 | Loss: 3.6627 | Acc: 0.1369 | LR: 0.000500
+>>> Epoch 1/20 | Loss: 4.5839 | Train Acc: 0.1357 | Test Acc: 0.1230 | Time: 595486ms
+  [Epoch 2/20] Batch 10/156 | Loss: 3.2783 | Acc: 0.1164 | LR: 0.000500
+  [Epoch 2/20] Batch 20/156 | Loss: 3.3473 | Acc: 0.1211 | LR: 0.000500
+  [Epoch 2/20] Batch 30/156 | Loss: 3.2248 | Acc: 0.1198 | LR: 0.000500
+  [Epoch 2/20] Batch 40/156 | Loss: 3.0711 | Acc: 0.1211 | LR: 0.000500
+  [Epoch 2/20] Batch 50/156 | Loss: 3.0644 | Acc: 0.1205 | LR: 0.000500
+  [Epoch 2/20] Batch 60/156 | Loss: 2.9014 | Acc: 0.1193 | LR: 0.000500
+  [Epoch 2/20] Batch 70/156 | Loss: 2.7790 | Acc: 0.1225 | LR: 0.000500
+  [Epoch 2/20] Batch 80/156 | Loss: 3.0285 | Acc: 0.1232 | LR: 0.000500
+  [Epoch 2/20] Batch 90/156 | Loss: 2.8889 | Acc: 0.1256 | LR: 0.000500
+  [Epoch 2/20] Batch 100/156 | Loss: 2.6984 | Acc: 0.1287 | LR: 0.000500
+  [Epoch 2/20] Batch 110/156 | Loss: 2.7622 | Acc: 0.1300 | LR: 0.000500
+  [Epoch 2/20] Batch 120/156 | Loss: 2.9060 | Acc: 0.1311 | LR: 0.000500
+  [Epoch 2/20] Batch 130/156 | Loss: 3.0218 | Acc: 0.1310 | LR: 0.000500
+  [Epoch 2/20] Batch 140/156 | Loss: 2.8123 | Acc: 0.1324 | LR: 0.000500
+  [Epoch 2/20] Batch 150/156 | Loss: 2.8708 | Acc: 0.1324 | LR: 0.000500
+>>> Epoch 2/20 | Loss: 2.9560 | Train Acc: 0.1327 | Test Acc: 0.1575 | Time: 633490ms
+  [Epoch 3/20] Batch 10/156 | Loss: 2.6833 | Acc: 0.1383 | LR: 0.000500
+  [Epoch 3/20] Batch 20/156 | Loss: 2.5574 | Acc: 0.1383 | LR: 0.000500
+  [Epoch 3/20] Batch 30/156 | Loss: 2.4918 | Acc: 0.1427 | LR: 0.000500
+  [Epoch 3/20] Batch 40/156 | Loss: 2.3472 | Acc: 0.1434 | LR: 0.000500
+  [Epoch 3/20] Batch 50/156 | Loss: 2.7291 | Acc: 0.1475 | LR: 0.000500
+  [Epoch 3/20] Batch 60/156 | Loss: 2.4444 | Acc: 0.1484 | LR: 0.000500
+  [Epoch 3/20] Batch 70/156 | Loss: 2.5641 | Acc: 0.1485 | LR: 0.000500
+  [Epoch 3/20] Batch 80/156 | Loss: 2.3956 | Acc: 0.1490 | LR: 0.000500
+  [Epoch 3/20] Batch 90/156 | Loss: 2.6798 | Acc: 0.1516 | LR: 0.000500
+  [Epoch 3/20] Batch 100/156 | Loss: 2.5118 | Acc: 0.1527 | LR: 0.000500
+  [Epoch 3/20] Batch 110/156 | Loss: 2.3784 | Acc: 0.1552 | LR: 0.000500
+  [Epoch 3/20] Batch 120/156 | Loss: 2.7542 | Acc: 0.1554 | LR: 0.000500
+  [Epoch 3/20] Batch 130/156 | Loss: 2.6690 | Acc: 0.1567 | LR: 0.000500
+  [Epoch 3/20] Batch 140/156 | Loss: 2.3879 | Acc: 0.1569 | LR: 0.000500
+  [Epoch 3/20] Batch 150/156 | Loss: 2.3519 | Acc: 0.1579 | LR: 0.000500
+>>> Epoch 3/20 | Loss: 2.5702 | Train Acc: 0.1593 | Test Acc: 0.1855 | Time: 627001ms
+  [Epoch 4/20] Batch 10/156 | Loss: 2.4220 | Acc: 0.1641 | LR: 0.000500
+  [Epoch 4/20] Batch 20/156 | Loss: 2.4628 | Acc: 0.1715 | LR: 0.000500
+  [Epoch 4/20] Batch 30/156 | Loss: 2.4063 | Acc: 0.1701 | LR: 0.000500
+  [Epoch 4/20] Batch 40/156 | Loss: 2.6534 | Acc: 0.1717 | LR: 0.000500
+  [Epoch 4/20] Batch 50/156 | Loss: 2.5210 | Acc: 0.1728 | LR: 0.000500
+  [Epoch 4/20] Batch 60/156 | Loss: 2.3877 | Acc: 0.1736 | LR: 0.000500
+  [Epoch 4/20] Batch 70/156 | Loss: 2.5002 | Acc: 0.1750 | LR: 0.000500
+  [Epoch 4/20] Batch 80/156 | Loss: 2.3910 | Acc: 0.1766 | LR: 0.000500
+  [Epoch 4/20] Batch 90/156 | Loss: 2.4826 | Acc: 0.1773 | LR: 0.000500
+  [Epoch 4/20] Batch 100/156 | Loss: 2.1056 | Acc: 0.1790 | LR: 0.000500
+  [Epoch 4/20] Batch 110/156 | Loss: 2.4102 | Acc: 0.1783 | LR: 0.000500
+  [Epoch 4/20] Batch 120/156 | Loss: 2.5075 | Acc: 0.1790 | LR: 0.000500
+  [Epoch 4/20] Batch 130/156 | Loss: 2.2038 | Acc: 0.1799 | LR: 0.000500
+  [Epoch 4/20] Batch 140/156 | Loss: 2.3321 | Acc: 0.1799 | LR: 0.000500
+  [Epoch 4/20] Batch 150/156 | Loss: 2.2584 | Acc: 0.1797 | LR: 0.000500
+>>> Epoch 4/20 | Loss: 2.4115 | Train Acc: 0.1796 | Test Acc: 0.1990 | Time: 594574ms
+  [Epoch 5/20] Batch 10/156 | Loss: 2.2697 | Acc: 0.1977 | LR: 0.000500
+  [Epoch 5/20] Batch 20/156 | Loss: 2.2882 | Acc: 0.1988 | LR: 0.000500
+  [Epoch 5/20] Batch 30/156 | Loss: 2.3910 | Acc: 0.1909 | LR: 0.000500
+  [Epoch 5/20] Batch 40/156 | Loss: 2.4483 | Acc: 0.1900 | LR: 0.000500
+  [Epoch 5/20] Batch 50/156 | Loss: 2.2729 | Acc: 0.1880 | LR: 0.000500
+  [Epoch 5/20] Batch 60/156 | Loss: 2.5784 | Acc: 0.1883 | LR: 0.000500
+  [Epoch 5/20] Batch 70/156 | Loss: 2.3221 | Acc: 0.1853 | LR: 0.000500
+  [Epoch 5/20] Batch 80/156 | Loss: 2.4018 | Acc: 0.1878 | LR: 0.000500
+  [Epoch 5/20] Batch 90/156 | Loss: 2.2522 | Acc: 0.1880 | LR: 0.000500
+  [Epoch 5/20] Batch 100/156 | Loss: 2.3431 | Acc: 0.1892 | LR: 0.000500
+  [Epoch 5/20] Batch 110/156 | Loss: 2.2602 | Acc: 0.1895 | LR: 0.000500
+  [Epoch 5/20] Batch 120/156 | Loss: 2.1912 | Acc: 0.1915 | LR: 0.000500
+  [Epoch 5/20] Batch 130/156 | Loss: 2.2567 | Acc: 0.1908 | LR: 0.000500
+  [Epoch 5/20] Batch 140/156 | Loss: 2.3254 | Acc: 0.1906 | LR: 0.000500
+  [Epoch 5/20] Batch 150/156 | Loss: 2.2315 | Acc: 0.1906 | LR: 0.000500
+>>> Epoch 5/20 | Loss: 2.3218 | Train Acc: 0.1901 | Test Acc: 0.2160 | Time: 578268ms
+  [Epoch 6/20] Batch 10/156 | Loss: 2.3711 | Acc: 0.1898 | LR: 0.000250
+  [Epoch 6/20] Batch 20/156 | Loss: 2.3409 | Acc: 0.1937 | LR: 0.000250
+  [Epoch 6/20] Batch 30/156 | Loss: 2.2962 | Acc: 0.1984 | LR: 0.000250
+  [Epoch 6/20] Batch 40/156 | Loss: 2.2452 | Acc: 0.1980 | LR: 0.000250
+  [Epoch 6/20] Batch 50/156 | Loss: 2.2555 | Acc: 0.2016 | LR: 0.000250
+  [Epoch 6/20] Batch 60/156 | Loss: 2.2056 | Acc: 0.2062 | LR: 0.000250
+  [Epoch 6/20] Batch 70/156 | Loss: 2.3763 | Acc: 0.2046 | LR: 0.000250
+  [Epoch 6/20] Batch 80/156 | Loss: 2.4808 | Acc: 0.2009 | LR: 0.000250
+  [Epoch 6/20] Batch 90/156 | Loss: 2.3279 | Acc: 0.1996 | LR: 0.000250
+  [Epoch 6/20] Batch 100/156 | Loss: 2.1208 | Acc: 0.1979 | LR: 0.000250
+  [Epoch 6/20] Batch 110/156 | Loss: 2.3679 | Acc: 0.1974 | LR: 0.000250
+  [Epoch 6/20] Batch 120/156 | Loss: 2.3035 | Acc: 0.1977 | LR: 0.000250
+  [Epoch 6/20] Batch 130/156 | Loss: 2.2397 | Acc: 0.1974 | LR: 0.000250
+  [Epoch 6/20] Batch 140/156 | Loss: 2.1155 | Acc: 0.1976 | LR: 0.000250
+  [Epoch 6/20] Batch 150/156 | Loss: 2.2176 | Acc: 0.1976 | LR: 0.000250
+>>> Epoch 6/20 | Loss: 2.2716 | Train Acc: 0.1976 | Test Acc: 0.2135 | Time: 541369ms
+  [Epoch 7/20] Batch 10/156 | Loss: 2.2816 | Acc: 0.2070 | LR: 0.000250
+  [Epoch 7/20] Batch 20/156 | Loss: 2.2782 | Acc: 0.2125 | LR: 0.000250
+  [Epoch 7/20] Batch 30/156 | Loss: 2.2232 | Acc: 0.2146 | LR: 0.000250
+  [Epoch 7/20] Batch 40/156 | Loss: 1.9787 | Acc: 0.2121 | LR: 0.000250
+  [Epoch 7/20] Batch 50/156 | Loss: 2.1115 | Acc: 0.2087 | LR: 0.000250
+  [Epoch 7/20] Batch 60/156 | Loss: 2.2461 | Acc: 0.2049 | LR: 0.000250
+  [Epoch 7/20] Batch 70/156 | Loss: 2.3343 | Acc: 0.2042 | LR: 0.000250
+  [Epoch 7/20] Batch 80/156 | Loss: 2.2837 | Acc: 0.2032 | LR: 0.000250
+  [Epoch 7/20] Batch 90/156 | Loss: 2.1370 | Acc: 0.2038 | LR: 0.000250
+  [Epoch 7/20] Batch 100/156 | Loss: 2.3842 | Acc: 0.2031 | LR: 0.000250
+  [Epoch 7/20] Batch 110/156 | Loss: 2.2037 | Acc: 0.2026 | LR: 0.000250
+  [Epoch 7/20] Batch 120/156 | Loss: 2.2999 | Acc: 0.2035 | LR: 0.000250
+  [Epoch 7/20] Batch 130/156 | Loss: 2.0904 | Acc: 0.2037 | LR: 0.000250
+  [Epoch 7/20] Batch 140/156 | Loss: 2.0591 | Acc: 0.2041 | LR: 0.000250
+  [Epoch 7/20] Batch 150/156 | Loss: 2.3207 | Acc: 0.2035 | LR: 0.000250
+>>> Epoch 7/20 | Loss: 2.2449 | Train Acc: 0.2027 | Test Acc: 0.2200 | Time: 525877ms
+  [Epoch 8/20] Batch 10/156 | Loss: 2.3527 | Acc: 0.1773 | LR: 0.000250
+  [Epoch 8/20] Batch 20/156 | Loss: 2.2896 | Acc: 0.1895 | LR: 0.000250
+  [Epoch 8/20] Batch 30/156 | Loss: 2.3016 | Acc: 0.1951 | LR: 0.000250
+  [Epoch 8/20] Batch 40/156 | Loss: 2.2002 | Acc: 0.1998 | LR: 0.000250
+  [Epoch 8/20] Batch 50/156 | Loss: 2.1832 | Acc: 0.2052 | LR: 0.000250
+  [Epoch 8/20] Batch 60/156 | Loss: 2.2623 | Acc: 0.2043 | LR: 0.000250
+  [Epoch 8/20] Batch 70/156 | Loss: 2.3278 | Acc: 0.2054 | LR: 0.000250
+  [Epoch 8/20] Batch 80/156 | Loss: 2.2575 | Acc: 0.2033 | LR: 0.000250
+  [Epoch 8/20] Batch 90/156 | Loss: 2.1767 | Acc: 0.2034 | LR: 0.000250
+  [Epoch 8/20] Batch 100/156 | Loss: 2.3643 | Acc: 0.2022 | LR: 0.000250
+  [Epoch 8/20] Batch 110/156 | Loss: 2.1817 | Acc: 0.2046 | LR: 0.000250
+  [Epoch 8/20] Batch 120/156 | Loss: 2.2533 | Acc: 0.2052 | LR: 0.000250
+  [Epoch 8/20] Batch 130/156 | Loss: 2.1263 | Acc: 0.2058 | LR: 0.000250
+  [Epoch 8/20] Batch 140/156 | Loss: 2.2973 | Acc: 0.2050 | LR: 0.000250
+  [Epoch 8/20] Batch 150/156 | Loss: 2.2304 | Acc: 0.2046 | LR: 0.000250
+>>> Epoch 8/20 | Loss: 2.2184 | Train Acc: 0.2041 | Test Acc: 0.2235 | Time: 270702ms
+  [Epoch 9/20] Batch 10/156 | Loss: 2.0768 | Acc: 0.2016 | LR: 0.000250
+  [Epoch 9/20] Batch 20/156 | Loss: 2.2248 | Acc: 0.1973 | LR: 0.000250
+  [Epoch 9/20] Batch 30/156 | Loss: 2.3266 | Acc: 0.1992 | LR: 0.000250
+  [Epoch 9/20] Batch 40/156 | Loss: 2.3356 | Acc: 0.2047 | LR: 0.000250
+  [Epoch 9/20] Batch 50/156 | Loss: 2.1546 | Acc: 0.2083 | LR: 0.000250
+  [Epoch 9/20] Batch 60/156 | Loss: 2.1981 | Acc: 0.2087 | LR: 0.000250
+  [Epoch 9/20] Batch 70/156 | Loss: 2.3523 | Acc: 0.2095 | LR: 0.000250
+  [Epoch 9/20] Batch 80/156 | Loss: 2.2282 | Acc: 0.2098 | LR: 0.000250
+  [Epoch 9/20] Batch 90/156 | Loss: 2.2737 | Acc: 0.2089 | LR: 0.000250
+  [Epoch 9/20] Batch 100/156 | Loss: 2.1604 | Acc: 0.2095 | LR: 0.000250
+  [Epoch 9/20] Batch 110/156 | Loss: 2.0507 | Acc: 0.2108 | LR: 0.000250
+  [Epoch 9/20] Batch 120/156 | Loss: 2.1747 | Acc: 0.2109 | LR: 0.000250
+  [Epoch 9/20] Batch 130/156 | Loss: 2.2180 | Acc: 0.2097 | LR: 0.000250
+  [Epoch 9/20] Batch 140/156 | Loss: 2.1766 | Acc: 0.2088 | LR: 0.000250
+  [Epoch 9/20] Batch 150/156 | Loss: 2.1645 | Acc: 0.2086 | LR: 0.000250
+>>> Epoch 9/20 | Loss: 2.1956 | Train Acc: 0.2077 | Test Acc: 0.2315 | Time: 268729ms
+  [Epoch 10/20] Batch 10/156 | Loss: 2.1893 | Acc: 0.2102 | LR: 0.000250
+  [Epoch 10/20] Batch 20/156 | Loss: 2.0682 | Acc: 0.2109 | LR: 0.000250
+  [Epoch 10/20] Batch 30/156 | Loss: 2.0361 | Acc: 0.2148 | LR: 0.000250
+  [Epoch 10/20] Batch 40/156 | Loss: 2.1929 | Acc: 0.2133 | LR: 0.000250
+  [Epoch 10/20] Batch 50/156 | Loss: 2.1736 | Acc: 0.2145 | LR: 0.000250
+  [Epoch 10/20] Batch 60/156 | Loss: 2.1535 | Acc: 0.2142 | LR: 0.000250
+  [Epoch 10/20] Batch 70/156 | Loss: 2.1750 | Acc: 0.2122 | LR: 0.000250
+  [Epoch 10/20] Batch 80/156 | Loss: 2.2484 | Acc: 0.2103 | LR: 0.000250
+  [Epoch 10/20] Batch 90/156 | Loss: 2.1189 | Acc: 0.2097 | LR: 0.000250
+  [Epoch 10/20] Batch 100/156 | Loss: 2.1211 | Acc: 0.2109 | LR: 0.000250
+  [Epoch 10/20] Batch 110/156 | Loss: 2.2192 | Acc: 0.2107 | LR: 0.000250
+  [Epoch 10/20] Batch 120/156 | Loss: 2.1813 | Acc: 0.2094 | LR: 0.000250
+  [Epoch 10/20] Batch 130/156 | Loss: 2.2026 | Acc: 0.2091 | LR: 0.000250
+  [Epoch 10/20] Batch 140/156 | Loss: 2.1813 | Acc: 0.2101 | LR: 0.000250
+  [Epoch 10/20] Batch 150/156 | Loss: 2.1580 | Acc: 0.2106 | LR: 0.000250
+>>> Epoch 10/20 | Loss: 2.1739 | Train Acc: 0.2109 | Test Acc: 0.2350 | Time: 261114ms
+  [Epoch 11/20] Batch 10/156 | Loss: 2.0290 | Acc: 0.2281 | LR: 0.000125
+  [Epoch 11/20] Batch 20/156 | Loss: 2.0512 | Acc: 0.2168 | LR: 0.000125
+  [Epoch 11/20] Batch 30/156 | Loss: 2.2682 | Acc: 0.2156 | LR: 0.000125
+  [Epoch 11/20] Batch 40/156 | Loss: 2.1401 | Acc: 0.2113 | LR: 0.000125
+  [Epoch 11/20] Batch 50/156 | Loss: 1.9657 | Acc: 0.2119 | LR: 0.000125
+  [Epoch 11/20] Batch 60/156 | Loss: 2.2240 | Acc: 0.2105 | LR: 0.000125
+  [Epoch 11/20] Batch 70/156 | Loss: 2.1201 | Acc: 0.2109 | LR: 0.000125
+  [Epoch 11/20] Batch 80/156 | Loss: 2.1277 | Acc: 0.2106 | LR: 0.000125
+  [Epoch 11/20] Batch 90/156 | Loss: 2.1615 | Acc: 0.2098 | LR: 0.000125
+  [Epoch 11/20] Batch 100/156 | Loss: 2.1680 | Acc: 0.2100 | LR: 0.000125
+  [Epoch 11/20] Batch 110/156 | Loss: 2.0609 | Acc: 0.2112 | LR: 0.000125
+  [Epoch 11/20] Batch 120/156 | Loss: 2.2984 | Acc: 0.2112 | LR: 0.000125
+  [Epoch 11/20] Batch 130/156 | Loss: 2.1422 | Acc: 0.2115 | LR: 0.000125
+  [Epoch 11/20] Batch 140/156 | Loss: 2.1224 | Acc: 0.2123 | LR: 0.000125
+  [Epoch 11/20] Batch 150/156 | Loss: 2.0480 | Acc: 0.2128 | LR: 0.000125
+>>> Epoch 11/20 | Loss: 2.1616 | Train Acc: 0.2130 | Test Acc: 0.2380 | Time: 269215ms
+  [Epoch 12/20] Batch 10/156 | Loss: 2.0311 | Acc: 0.2094 | LR: 0.000125
+  [Epoch 12/20] Batch 20/156 | Loss: 2.1213 | Acc: 0.2102 | LR: 0.000125
+  [Epoch 12/20] Batch 30/156 | Loss: 1.9742 | Acc: 0.2135 | LR: 0.000125
+  [Epoch 12/20] Batch 40/156 | Loss: 2.1886 | Acc: 0.2115 | LR: 0.000125
+  [Epoch 12/20] Batch 50/156 | Loss: 2.3223 | Acc: 0.2100 | LR: 0.000125
+  [Epoch 12/20] Batch 60/156 | Loss: 2.1099 | Acc: 0.2095 | LR: 0.000125
+  [Epoch 12/20] Batch 70/156 | Loss: 2.1842 | Acc: 0.2104 | LR: 0.000125
+  [Epoch 12/20] Batch 80/156 | Loss: 2.2747 | Acc: 0.2110 | LR: 0.000125
+  [Epoch 12/20] Batch 90/156 | Loss: 2.0424 | Acc: 0.2122 | LR: 0.000125
+  [Epoch 12/20] Batch 100/156 | Loss: 2.1699 | Acc: 0.2123 | LR: 0.000125
+  [Epoch 12/20] Batch 110/156 | Loss: 2.1304 | Acc: 0.2125 | LR: 0.000125
+  [Epoch 12/20] Batch 120/156 | Loss: 2.2560 | Acc: 0.2126 | LR: 0.000125
+  [Epoch 12/20] Batch 130/156 | Loss: 2.1766 | Acc: 0.2123 | LR: 0.000125
+  [Epoch 12/20] Batch 140/156 | Loss: 2.0743 | Acc: 0.2129 | LR: 0.000125
+  [Epoch 12/20] Batch 150/156 | Loss: 2.2683 | Acc: 0.2145 | LR: 0.000125
+>>> Epoch 12/20 | Loss: 2.1511 | Train Acc: 0.2140 | Test Acc: 0.2395 | Time: 267268ms
+  [Epoch 13/20] Batch 10/156 | Loss: 2.1018 | Acc: 0.2172 | LR: 0.000125
+  [Epoch 13/20] Batch 20/156 | Loss: 2.1513 | Acc: 0.2168 | LR: 0.000125
+  [Epoch 13/20] Batch 30/156 | Loss: 2.1475 | Acc: 0.2133 | LR: 0.000125
+  [Epoch 13/20] Batch 40/156 | Loss: 2.0565 | Acc: 0.2162 | LR: 0.000125
+  [Epoch 13/20] Batch 50/156 | Loss: 2.1047 | Acc: 0.2167 | LR: 0.000125
+  [Epoch 13/20] Batch 60/156 | Loss: 2.0629 | Acc: 0.2146 | LR: 0.000125
+  [Epoch 13/20] Batch 70/156 | Loss: 2.1626 | Acc: 0.2141 | LR: 0.000125
+  [Epoch 13/20] Batch 80/156 | Loss: 2.0766 | Acc: 0.2138 | LR: 0.000125
+  [Epoch 13/20] Batch 90/156 | Loss: 2.1018 | Acc: 0.2140 | LR: 0.000125
+  [Epoch 13/20] Batch 100/156 | Loss: 2.1518 | Acc: 0.2137 | LR: 0.000125
+  [Epoch 13/20] Batch 110/156 | Loss: 2.0226 | Acc: 0.2137 | LR: 0.000125
+  [Epoch 13/20] Batch 120/156 | Loss: 2.1123 | Acc: 0.2148 | LR: 0.000125
+  [Epoch 13/20] Batch 130/156 | Loss: 2.1174 | Acc: 0.2160 | LR: 0.000125
+  [Epoch 13/20] Batch 140/156 | Loss: 2.1798 | Acc: 0.2160 | LR: 0.000125
+  [Epoch 13/20] Batch 150/156 | Loss: 2.1203 | Acc: 0.2163 | LR: 0.000125
+>>> Epoch 13/20 | Loss: 2.1443 | Train Acc: 0.2158 | Test Acc: 0.2420 | Time: 268649ms
+  [Epoch 14/20] Batch 10/156 | Loss: 2.1314 | Acc: 0.2047 | LR: 0.000125
+  [Epoch 14/20] Batch 20/156 | Loss: 2.0491 | Acc: 0.2031 | LR: 0.000125
+  [Epoch 14/20] Batch 30/156 | Loss: 1.9999 | Acc: 0.2115 | LR: 0.000125
+  [Epoch 14/20] Batch 40/156 | Loss: 2.1775 | Acc: 0.2119 | LR: 0.000125
+  [Epoch 14/20] Batch 50/156 | Loss: 2.1264 | Acc: 0.2102 | LR: 0.000125
+  [Epoch 14/20] Batch 60/156 | Loss: 2.3163 | Acc: 0.2134 | LR: 0.000125
+  [Epoch 14/20] Batch 70/156 | Loss: 2.0358 | Acc: 0.2106 | LR: 0.000125
+  [Epoch 14/20] Batch 80/156 | Loss: 2.0110 | Acc: 0.2120 | LR: 0.000125
+  [Epoch 14/20] Batch 90/156 | Loss: 2.2503 | Acc: 0.2134 | LR: 0.000125
+  [Epoch 14/20] Batch 100/156 | Loss: 2.1486 | Acc: 0.2155 | LR: 0.000125
+  [Epoch 14/20] Batch 110/156 | Loss: 2.0072 | Acc: 0.2160 | LR: 0.000125
+  [Epoch 14/20] Batch 120/156 | Loss: 2.1184 | Acc: 0.2162 | LR: 0.000125
+  [Epoch 14/20] Batch 130/156 | Loss: 2.2096 | Acc: 0.2163 | LR: 0.000125
+  [Epoch 14/20] Batch 140/156 | Loss: 2.0359 | Acc: 0.2167 | LR: 0.000125
+  [Epoch 14/20] Batch 150/156 | Loss: 2.0807 | Acc: 0.2168 | LR: 0.000125
+>>> Epoch 14/20 | Loss: 2.1347 | Train Acc: 0.2159 | Test Acc: 0.2425 | Time: 264420ms
+  [Epoch 15/20] Batch 10/156 | Loss: 2.2587 | Acc: 0.2070 | LR: 0.000125
+  [Epoch 15/20] Batch 20/156 | Loss: 2.1023 | Acc: 0.2137 | LR: 0.000125
+  [Epoch 15/20] Batch 30/156 | Loss: 2.1251 | Acc: 0.2227 | LR: 0.000125
+  [Epoch 15/20] Batch 40/156 | Loss: 2.0921 | Acc: 0.2225 | LR: 0.000125
+  [Epoch 15/20] Batch 50/156 | Loss: 2.0602 | Acc: 0.2203 | LR: 0.000125
+  [Epoch 15/20] Batch 60/156 | Loss: 2.1281 | Acc: 0.2194 | LR: 0.000125
+  [Epoch 15/20] Batch 70/156 | Loss: 2.2355 | Acc: 0.2189 | LR: 0.000125
+  [Epoch 15/20] Batch 80/156 | Loss: 2.1105 | Acc: 0.2188 | LR: 0.000125
+  [Epoch 15/20] Batch 90/156 | Loss: 1.9598 | Acc: 0.2181 | LR: 0.000125
+  [Epoch 15/20] Batch 100/156 | Loss: 2.1702 | Acc: 0.2179 | LR: 0.000125
+  [Epoch 15/20] Batch 110/156 | Loss: 2.0519 | Acc: 0.2172 | LR: 0.000125
+  [Epoch 15/20] Batch 120/156 | Loss: 2.0827 | Acc: 0.2168 | LR: 0.000125
+  [Epoch 15/20] Batch 130/156 | Loss: 2.2150 | Acc: 0.2174 | LR: 0.000125
+  [Epoch 15/20] Batch 140/156 | Loss: 2.0337 | Acc: 0.2188 | LR: 0.000125
+  [Epoch 15/20] Batch 150/156 | Loss: 2.1729 | Acc: 0.2196 | LR: 0.000125
+>>> Epoch 15/20 | Loss: 2.1264 | Train Acc: 0.2198 | Test Acc: 0.2435 | Time: 260808ms
+  [Epoch 16/20] Batch 10/156 | Loss: 2.2357 | Acc: 0.2180 | LR: 0.000063
+  [Epoch 16/20] Batch 20/156 | Loss: 2.1401 | Acc: 0.2117 | LR: 0.000063
+  [Epoch 16/20] Batch 30/156 | Loss: 2.0752 | Acc: 0.2138 | LR: 0.000063
+  [Epoch 16/20] Batch 40/156 | Loss: 2.1731 | Acc: 0.2137 | LR: 0.000063
+  [Epoch 16/20] Batch 50/156 | Loss: 2.0809 | Acc: 0.2148 | LR: 0.000063
+  [Epoch 16/20] Batch 60/156 | Loss: 2.2212 | Acc: 0.2147 | LR: 0.000063
+  [Epoch 16/20] Batch 70/156 | Loss: 2.1885 | Acc: 0.2175 | LR: 0.000063
+  [Epoch 16/20] Batch 80/156 | Loss: 2.1597 | Acc: 0.2185 | LR: 0.000063
+  [Epoch 16/20] Batch 90/156 | Loss: 2.1033 | Acc: 0.2196 | LR: 0.000063
+  [Epoch 16/20] Batch 100/156 | Loss: 2.2427 | Acc: 0.2202 | LR: 0.000063
+  [Epoch 16/20] Batch 110/156 | Loss: 2.1521 | Acc: 0.2207 | LR: 0.000063
+  [Epoch 16/20] Batch 120/156 | Loss: 2.0497 | Acc: 0.2200 | LR: 0.000063
+  [Epoch 16/20] Batch 130/156 | Loss: 2.0408 | Acc: 0.2200 | LR: 0.000063
+  [Epoch 16/20] Batch 140/156 | Loss: 2.1125 | Acc: 0.2194 | LR: 0.000063
+  [Epoch 16/20] Batch 150/156 | Loss: 2.1966 | Acc: 0.2202 | LR: 0.000063
+>>> Epoch 16/20 | Loss: 2.1214 | Train Acc: 0.2201 | Test Acc: 0.2485 | Time: 259929ms
+  [Epoch 17/20] Batch 10/156 | Loss: 2.3895 | Acc: 0.2023 | LR: 0.000063
+  [Epoch 17/20] Batch 20/156 | Loss: 2.1455 | Acc: 0.2117 | LR: 0.000063
+  [Epoch 17/20] Batch 30/156 | Loss: 1.9697 | Acc: 0.2146 | LR: 0.000063
+  [Epoch 17/20] Batch 40/156 | Loss: 2.1434 | Acc: 0.2160 | LR: 0.000063
+  [Epoch 17/20] Batch 50/156 | Loss: 2.1056 | Acc: 0.2150 | LR: 0.000063
+  [Epoch 17/20] Batch 60/156 | Loss: 2.1304 | Acc: 0.2174 | LR: 0.000063
+  [Epoch 17/20] Batch 70/156 | Loss: 2.0508 | Acc: 0.2171 | LR: 0.000063
+  [Epoch 17/20] Batch 80/156 | Loss: 2.1514 | Acc: 0.2186 | LR: 0.000063
+  [Epoch 17/20] Batch 90/156 | Loss: 2.1898 | Acc: 0.2169 | LR: 0.000063
+  [Epoch 17/20] Batch 100/156 | Loss: 2.1592 | Acc: 0.2191 | LR: 0.000063
+  [Epoch 17/20] Batch 110/156 | Loss: 2.0654 | Acc: 0.2196 | LR: 0.000063
+  [Epoch 17/20] Batch 120/156 | Loss: 2.2719 | Acc: 0.2206 | LR: 0.000063
+  [Epoch 17/20] Batch 130/156 | Loss: 2.0725 | Acc: 0.2208 | LR: 0.000063
+  [Epoch 17/20] Batch 140/156 | Loss: 2.0417 | Acc: 0.2204 | LR: 0.000063
+  [Epoch 17/20] Batch 150/156 | Loss: 2.1144 | Acc: 0.2212 | LR: 0.000063
+>>> Epoch 17/20 | Loss: 2.1162 | Train Acc: 0.2216 | Test Acc: 0.2480 | Time: 262667ms
+  [Epoch 18/20] Batch 10/156 | Loss: 2.0916 | Acc: 0.2406 | LR: 0.000063
+  [Epoch 18/20] Batch 20/156 | Loss: 2.1148 | Acc: 0.2305 | LR: 0.000063
+  [Epoch 18/20] Batch 30/156 | Loss: 2.1978 | Acc: 0.2260 | LR: 0.000063
+  [Epoch 18/20] Batch 40/156 | Loss: 2.1500 | Acc: 0.2184 | LR: 0.000063
+  [Epoch 18/20] Batch 50/156 | Loss: 2.0201 | Acc: 0.2175 | LR: 0.000063
+  [Epoch 18/20] Batch 60/156 | Loss: 2.0586 | Acc: 0.2212 | LR: 0.000063
+  [Epoch 18/20] Batch 70/156 | Loss: 2.2175 | Acc: 0.2205 | LR: 0.000063
+  [Epoch 18/20] Batch 80/156 | Loss: 2.1387 | Acc: 0.2198 | LR: 0.000063
+  [Epoch 18/20] Batch 90/156 | Loss: 2.0699 | Acc: 0.2205 | LR: 0.000063
+  [Epoch 18/20] Batch 100/156 | Loss: 2.1239 | Acc: 0.2216 | LR: 0.000063
+  [Epoch 18/20] Batch 110/156 | Loss: 2.0946 | Acc: 0.2222 | LR: 0.000063
+  [Epoch 18/20] Batch 120/156 | Loss: 2.0984 | Acc: 0.2208 | LR: 0.000063
+  [Epoch 18/20] Batch 130/156 | Loss: 2.0826 | Acc: 0.2216 | LR: 0.000063
+  [Epoch 18/20] Batch 140/156 | Loss: 2.0530 | Acc: 0.2228 | LR: 0.000063
+  [Epoch 18/20] Batch 150/156 | Loss: 2.0964 | Acc: 0.2225 | LR: 0.000063
+>>> Epoch 18/20 | Loss: 2.1136 | Train Acc: 0.2224 | Test Acc: 0.2495 | Time: 271586ms
+  [Epoch 19/20] Batch 10/156 | Loss: 2.1419 | Acc: 0.2195 | LR: 0.000063
+  [Epoch 19/20] Batch 20/156 | Loss: 2.0410 | Acc: 0.2340 | LR: 0.000063
+  [Epoch 19/20] Batch 30/156 | Loss: 2.2114 | Acc: 0.2289 | LR: 0.000063
+  [Epoch 19/20] Batch 40/156 | Loss: 2.1059 | Acc: 0.2252 | LR: 0.000063
+  [Epoch 19/20] Batch 50/156 | Loss: 2.1916 | Acc: 0.2294 | LR: 0.000063
+  [Epoch 19/20] Batch 60/156 | Loss: 2.0306 | Acc: 0.2279 | LR: 0.000063
+  [Epoch 19/20] Batch 70/156 | Loss: 2.0579 | Acc: 0.2263 | LR: 0.000063
+  [Epoch 19/20] Batch 80/156 | Loss: 2.2041 | Acc: 0.2257 | LR: 0.000063
+  [Epoch 19/20] Batch 90/156 | Loss: 2.0594 | Acc: 0.2259 | LR: 0.000063
+  [Epoch 19/20] Batch 100/156 | Loss: 2.1175 | Acc: 0.2245 | LR: 0.000063
+  [Epoch 19/20] Batch 110/156 | Loss: 2.1681 | Acc: 0.2241 | LR: 0.000063
+  [Epoch 19/20] Batch 120/156 | Loss: 2.1843 | Acc: 0.2236 | LR: 0.000063
+  [Epoch 19/20] Batch 130/156 | Loss: 2.0496 | Acc: 0.2232 | LR: 0.000063
+  [Epoch 19/20] Batch 140/156 | Loss: 2.1808 | Acc: 0.2233 | LR: 0.000063
+  [Epoch 19/20] Batch 150/156 | Loss: 2.1918 | Acc: 0.2240 | LR: 0.000063
+>>> Epoch 19/20 | Loss: 2.1091 | Train Acc: 0.2246 | Test Acc: 0.2480 | Time: 261512ms
+  [Epoch 20/20] Batch 10/156 | Loss: 2.0913 | Acc: 0.2406 | LR: 0.000063
+  [Epoch 20/20] Batch 20/156 | Loss: 2.0614 | Acc: 0.2316 | LR: 0.000063
+  [Epoch 20/20] Batch 30/156 | Loss: 2.1123 | Acc: 0.2372 | LR: 0.000063
+  [Epoch 20/20] Batch 40/156 | Loss: 2.1282 | Acc: 0.2330 | LR: 0.000063
+  [Epoch 20/20] Batch 50/156 | Loss: 2.1008 | Acc: 0.2316 | LR: 0.000063
+  [Epoch 20/20] Batch 60/156 | Loss: 1.9805 | Acc: 0.2279 | LR: 0.000063
+  [Epoch 20/20] Batch 70/156 | Loss: 2.0790 | Acc: 0.2248 | LR: 0.000063
+  [Epoch 20/20] Batch 80/156 | Loss: 2.0972 | Acc: 0.2257 | LR: 0.000063
+  [Epoch 20/20] Batch 90/156 | Loss: 2.0514 | Acc: 0.2228 | LR: 0.000063
+  [Epoch 20/20] Batch 100/156 | Loss: 2.1595 | Acc: 0.2240 | LR: 0.000063
+  [Epoch 20/20] Batch 110/156 | Loss: 2.1146 | Acc: 0.2249 | LR: 0.000063
+  [Epoch 20/20] Batch 120/156 | Loss: 2.1500 | Acc: 0.2238 | LR: 0.000063
+  [Epoch 20/20] Batch 130/156 | Loss: 2.0224 | Acc: 0.2251 | LR: 0.000063
+  [Epoch 20/20] Batch 140/156 | Loss: 2.1348 | Acc: 0.2248 | LR: 0.000063
+  [Epoch 20/20] Batch 150/156 | Loss: 2.1058 | Acc: 0.2252 | LR: 0.000063
+[DashboardServer] Auto-terminating JVM for automated batch script.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2h 19m 30s
+5 actionable tasks: 1 executed, 4 up-to-date

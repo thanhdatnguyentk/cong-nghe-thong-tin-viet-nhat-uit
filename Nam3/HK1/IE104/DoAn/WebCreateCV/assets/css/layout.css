@@ -1,0 +1,576 @@
+header, footer {
+  background: #222;
+  color: white;
+  padding: 10px 20px;
+}
+main {
+  padding: 20px;
+}
+nav a {
+  color: white;
+  margin-right: 15px;
+}
+
+/* 16-column responsive grid system */
+
+/* container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* the row uses CSS Grid with 16 equal columns and a gutter */
+.row {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* default column (full width) */
+.col {
+  grid-column: span 16;
+}
+
+/* explicit span classes */
+
+.col-1  { grid-column: span 1;  }
+.col-2  { grid-column: span 2;  }
+.col-3  { grid-column: span 3;  }
+.col-4  { grid-column: span 4;  }
+.col-5  { grid-column: span 5;  }
+.col-6  { grid-column: span 6;  }
+.col-7  { grid-column: span 7;  }
+.col-8  { grid-column: span 8;  }
+.col-9  { grid-column: span 9;  }
+.col-10 { grid-column: span 10; }
+.col-11 { grid-column: span 11; }
+.col-12 { grid-column: span 12; }
+.col-13 { grid-column: span 13; }
+.col-14 { grid-column: span 14; }
+.col-15 { grid-column: span 15; }
+.col-16 { grid-column: span 16; }
+
+/* simple responsive behavior:
+   - desktop: 16 columns
+   - tablet: 8 columns
+   - phone: 4 columns (and columns default to full width when necessary)
+*/
+@media (max-width: 1024px) {
+  .row { grid-template-columns: repeat(8, 1fr); }
+  /* ensure .col without specific classes stays full width on medium screens */
+  .col { grid-column: span 8; }
+}
+
+@media (max-width: 600px) {
+  .row { grid-template-columns: repeat(4, 1fr); }
+  /* ensure .col without specific classes stays full width on small screens */
+  .col { grid-column: span 4; }
+}
+
+/* =========================
+  NAVBAR STYLES
+  ========================= */
+.navbar-container {
+    max-width: 99%;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+.navbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto; 
+    align-items: center;
+    background: #ffffff;
+    padding: 20px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius);
+    position: relative; /* Thêm thuộc tính này để làm điểm neo cho menu mobile */
+    transition: all 0.3s ease;
+}
+.navbar-logo {
+    display: flex; 
+    align-items: center;
+    margin-right: 32px;
+    flex-shrink: 0; 
+}
+
+.uit-logo {
+    height: 36px;
+    width: auto;
+    max-width: none; 
+}
+.navbar-links {
+    display: flex;
+    justify-self: start; /* Căn các link về bên trái của vùng chứa nó */
+    margin-left: 40px;
+    gap: 40px;
+}
+.navbar-collapse {
+    display: contents; /* Cho phép các phần tử con hoạt động như con trực tiếp của grid */
+}
+.navbar-links-desktop {
+    display: flex;
+    margin-left: 40px;
+    gap: 40px;
+}
+.navbar-links a {
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: color 0.2s;
+}
+.navbar-links a:hover {
+    color: #2196f3;
+}
+.navbar-actions {
+    display: flex;
+    gap: 16px;
+    justify-self: end; /* Đẩy các nút về cuối (bên phải) */
+}
+.navbar-actions .btn {
+    border: none;
+    outline: none;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+}
+.navbar-actions .btn-login {
+    background: #e0e0e0;
+    color: #222;
+}
+.navbar-actions .btn-signup {
+    background: #222;
+    color: #fff;
+}
+.navbar-toggler { display: none; } /* Ẩn nút toggle trên desktop */
+
+/* =========================
+  Navbar Responsive 
+  ========================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+  .navbar-links {
+    gap: 20px;
+  }
+  .navbar-actions {
+    gap: 10px;
+  }
+}
+
+/* Responsive cho mobile - Thêm menu toggle */
+@media (max-width: 860px) {
+    .navbar {
+        grid-template-columns: auto 1fr;
+        justify-content: space-between;
+    }
+    .navbar-logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .navbar-toggler {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1001;
+    }
+    .navbar-toggler-icon {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #222;
+        position: relative;
+        transition: background 0.2s ease-out;
+    }
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 24px;
+        height: 2px;
+        background: #222;
+        transition: transform 0.3s ease, top 0.3s ease;
+    }
+    .navbar-toggler-icon::before { top: -7px; }
+    .navbar-toggler-icon::after { top: 7px; }
+
+    .navbar-toggler.active .navbar-toggler-icon { background: transparent; }
+    .navbar-toggler.active .navbar-toggler-icon::before { transform: rotate(45deg); top: 0; }
+    .navbar-toggler.active .navbar-toggler-icon::after { transform: rotate(-45deg); top: 0; }
+
+    .navbar-collapse {
+        display: flex; /* Ghi đè display: contents trên mobile */
+        position: absolute;
+        top: calc(100% + 10px); /* Thêm khoảng cách với navbar */
+        right: 0; /* Căn chỉnh menu về bên phải */
+        left: auto; /* Bỏ căn trái */
+        width: 200px; /* Giới hạn chiều rộng của menu */
+        background: #fff;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 20px; /* Bỏ padding top/bottom ban đầu */
+        z-index: 1000; /* Đảm bảo menu hiển thị trên các nội dung khác */
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        overflow: hidden;
+        border-radius: 8px; /* Thêm bo góc cho đẹp */
+        transition: max-height 0.3s ease-out, 
+                    padding-top 0.3s ease-out, 
+                    padding-bottom 0.3s ease-out,
+                    opacity 0.3s ease-out,
+                    transform 0.3s ease-out,
+                    visibility 0.3s;
+    }
+    .navbar-collapse.active { 
+        max-height: 500px; padding-top: 20px; padding-bottom: 20px; 
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    .navbar-links, .navbar-actions { flex-direction: column; gap: 15px; width: 100%; }
+    .navbar-links { margin-left: 0; margin-bottom: 15px; }
+    .navbar-links a { color: #222; }
+}
+/* =================== 
+    HEADER ACTIVE                                   
+ ===================== */
+.navbar-links a {
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.navbar-links a.active {
+    color: var(--highlight-text); 
+    font-weight: 600;
+}
+
+.navbar-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--highlight-text);
+}
+
+/* =========================
+  FOOTER STYLES
+  ========================= */
+.site-footer {
+  background-color: #000000;
+  color: #a0aec0; 
+  padding: 24px 0 0 0;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  padding-bottom: 24px;
+}
+
+.footer-column.about-us {
+  grid-column: span 1 / span 2; 
+}
+
+.footer-heading {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-column p {
+  margin: 0;
+  line-height: 1.6;
+  color: #a0aec0;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #a0aec0;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-links a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+.social-icon {
+  color: #a0aec0;
+  width: 24px;
+  height: 24px;
+  transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.social-icon:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  border-top: 1px solid #374151; 
+  padding: 12px 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #a0aec0;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 24px 0 0 0; 
+    }
+
+    .footer-grid {
+        gap: 20px; 
+        padding-bottom: 24px; 
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        gap: 0 10px; 
+    }
+
+    .footer-links li {
+        margin-bottom: 8px; 
+    }
+    .footer-bottom {
+        padding: 16px 0; 
+    }
+
+    .footer-column {
+        text-align: center; 
+    }
+
+    .footer-heading {
+        font-size: 1rem; 
+    }
+
+    .social-links {
+        justify-content: center; 
+    }
+}
+/* ====================
+        PROFILE MENU                                         
+   ==================== */
+.profile-menu-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    transition: border-color 0.3s ease;
+}
+
+.profile-avatar:hover {
+    border-color: #007bff;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 15px); 
+    right: 0;
+    width: 280px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    z-index: 1000;
+    
+    /* Animation */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.profile-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    background-color: #f8f9fa;
+}
+
+.dropdown-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.user-info .username {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.user-info .email {
+    font-size: 0.8rem;
+    color: #6c757d;
+    word-break: break-all;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #495057;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f3f5;
+    color: #0056b3;
+}
+
+.dropdown-item img {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    opacity: 0.7;
+}
+
+.dropdown-item#logout-btn {
+    border-top: 1px solid #f0f0f0;
+}
+
+.dropdown-item#logout-btn:hover {
+    color: #d9534f; 
+}
+
+/* =========================
+  STICKY HEADER & BACK TO TOP
+  ========================= */
+.navbar-container.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-width: 100%;
+    margin: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease-in-out;
+}
+
+.navbar-container.sticky .navbar {
+    border: none;
+    border-radius: 0;
+    padding: 15px 40px;
+    background: transparent;
+    box-shadow: none;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Back to Top Button */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: #2196f3;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background: #1976d2;
+    transform: translateY(-5px);
+}
+
+#back-to-top svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}

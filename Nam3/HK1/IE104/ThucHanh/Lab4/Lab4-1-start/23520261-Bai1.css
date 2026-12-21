@@ -1,0 +1,114 @@
+body {
+  background-color: #fff;
+  color: #333;
+  margin: 0;
+  font: 1.2em / 1.2 Arial, Helvetica, sans-serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.logo {
+  font-size: 200%;
+  padding: 50px 20px;
+  margin: 0 auto;
+  max-width: 980px;
+}
+
+.grid {
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: 980px;
+  display: flex; /*Bài3.4 MSSV: 23520261 - Nguyễn Thành Đạt*/
+  gap: 1.5rem; /*Bài3.4 MSSV: 23520261 - Nguyễn Thành Đạt */
+  align-items: flex-start; /*Bài3.4 MSSV: 23520261 - Nguyễn Thành Đạt */
+}
+
+nav {
+  background-color: #000;
+  padding: 0.5em;
+  background-color: #000; /* Bai3.1 MSSV: 23520261 - Nguyễn Thành Đạt*/
+  padding: 0.5em; /* Bai3.1 MSSV: 23520261 - Nguyễn Thành Đạt*/
+  position: -webkit-sticky; /* Bai3.1 MSSV: 23520261 - Nguyễn Thành Đạt */
+  position: sticky; /* Bai3.1 MSSV: 23520261 - Nguyễn Thành Đạt */
+  top: 0; /* Bai3.1 MSSV: 23520261 - Nguyễn Thành Đạt */
+  z-index: 1000; /* Bai3.1 MSSV: 23520261 - Nguyễn Thành Đạt*/
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex; /*Bai3.2 MSSV: 23520261 - Nguyễn Thành Đạt */
+  justify-content: space-evenly; /*Bai3.2 MSSV: 23520261 - Nguyễn Thành Đạt*/
+  align-items: center; /*Bai3.2 MSSV: 23520261 - Nguyễn Thành Đạt */
+}
+
+nav li {
+  margin: 0; /* MSSV: 23520261 - Nguyễn Thành Đạt: normalize list item spacing */
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5em 1em;
+}
+
+article img {
+  float: left; /* MSSV: 23520261 - Nguyễn Thành Đạt:  */
+  margin: 0 1rem 0.8rem 0; /* MSSV: 23520261 - Nguyễn Thành Đạt*/
+  max-width: 40%; /* MSSV: 23520261 - Nguyễn Thành Đạt*/
+  height: auto; /* MSSV: 23520261 - Nguyễn Thành Đạt*/
+}
+
+
+
+article {
+  flex: 2 1 60%; /* MSSV: 23520261 - Nguyễn Thành Đạt */
+  min-width: 200px; /* MSSV: 23520261 - Nguyễn Thành Đạt*/
+}
+
+aside {
+  flex: 1 1 35%; /* MSSV: 23520261 - Nguyễn Thành Đạt*/
+  min-width: 150px; /* MSSV: 23520261 - Nguyễn Thành Đạt */
+}
+.photos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+  grid-template-columns: repeat(2, 1fr); /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+  gap: 1px; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+  background: #fff; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+}
+
+.photos li {
+  list-style: none; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+  margin: 0; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+}
+
+.photos img {
+  display: block; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+  width: 100%; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+  height: auto; /*Bài3.5 MSSV: 23520261 - Nguyễn Thành Đạt */
+}
+.feature {
+  width: 200px;
+}
+
+
+@media (max-width: 560px) {
+  .grid {
+    flex-direction: column; /* MSSV: 23520261 - Nguyễn Thành Đạt*/
+  }
+  article img {
+    float: none; /* MSSV: 23520261 - Nguyễn Thành Đạt */
+    max-width: 100%; /* MSSV: 23520261 - Nguyễn Thành Đạt */
+    margin: 0 0 1rem 0; /* MSSV: 23520261 - Nguyễn Thành Đạt*/
+  }
+}
+
+
+
+

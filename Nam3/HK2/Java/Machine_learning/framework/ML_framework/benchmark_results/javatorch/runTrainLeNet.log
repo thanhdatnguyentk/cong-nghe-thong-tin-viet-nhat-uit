@@ -1,0 +1,131 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileKernelsPtx UP-TO-DATE
+> Task :core:ensureKernelsPtx NO-SOURCE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :examples:compileJava NO-SOURCE
+> Task :examples:ensureKernelsPtx NO-SOURCE
+> Task :examples:processResources NO-SOURCE
+> Task :examples:classes UP-TO-DATE
+
+> Task :examples:runTrainLeNet
+Loading MNIST data...
+Train: 60000 images, Test: 10000 images
+[GpuMemoryPool] Model params: 496,138. Base Memory: 7 MB. Allocating: 512 MB
+[GpuMemoryPool] Initialized with 512 MB
+[CUDAOps] Loaded PTX kernels from: D:\My\University\Nam3\HK2\Java\Machine_learning\framework\ML_framework\examples\..\bin\kernels.ptx
+[CUDAOps] Resolving PTX function symbols...
+[CUDAOps] PTX function resolution complete.
+[CUDAOps] Creating CUDA streams...
+[CUDAOps] Binding streams to cuBLAS/cuDNN handles...
+[CUDAOps] CUDA initialization complete.
+Starting training for 15 epochs...
+[DashboardServer] Started at http://localhost:7075 [Task: generic]
+  Epoch 1 batch 100/468  loss=0.4015
+  Epoch 1 batch 200/468  loss=0.2220
+  Epoch 1 batch 300/468  loss=0.2009
+  Epoch 1 batch 400/468  loss=0.1154
+Epoch 1/15  avg_loss=0.4623  train_acc=0.8970  test_acc=0.9797
+  Epoch 2 batch 100/468  loss=0.1173
+  Epoch 2 batch 200/468  loss=0.1341
+  Epoch 2 batch 300/468  loss=0.0217
+  Epoch 2 batch 400/468  loss=0.0276
+Epoch 2/15  avg_loss=0.0891  train_acc=0.9733  test_acc=0.9818
+  Epoch 3 batch 100/468  loss=0.0159
+  Epoch 3 batch 200/468  loss=0.0753
+  Epoch 3 batch 300/468  loss=0.0401
+  Epoch 3 batch 400/468  loss=0.0132
+Epoch 3/15  avg_loss=0.0631  train_acc=0.9816  test_acc=0.9872
+  Epoch 4 batch 100/468  loss=0.0612
+  Epoch 4 batch 200/468  loss=0.0406
+  Epoch 4 batch 300/468  loss=0.0673
+  Epoch 4 batch 400/468  loss=0.0481
+Epoch 4/15  avg_loss=0.0468  train_acc=0.9862  test_acc=0.9875
+  Epoch 5 batch 100/468  loss=0.0162
+  Epoch 5 batch 200/468  loss=0.0613
+  Epoch 5 batch 300/468  loss=0.0608
+  Epoch 5 batch 400/468  loss=0.0056
+Epoch 5/15  avg_loss=0.0383  train_acc=0.9884  test_acc=0.9882
+  Epoch 6 batch 100/468  loss=0.0186
+  Epoch 6 batch 200/468  loss=0.0766
+  Epoch 6 batch 300/468  loss=0.0465
+  Epoch 6 batch 400/468  loss=0.0291
+Epoch 6/15  avg_loss=0.0311  train_acc=0.9905  test_acc=0.9879
+  Epoch 7 batch 100/468  loss=0.0206
+  Epoch 7 batch 200/468  loss=0.0050
+  Epoch 7 batch 300/468  loss=0.0745
+  Epoch 7 batch 400/468  loss=0.0838
+Epoch 7/15  avg_loss=0.0266  train_acc=0.9918  test_acc=0.9897
+  Epoch 8 batch 100/468  loss=0.1010
+  Epoch 8 batch 200/468  loss=0.0014
+  Epoch 8 batch 300/468  loss=0.0297
+  Epoch 8 batch 400/468  loss=0.0833
+Epoch 8/15  avg_loss=0.0216  train_acc=0.9934  test_acc=0.9905
+  Epoch 9 batch 100/468  loss=0.0404
+  Epoch 9 batch 200/468  loss=0.0031
+  Epoch 9 batch 300/468  loss=0.0029
+  Epoch 9 batch 400/468  loss=0.0284
+Epoch 9/15  avg_loss=0.0210  train_acc=0.9934  test_acc=0.9893
+  Epoch 10 batch 100/468  loss=0.0392
+  Epoch 10 batch 200/468  loss=0.0024
+  Epoch 10 batch 300/468  loss=0.0230
+  Epoch 10 batch 400/468  loss=0.0005
+Epoch 10/15  avg_loss=0.0178  train_acc=0.9946  test_acc=0.9913
+  Epoch 11 batch 100/468  loss=0.0033
+  Epoch 11 batch 200/468  loss=0.0061
+  Epoch 11 batch 300/468  loss=0.0273
+  Epoch 11 batch 400/468  loss=0.0361
+Epoch 11/15  avg_loss=0.0171  train_acc=0.9951  test_acc=0.9889
+  Epoch 12 batch 100/468  loss=0.0075
+  Epoch 12 batch 200/468  loss=0.0127
+  Epoch 12 batch 300/468  loss=0.0216
+  Epoch 12 batch 400/468  loss=0.0122
+Epoch 12/15  avg_loss=0.0150  train_acc=0.9953  test_acc=0.9907
+  Epoch 13 batch 100/468  loss=0.0016
+  Epoch 13 batch 200/468  loss=0.0013
+  Epoch 13 batch 300/468  loss=0.0042
+  Epoch 13 batch 400/468  loss=0.0114
+Epoch 13/15  avg_loss=0.0143  train_acc=0.9952  test_acc=0.9909
+  Epoch 14 batch 100/468  loss=0.0018
+  Epoch 14 batch 200/468  loss=0.0056
+  Epoch 14 batch 300/468  loss=0.0015
+  Epoch 14 batch 400/468  loss=0.0282
+Epoch 14/15  avg_loss=0.0119  train_acc=0.9962  test_acc=0.9906
+  Epoch 15 batch 100/468  loss=0.0109
+  Epoch 15 batch 200/468  loss=0.0016
+  Epoch 15 batch 300/468  loss=0.0040
+  Epoch 15 batch 400/468  loss=0.0321
+Epoch 15/15  avg_loss=0.0117  train_acc=0.9966  test_acc=0.9916
+
+????????????????????????????????????????????
+?       PREDICTION WITH TRAINED MODEL      ?
+????????????????????????????????????????????
+
+>>> Predicting 10 test digits with GPU...
+  Digit 0: predicted=7, actual=7 ?
+  Digit 1: predicted=2, actual=2 ?
+  Digit 2: predicted=1, actual=1 ?
+  Digit 3: predicted=0, actual=0 ?
+  Digit 4: predicted=4, actual=4 ?
+  Digit 5: predicted=1, actual=1 ?
+  Digit 6: predicted=4, actual=4 ?
+  Digit 7: predicted=9, actual=9 ?
+  Digit 8: predicted=5, actual=5 ?
+  Digit 9: predicted=9, actual=9 ?
+  Accuracy: 10/10
+
+Training Complete!
+[DashboardServer] Exported dashboard state to: dashboard_final.json
+[DashboardServer] Main thread terminated. Stopping server to allow JVM exit.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 13m 56s
+5 actionable tasks: 1 executed, 4 up-to-date

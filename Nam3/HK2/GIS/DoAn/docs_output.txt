@@ -1,0 +1,193 @@
+--- Quy chuẩn ---
+1. Bố cục tổng thể
+Sơ đồ được vẽ theo hướng ngang từ trái sang phải:
+Actor → Giao diện → Hệ thống xử lý → Cơ sở dữ liệu
+Ví dụ trong hình:
+Người dùng → Giao diện MyVNU → Hệ thống xác thực → CSDL người dùng
+Với đồ án GIS du lịch 2D của nhóm bạn, nên thay thành:
+Du khách → Giao diện bản đồ du lịch → Hệ thống xử lý chức năng → CSDL/API liên quan
+Ví dụ:
+Người dùng → Giao diện bản đồ du lịch → Hệ thống định tuyến → CSDL điểm du lịch → CSDL mạng lưới đường đi
+
+2. Lifeline phải rõ vai trò
+Mỗi cột trong sơ đồ là một đối tượng tham gia vào quy trình. Không nên đặt tên quá chung chung.
+Nên dùng:
+Người dùng / Quản trị viên
+Giao diện bản đồ du lịch
+Hệ thống xác thực
+Hệ thống tìm kiếm địa điểm
+Hệ thống định tuyến
+Hệ thống quản lý điểm du lịch
+CSDL người dùng
+CSDL điểm du lịch
+CSDL đánh giá
+API thời tiết/giao thông
+Không nên dùng quá mơ hồ như:
+Hệ thống
+Server
+Database
+App
+Trừ khi chức năng quá đơn giản.
+
+3. Có actor ở đầu và cuối lifeline
+Trong hình mẫu, actor/người dùng và các đối tượng có biểu tượng ở đầu lifeline, cuối sơ đồ cũng lặp lại tên/biểu tượng. Cách này giúp sơ đồ dài vẫn dễ đọc.
+Khi vẽ cho nhóm bạn, nên giữ cách này nếu dùng cùng công cụ vẽ.
+
+4. Chia rõ “Dòng sự kiện chính” và “Dòng sự kiện khác”
+Đây là đặc điểm rất rõ của sơ đồ mẫu.
+Phần trên là:
+Dòng sự kiện chính
+Dùng để mô tả luồng xử lý bình thường.
+Phần dưới là:
+Dòng sự kiện khác
+Dùng để mô tả lỗi, ngoại lệ hoặc lựa chọn phụ.
+Ví dụ trong hình:
+Dòng chính:
+Mở website
+Hiển thị màn hình đăng nhập
+Nhập email và mật khẩu
+Nhấn đăng nhập
+Kiểm tra thông tin
+Lấy thông tin tài khoản
+Trả kết quả xác thực
+Chuyển sang trang chính hoặc báo lỗi
+Dòng khác:
+Tài khoản bị khóa
+Quên mật khẩu
+Lỗi kết nối
+Với bài của bạn, mỗi sequence diagram cũng nên chia như vậy.
+Ví dụ với Chỉ đường:
+Dòng sự kiện chính
+Người dùng chọn điểm bắt đầu và điểm đến
+Giao diện gửi yêu cầu chỉ đường
+Hệ thống kiểm tra tọa độ
+Hệ thống lấy dữ liệu mạng lưới đường
+Hệ thống tính toán tuyến đường
+Giao diện hiển thị tuyến đường
+Dòng sự kiện khác
+Không tìm thấy điểm đến
+Không tìm thấy tuyến đường hợp lệ
+Lỗi tải dữ liệu bản đồ
+Lỗi kết nối API giao thông
+
+5. Message viết bằng động từ, ngắn gọn
+Các mũi tên trong hình đều ghi theo dạng hành động ngắn:
+Mở website/ứng dụng
+Hiển thị màn hình đăng nhập
+Nhập email và mật khẩu
+Nhấn “Đăng nhập”
+Kiểm tra thông tin đăng nhập
+Lấy thông tin tài khoản
+Thông tin tài khoản
+Kết quả xác thực
+Chuyển sang trang chính
+Hiển thị lỗi
+Vậy quy chuẩn nên là:
+Mỗi message bắt đầu bằng một động từ: Nhập, Chọn, Gửi, Kiểm tra, Truy vấn, Lấy, Trả về, Hiển thị, Cập nhật, Lưu, Xóa.
+Không nên ghi quá dài thành đoạn văn.
+Ví dụ tốt:
+Gửi yêu cầu tìm kiếm địa điểm
+Ví dụ chưa tốt:
+Người dùng nhập tên địa điểm muốn tìm kiếm rồi hệ thống sẽ xử lý và trả về danh sách các điểm du lịch phù hợp
+
+6. Mũi tên gọi và mũi tên trả kết quả phải khác nhau
+Trong hình mẫu:
+Mũi tên nét liền: yêu cầu / thao tác / gọi xử lý.
+Mũi tên nét đứt: dữ liệu trả về / kết quả phản hồi.
+Ví dụ:
+Giao diện → Hệ thống xác thực: Kiểm tra thông tin đăng nhập
+Hệ thống xác thực → Giao diện: Kết quả xác thực
+Với nhóm bạn, nên thống nhất:
+Nét liền: gửi yêu cầu, gọi xử lý, truy vấn dữ liệu.
+Nét đứt: trả kết quả, trả danh sách, trả thông báo, trả dữ liệu.
+
+7. Có activation bar
+Trong hình, khi một đối tượng đang xử lý, có thanh dọc mỏng trên lifeline. Đây là activation bar.
+Ví dụ:
+Giao diện MyVNU có activation bar dài vì nó nhận thao tác từ người dùng.
+Hệ thống xác thực có activation bar khi đang kiểm tra tài khoản.
+CSDL người dùng có activation bar khi truy vấn thông tin.
+Quy chuẩn:
+Lifeline nào đang xử lý nghiệp vụ thì nên có activation bar.
+Không cần vẽ activation bar quá nhiều, nhưng các đối tượng chính như giao diện, hệ thống xử lý, CSDL nên có.
+
+8. Dùng alt cho các trường hợp rẽ nhánh
+Trong hình mẫu, alt được dùng cho các nhánh điều kiện:
+[Hợp lệ]
+[Không hợp lệ]
+[Tài khoản bị khóa]
+[Quên mật khẩu]
+[Lỗi kết nối]
+Quy chuẩn:
+Dùng alt khi có từ 2 khả năng trở lên hoặc có trường hợp ngoại lệ.
+Ví dụ với chức năng Đánh giá địa điểm:
+alt
+[Đánh giá hợp lệ]
+    Lưu đánh giá
+    Hiển thị thông báo thành công
+[Đánh giá không hợp lệ]
+    Hiển thị lỗi nội dung/rating
+
+Ví dụ với chức năng Chỉ đường:
+alt
+[Tìm thấy tuyến đường]
+    Hiển thị tuyến đường trên bản đồ
+[Không tìm thấy tuyến đường]
+    Hiển thị thông báo không có tuyến phù hợp
+
+
+9. Điều kiện đặt trong dấu ngoặc vuông
+Trong hình, điều kiện được ghi bằng dấu ngoặc vuông:
+[Hợp lệ]
+[Không hợp lệ]
+[Tài khoản bị khóa]
+[Quên mật khẩu]
+[Lỗi kết nối]
+Nhóm bạn nên giữ đúng kiểu này.
+Ví dụ:
+[Có dữ liệu]
+[Không có dữ liệu]
+[Điểm đến hợp lệ]
+[Điểm đến không tồn tại]
+[API trả dữ liệu thành công]
+[API lỗi]
+
+10. Tên hình đặt dưới sơ đồ
+Hình mẫu có caption:
+Hình 3.8. Sơ đồ trình tự đăng nhập
+Quy chuẩn nên dùng:
+Hình 3.xx. Sơ đồ trình tự [tên chức năng]
+Ví dụ cho bài bạn:
+Hình 3.10.1. Sơ đồ trình tự đăng nhập
+Hình 3.10.2. Sơ đồ trình tự xem bản đồ du lịch
+Hình 3.10.3. Sơ đồ trình tự tìm kiếm địa điểm
+Hình 3.10.4. Sơ đồ trình tự chỉ đường
+Hình 3.10.5. Sơ đồ trình tự tạo tour du lịch
+Hình 3.10.6. Sơ đồ trình tự đánh giá địa điểm
+Hình 3.10.7. Sơ đồ trình tự quản lý điểm du lịch
+
+11. Quy chuẩn riêng cho đồ án GIS du lịch 2D 
+Khi vẽ, nhóm bạn nên dùng bộ lifeline theo từng loại chức năng như sau:
+
+Chốt quy chuẩn cho nhóm 
+Khi giao cho từng thành viên vẽ sequence diagram, bạn có thể bắt mọi người theo checklist này:
+Vẽ từ trái sang phải: Actor → Giao diện → Hệ thống xử lý → CSDL/API.
+Tên lifeline phải cụ thể theo chức năng.
+Mỗi sơ đồ chỉ mô tả một use-case.
+Có nhãn Dòng sự kiện chính và Dòng sự kiện khác.
+Message viết ngắn, bắt đầu bằng động từ.
+Mũi tên nét liền là yêu cầu xử lý.
+Mũi tên nét đứt là dữ liệu/kết quả trả về.
+Dùng alt cho nhánh điều kiện.
+Điều kiện viết trong dấu [ ].
+Có activation bar cho giao diện, hệ thống xử lý và CSDL khi đang xử lý.
+Caption đặt dưới hình theo mẫu: Hình 3.xx. Sơ đồ trình tự [tên chức năng].
+Sau hình nên có đoạn mô tả ngắn: Điều kiện trước – Mô tả luồng chính – Sự kiện khác.
+
+
+
+--- Mẫu ---
+
+
+
+

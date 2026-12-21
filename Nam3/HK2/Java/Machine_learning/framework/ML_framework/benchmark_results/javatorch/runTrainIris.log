@@ -1,0 +1,88 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :core:compileJava
+
+> Task :core:compileKernelsPtx UP-TO-DATE
+> Task :core:ensureKernelsPtx NO-SOURCE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes
+> Task :core:jar
+> Task :examples:compileJava NO-SOURCE
+> Task :examples:ensureKernelsPtx NO-SOURCE
+> Task :examples:processResources NO-SOURCE
+> Task :examples:classes UP-TO-DATE
+
+> Task :examples:runTrainIris
+Loaded 150 samples
+[DashboardServer] Started at http://localhost:7070 [Task: generic]
+Epoch 0 loss=1.120485 train_acc=0.4500 test_acc=0.6333
+Epoch 100 loss=0.016182 train_acc=1.0000 test_acc=0.9000
+Epoch 200 loss=0.015422 train_acc=0.9917 test_acc=0.9333
+Epoch 300 loss=0.001974 train_acc=1.0000 test_acc=0.9333
+Epoch 400 loss=0.002204 train_acc=1.0000 test_acc=0.9333
+Epoch 500 loss=0.000569 train_acc=1.0000 test_acc=0.9333
+Epoch 600 loss=0.000565 train_acc=1.0000 test_acc=0.9000
+Epoch 700 loss=0.000887 train_acc=1.0000 test_acc=0.9333
+Epoch 800 loss=0.001207 train_acc=1.0000 test_acc=0.9000
+Epoch 900 loss=0.000137 train_acc=1.0000 test_acc=0.9333
+Epoch 1000 loss=0.000094 train_acc=1.0000 test_acc=0.9333
+Epoch 1100 loss=0.000051 train_acc=1.0000 test_acc=0.9333
+Epoch 1200 loss=0.000104 train_acc=1.0000 test_acc=0.9333
+Epoch 1300 loss=0.000031 train_acc=1.0000 test_acc=0.9333
+Epoch 1400 loss=0.000045 train_acc=1.0000 test_acc=0.9333
+Epoch 1500 loss=0.000013 train_acc=1.0000 test_acc=0.9000
+Epoch 1600 loss=0.000043 train_acc=1.0000 test_acc=0.9000
+Epoch 1700 loss=0.000721 train_acc=1.0000 test_acc=0.9333
+Epoch 1800 loss=0.000017 train_acc=1.0000 test_acc=0.9333
+Epoch 1900 loss=0.000003 train_acc=1.0000 test_acc=0.9333
+Final test accuracy=0.93333334
+
+????????????????????????????????????????????
+?       PREDICTION WITH TRAINED MODEL      ?
+????????????????????????????????????????????
+
+>>> Predicting test samples...
+  Sample 0: predicted=Virginica          actual=Virginica          (conf=0.8161) ?
+  Sample 1: predicted=Versicolor         actual=Versicolor         (conf=1.0000) ?
+  Sample 2: predicted=Setosa             actual=Setosa             (conf=1.0000) ?
+  Sample 3: predicted=Setosa             actual=Setosa             (conf=1.0000) ?
+  Sample 4: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 5: predicted=Versicolor         actual=Versicolor         (conf=0.9356) ?
+  Sample 6: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 7: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 8: predicted=Setosa             actual=Setosa             (conf=1.0000) ?
+  Sample 9: predicted=Setosa             actual=Setosa             (conf=1.0000) ?
+  Sample 10: predicted=Virginica          actual=Versicolor         (conf=1.0000) ?
+  Sample 11: predicted=Versicolor         actual=Versicolor         (conf=0.9999) ?
+  Sample 12: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 13: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 14: predicted=Setosa             actual=Setosa             (conf=1.0000) ?
+  Sample 15: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 16: predicted=Versicolor         actual=Versicolor         (conf=1.0000) ?
+  Sample 17: predicted=Setosa             actual=Setosa             (conf=1.0000) ?
+  Sample 18: predicted=Versicolor         actual=Versicolor         (conf=0.9997) ?
+  Sample 19: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 20: predicted=Versicolor         actual=Versicolor         (conf=1.0000) ?
+  Sample 21: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 22: predicted=Versicolor         actual=Versicolor         (conf=0.9998) ?
+  Sample 23: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 24: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 25: predicted=Setosa             actual=Setosa             (conf=1.0000) ?
+  Sample 26: predicted=Virginica          actual=Virginica          (conf=1.0000) ?
+  Sample 27: predicted=Versicolor         actual=Versicolor         (conf=1.0000) ?
+  Sample 28: predicted=Versicolor         actual=Virginica          (conf=0.9928) ?
+  Sample 29: predicted=Versicolor         actual=Versicolor         (conf=1.0000) ?
+
+  Prediction accuracy: 28/30 (93.33%)
+
+Training Complete!
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 45s
+5 actionable tasks: 3 executed, 2 up-to-date

@@ -1,0 +1,68 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:compileJava UP-TO-DATE
+> Task :core:compileKernelsPtx UP-TO-DATE
+> Task :core:ensureKernelsPtx NO-SOURCE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :examples:compileJava NO-SOURCE
+> Task :examples:ensureKernelsPtx NO-SOURCE
+> Task :examples:processResources NO-SOURCE
+> Task :examples:classes UP-TO-DATE
+
+> Task :examples:runTrainResNet
+Preparing CIFAR-10 data...
+Loading CIFAR-10 data into memory...
+Creating ResNet-18 model...
+Total parameters: 11173962
+[GpuMemoryPool] Model params: 11,173,962. Base Memory: 170 MB. Allocating: 1705 MB
+[GpuMemoryPool] Initialized with 1705 MB
+Moving ResNet to GPU...
+[CUDAOps] Loaded PTX kernels from: D:\My\University\Nam3\HK2\Java\Machine_learning\framework\ML_framework\examples\..\bin\kernels.ptx
+[CUDAOps] Resolving PTX function symbols...
+[CUDAOps] PTX function resolution complete.
+[CUDAOps] Creating CUDA streams...
+[CUDAOps] Binding streams to cuBLAS/cuDNN handles...
+[CUDAOps] CUDA initialization complete.
+Model ready on GPU.
+
+=== Training with Progress Bar & Visualization ===
+
+[DashboardServer] Started at http://localhost:7070 [Task: generic]
+Epoch 1/20  lr=0.010000  avg_loss=2.6379  train_acc=0.1615  test_acc=0.1233  time=107309ms
+Epoch 2/20  lr=0.009939  avg_loss=2.4317  train_acc=0.1659  test_acc=0.1834  time=103440ms
+Epoch 3/20  lr=0.009758  avg_loss=2.3550  train_acc=0.1753  test_acc=0.1649  time=112407ms
+Epoch 4/20  lr=0.009460  avg_loss=2.2701  train_acc=0.1777  test_acc=0.1601  time=103866ms
+Epoch 5/20  lr=0.009055  avg_loss=2.2213  train_acc=0.1850  test_acc=0.1964  time=102032ms
+Epoch 6/20  lr=0.008550  avg_loss=2.1627  train_acc=0.1913  test_acc=0.1986  time=103115ms
+Epoch 7/20  lr=0.007960  avg_loss=2.1425  train_acc=0.1951  test_acc=0.1948  time=104148ms
+Epoch 8/20  lr=0.007297  avg_loss=2.1257  train_acc=0.1976  test_acc=0.2068  time=114053ms
+Epoch 9/20  lr=0.006580  avg_loss=2.1189  train_acc=0.2041  test_acc=0.1996  time=108590ms
+Epoch 10/20  lr=0.005824  avg_loss=2.1135  train_acc=0.2022  test_acc=0.2023  time=107741ms
+Epoch 11/20  lr=0.005050  avg_loss=2.1101  train_acc=0.2042  test_acc=0.2090  time=112217ms
+Epoch 12/20  lr=0.004276  avg_loss=2.1050  train_acc=0.2045  test_acc=0.2074  time=102873ms
+Epoch 13/20  lr=0.003520  avg_loss=2.0992  train_acc=0.2125  test_acc=0.2163  time=103495ms
+Epoch 14/20  lr=0.002803  avg_loss=2.0944  train_acc=0.2131  test_acc=0.2171  time=105480ms
+Epoch 15/20  lr=0.002140  avg_loss=2.0886  train_acc=0.2165  test_acc=0.2162  time=110030ms
+Epoch 16/20  lr=0.001550  avg_loss=2.0849  train_acc=0.2195  test_acc=0.2167  time=105342ms
+Epoch 17/20  lr=0.001045  avg_loss=2.0798  train_acc=0.2198  test_acc=0.2213  time=112287ms
+Epoch 18/20  lr=0.000640  avg_loss=2.0758  train_acc=0.2228  test_acc=0.2217  time=102377ms
+Epoch 19/20  lr=0.000342  avg_loss=2.0720  train_acc=0.2227  test_acc=0.2274  time=104717ms
+Epoch 20/20  lr=0.000161  avg_loss=2.0693  train_acc=0.2257  test_acc=0.2293  time=105638ms
+
+=== Saving Training Visualizations ===
+Saved training curves to: resnet_training_curves.png
+Saved training history to: resnet_training_history.csv
+
+Best test accuracy: 0.2293 at epoch 20
+[DashboardServer] Main thread terminated. Stopping server to allow JVM exit.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 37m 22s
+5 actionable tasks: 1 executed, 4 up-to-date

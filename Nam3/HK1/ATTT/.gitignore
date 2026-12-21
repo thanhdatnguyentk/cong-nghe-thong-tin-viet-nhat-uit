@@ -1,0 +1,24 @@
+# model run
+*.h5
+*.ckpt
+logs/
+
+# data files
+data/
+*.csv
+*.tsv
+*.json
+!extension/manifest.json
+*.parquet
+*.db
+*.sqlite
+*.npy
+*.npz
+*.pkl
+*.pt
+*.pth
+*.zip
+    
+*.pdf
+/runs
+/paper

@@ -1,0 +1,53 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+
+entity "Node (Trạm/Bến)" as Node {
+  * ID_Node <<PK>>
+  --
+  Tọa độ (X, Y) <<KG>>
+  Tên trạm
+  Loại trạm (Đầu/Cuối/Dừng)
+}
+
+entity "Arc (Đoạn đường)" as Arc {
+  * ID_Arc <<PK>>
+  --
+  ID_Node_Dau <<FK>>
+  ID_Node_Cuoi <<FK>>
+  Khoảng cách (m)
+  Thời gian dự kiến
+}
+
+entity "Tuyến xe" as Tuyen {
+  * Mã tuyến <<PK>>
+  --
+  Số hiệu tuyến
+  Số lượng xe quy định
+}
+
+entity "Xe buýt" as Xe {
+  * Biển số xe <<PK>>
+  --
+  Mã tuyến <<FK>>
+  Vị trí GPS thực tế <<KG>>
+}
+
+entity "Chuyến xe" as Chuyen {
+  * Mã chuyến <<PK>>
+  --
+  Biển số xe <<FK>>
+  Giờ khởi hành kế hoạch <<TG>>
+  Trạng thái thực tế (Đang chạy/Về bến)
+}
+
+' Quan hệ Topo mạng lưới
+Arc }|--|| Node : "bắt đầu từ"
+Arc }|--|| Node : "kết thúc tại"
+Tuyen ||--|{ Arc : "bao gồm (theo thứ tự)"
+Xe }|--|| Tuyen : "được gán cho"
+Chuyen }|--|| Xe : "do xe thực hiện"
+Chuyen }|--|| Tuyen : "thuộc tuyến"
+
+@enduml

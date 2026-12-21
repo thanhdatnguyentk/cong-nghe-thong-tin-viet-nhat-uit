@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Moon* - Student Dashboard</title>
+		<link rel="stylesheet" href="../../styles/main.css" />
+		<link rel="stylesheet" href="../../styles/student-dashboard.css" />
+		<link rel="stylesheet" href="../../styles/notification.css" />
+	</head>
+	<body>
+		<!-- Dashboard Navbar -->
+		<nav
+			class="simple-navbar"
+			style="
+				background: white;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+				position: sticky;
+				top: 0;
+				z-index: 100;
+			"
+		>
+			<div class="container">
+				<a href="../../index.html" class="navbar-logo">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+					>
+						<path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+						<path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+					</svg>
+					<span class="navbar-logo-text"
+						>Moon<span class="asterisk">*</span></span
+					>
+				</a>
+
+				<div class="navbar-center" id="navbarMenu">
+					<a
+						href="student-dashboard.html"
+						class="navbar-link"
+						style="color: #00bcd4; font-weight: 600"
+						>Dashboard</a
+					>
+					<a href="profile.html" class="navbar-link">Profile</a>
+					<a href="jobs.html" class="navbar-link">Jobs</a>
+					<a href="applications.html" class="navbar-link">My Applications</a>
+				</div>
+
+				<div class="navbar-actions">
+					<div class="user-dropdown">
+						<button class="user-dropdown-toggle" id="userDropdownToggle">
+							<div class="user-avatar">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+									<circle cx="12" cy="7" r="4"></circle>
+								</svg>
+							</div>
+							<span class="user-name" id="userName">Student</span>
+							<svg
+								class="dropdown-arrow"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+							>
+								<polyline points="6 9 12 15 18 9"></polyline>
+							</svg>
+						</button>
+
+						<div class="user-dropdown-menu" id="userDropdownMenu">
+							<div class="dropdown-header">
+								<div class="dropdown-user-info">
+									<div class="dropdown-user-name" id="dropdownUserName">
+										Student
+									</div>
+									<div class="dropdown-user-email" id="dropdownUserEmail">
+										student@example.com
+									</div>
+								</div>
+							</div>
+							<div class="dropdown-divider"></div>
+							<a href="profile.html" class="dropdown-item">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+									<circle cx="12" cy="7" r="4"></circle>
+								</svg>
+								<span>My Profile</span>
+							</a>
+							<a href="profile.html" class="dropdown-item">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path
+										d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"
+									></path>
+									<path
+										d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"
+									></path>
+								</svg>
+								<span>Edit Profile</span>
+							</a>
+							<a href="applications.html" class="dropdown-item">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path
+										d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
+									></path>
+									<polyline points="14 2 14 8 20 8"></polyline>
+								</svg>
+								<span>My Applications</span>
+							</a>
+							<div class="dropdown-divider"></div>
+							<button class="dropdown-item" onclick="logout()">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path>
+									<polyline points="16 17 21 12 16 7"></polyline>
+									<line x1="21" y1="12" x2="9" y2="12"></line>
+								</svg>
+								<span>Logout</span>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<button class="mobile-toggle" id="mobileToggle">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+			</div>
+		</nav>
+
+		<main>
+			<div class="container py-xl">
+				<!-- Hero Banner with Stats -->
+				<div
+					class="dashboard-banner"
+					style="
+						background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.45)),
+							url('../../assets/Banner Dashboard.png') center center/cover
+								no-repeat;
+						position: relative;
+						border-radius: 16px;
+						overflow: hidden;
+						min-height: 350px;
+						height: auto;
+						display: flex;
+						flex-direction: column;
+						justify-content: space-between;
+						background-attachment: scroll;
+						background-size: cover;
+						background-position: center center;
+						padding: 2rem;
+					"
+				>
+					<div
+						class="banner-content"
+						style="
+							position: relative;
+							z-index: 1;
+							display: flex;
+							justify-content: space-between;
+							align-items: flex-start;
+						"
+					>
+						<div
+							class="banner-left"
+							style="display: flex; gap: 1.5rem; align-items: center"
+						>
+							<div
+								class="user-avatar-large"
+								style="
+									background: rgba(255, 255, 255, 0.2);
+									border: 3px solid white;
+									width: 80px;
+									height: 80px;
+									border-radius: 50%;
+									display: flex;
+									align-items: center;
+									justify-content: center;
+								"
+							>
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="white"
+									stroke-width="2"
+									style="width: 40px; height: 40px"
+								>
+									<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+									<circle cx="12" cy="7" r="4"></circle>
+								</svg>
+							</div>
+							<div class="banner-text">
+								<h1
+									class="banner-title"
+									style="
+										color: white;
+										text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+										font-size: 2rem;
+										margin: 0 0 0.5rem 0;
+									"
+								>
+									Welcome back, <span id="bannerUserName">Student</span>!
+								</h1>
+								<p
+									class="banner-subtitle"
+									style="
+										color: rgba(255, 255, 255, 0.95);
+										text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+										font-size: 1.1rem;
+										margin: 0;
+									"
+								>
+									Here's what's happening with your job search today
+								</p>
+							</div>
+						</div>
+						<button
+							class="btn btn-white"
+							onclick="window.location.href='profile.html'"
+							style="
+								background: white;
+								color: #00bcd4;
+								box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+								padding: 0.75rem 1.5rem;
+								border-radius: 8px;
+								font-weight: 600;
+								border: none;
+								cursor: pointer;
+								display: flex;
+								align-items: center;
+								gap: 0.5rem;
+							"
+						>
+							<svg
+								class="icon"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								style="width: 18px; height: 18px"
+							>
+								<path
+									d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"
+								/>
+							</svg>
+							Edit Profile
+						</button>
+					</div>
+
+					<!-- Inline Stats -->
+					<div
+						style="
+							position: relative;
+							z-index: 1;
+							display: grid;
+							grid-template-columns: repeat(4, 1fr);
+							gap: 1.5rem;
+							margin-top: 2rem;
+						"
+					>
+						<div
+							style="
+								background: rgba(255, 255, 255, 0.95);
+								padding: 1.5rem;
+								border-radius: 12px;
+								text-align: center;
+							"
+						>
+							<div
+								style="
+									font-size: 2rem;
+									font-weight: 700;
+									color: #3b82f6;
+									margin-bottom: 0.5rem;
+								"
+								id="profileViewsCount"
+							>
+								0
+							</div>
+							<div
+								style="color: #64748b; font-size: 0.875rem; font-weight: 500"
+							>
+								Profile Views
+							</div>
+						</div>
+						<div
+							style="
+								background: rgba(255, 255, 255, 0.95);
+								padding: 1.5rem;
+								border-radius: 12px;
+								text-align: center;
+							"
+						>
+							<div
+								style="
+									font-size: 2rem;
+									font-weight: 700;
+									color: #10b981;
+									margin-bottom: 0.5rem;
+								"
+								id="applicationsCount"
+							>
+								0
+							</div>
+							<div
+								style="color: #64748b; font-size: 0.875rem; font-weight: 500"
+							>
+								Applications
+							</div>
+						</div>
+						<div
+							style="
+								background: rgba(255, 255, 255, 0.95);
+								padding: 1.5rem;
+								border-radius: 12px;
+								text-align: center;
+							"
+						>
+							<div
+								style="
+									font-size: 2rem;
+									font-weight: 700;
+									color: #f59e0b;
+									margin-bottom: 0.5rem;
+								"
+								id="savedJobsCount"
+							>
+								0
+							</div>
+							<div
+								style="color: #64748b; font-size: 0.875rem; font-weight: 500"
+							>
+								Saved Jobs
+							</div>
+						</div>
+						<div
+							style="
+								background: rgba(255, 255, 255, 0.95);
+								padding: 1.5rem;
+								border-radius: 12px;
+								text-align: center;
+							"
+						>
+							<div
+								style="
+									font-size: 2rem;
+									font-weight: 700;
+									color: #8b5cf6;
+									margin-bottom: 0.5rem;
+								"
+								id="interviewsCount"
+							>
+								0
+							</div>
+							<div
+								style="color: #64748b; font-size: 0.875rem; font-weight: 500"
+							>
+								Interviews
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Profile Completion -->
+				<div class="profile-completion-card">
+					<h3 class="card-title">Profile Completion</h3>
+					<div class="completion-content">
+						<div class="completion-left">
+							<div class="circular-progress">
+								<svg class="progress-ring" width="140" height="140">
+									<defs>
+										<linearGradient
+											id="progressGradient"
+											x1="0%"
+											y1="0%"
+											x2="100%"
+											y2="100%"
+										>
+											<stop
+												offset="0%"
+												style="stop-color: #00bcd4; stop-opacity: 1"
+											/>
+											<stop
+												offset="100%"
+												style="stop-color: #0891b2; stop-opacity: 1"
+											/>
+										</linearGradient>
+									</defs>
+									<circle class="progress-ring-bg" cx="70" cy="70" r="60" />
+									<circle
+										class="progress-ring-fill"
+										cx="70"
+										cy="70"
+										r="60"
+										style="stroke-dasharray: 377; stroke-dashoffset: 377"
+									/>
+								</svg>
+								<div class="progress-text">
+									<span class="progress-value">0%</span>
+									<span class="progress-label">Complete</span>
+								</div>
+							</div>
+						</div>
+						<div class="completion-right">
+							<p class="completion-description">
+								Complete your profile to increase your chances of getting hired!
+							</p>
+							<div class="completion-checklist">
+								<div class="checklist-item completed">
+									<svg
+										class="checklist-icon"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+									>
+										<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+										<polyline points="22 4 12 14.01 9 11.01" />
+									</svg>
+									<span>Basic Information</span>
+								</div>
+								<div class="checklist-item completed">
+									<svg
+										class="checklist-icon"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+									>
+										<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+										<polyline points="22 4 12 14.01 9 11.01" />
+									</svg>
+									<span>Skills</span>
+								</div>
+								<div class="checklist-item completed">
+									<svg
+										class="checklist-icon"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+									>
+										<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+										<polyline points="22 4 12 14.01 9 11.01" />
+									</svg>
+									<span>Education</span>
+								</div>
+								<div class="checklist-item">
+									<svg
+										class="checklist-icon"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+									>
+										<circle cx="12" cy="12" r="10" />
+									</svg>
+									<span>Upload Resume</span>
+								</div>
+								<div class="checklist-item">
+									<svg
+										class="checklist-icon"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+									>
+										<circle cx="12" cy="12" r="10" />
+									</svg>
+									<span>Add Portfolio Links</span>
+								</div>
+							</div>
+							<button
+								class="btn btn-primary"
+								onclick="window.location.href='profile.html'"
+								style="margin-top: 1.5rem"
+							>
+								<svg
+									class="icon"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path
+										d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"
+									/>
+								</svg>
+								Complete Your Profile
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Two Column Layout -->
+				<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem">
+					<!-- Recommended Jobs -->
+					<div>
+						<div
+							style="
+								display: flex;
+								justify-content: space-between;
+								align-items: center;
+								margin-bottom: 1rem;
+							"
+						>
+							<h3 style="margin: 0">Recommended for You</h3>
+							<a
+								href="jobs.html"
+								style="color: #00bcd4; font-weight: 600; text-decoration: none"
+								>View All →</a
+							>
+						</div>
+
+						<div
+							id="recommended-jobs"
+							style="display: flex; flex-direction: column; gap: 1rem"
+						>
+							<!-- Jobs will be loaded dynamically -->
+						</div>
+					</div>
+
+					<!-- Recent Applications -->
+					<div>
+						<div
+							style="
+								display: flex;
+								justify-content: space-between;
+								align-items: center;
+								margin-bottom: 1rem;
+							"
+						>
+							<h3 style="margin: 0">Recent Applications</h3>
+							<a
+								href="applications.html"
+								style="color: #00bcd4; font-weight: 600; text-decoration: none"
+								>View All →</a
+							>
+						</div>
+
+						<div
+							id="recent-applications"
+							style="display: flex; flex-direction: column; gap: 1rem"
+						>
+							<!-- Applications will be loaded dynamically -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer class="footer">
+			<div class="container footer-content">
+				<div class="footer-grid">
+					<div class="footer-section">
+						<div class="footer-brand">
+							<svg
+								class="icon icon-lg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+							>
+								<path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+								<path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+							</svg>
+							<span class="brand-text"
+								>Moon<span class="brand-accent">*</span></span
+							>
+						</div>
+						<p class="footer-description">
+							Connecting IT students with their dream careers.
+						</p>
+					</div>
+
+					<div class="footer-section">
+						<h4 class="footer-heading">Platform</h4>
+						<ul class="footer-links">
+							<li><a href="jobs.html">Browse Jobs</a></li>
+							<li><a href="#">For Students</a></li>
+							<li><a href="#">For Companies</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-section">
+						<h4 class="footer-heading">Company</h4>
+						<ul class="footer-links">
+							<li><a href="#">About Us</a></li>
+							<li><a href="blogs.html">Blog</a></li>
+							<li><a href="#">Contact</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-section">
+						<h4 class="footer-heading">Legal</h4>
+						<ul class="footer-links">
+							<li><a href="#">Privacy Policy</a></li>
+							<li><a href="#">Terms of Service</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="footer-bottom">
+					<p class="footer-copyright">
+						&copy; 2025 Moon*. All rights reserved.
+					</p>
+					<div class="footer-social">
+						<a href="#" class="social-link" aria-label="Facebook">
+							<svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+								<path
+									d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+								></path>
+							</svg>
+						</a>
+						<a href="#" class="social-link" aria-label="Twitter">
+							<svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+								<path
+									d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
+								></path>
+							</svg>
+						</a>
+						<a href="#" class="social-link" aria-label="LinkedIn">
+							<svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+								<path
+									d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
+								></path>
+								<circle cx="4" cy="4" r="2"></circle>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<script type="module" src="../../js/site.js"></script>
+		<script src="../../js/modules/dashboard-recommended.js"></script>
+		<script src="../../js/modules/dashboard-applications.js"></script>
+		<script src="../../js/modules/notification.js"></script>
+		<script src="../../js/student-dashboard.js"></script>
+	</body>
+</html>

@@ -1,0 +1,29 @@
+[p3] device=cuda
+[p3] train: 130024 pairs
+[p3] validation: 1543 pairs
+[p3] test: 1265 pairs
+[p3] SPM vocab size: 16000
+[p3] encoded sizes: {'train': 130024, 'validation': 1543, 'test': 1265}
+/home/huy/ai_final/venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+[p3] params=8,371,968
+[p3] ep01 train_loss=4.1433 val_bleu=13.02 (254.6s)
+[p3] ep02 train_loss=2.8860 val_bleu=15.15 (245.1s)
+[p3] ep03 train_loss=2.5868 val_bleu=17.41 (240.1s)
+[p3] ep04 train_loss=2.4365 val_bleu=17.83 (244.0s)
+[p3] ep05 train_loss=2.3393 val_bleu=17.81 (243.7s)
+[p3] ep06 train_loss=2.2729 val_bleu=17.49 (241.7s)
+[p3] ep07 train_loss=2.2197 val_bleu=19.04 (243.3s)
+[p3] ep08 train_loss=2.1762 val_bleu=18.84 (238.5s)
+[p3] TEST BLEU (tst2013) = 24.93
+[p3] sample translations:
+  REF: khi tôi còn nhỏ, tôi nghĩ rằng bắctriều tiên là đất nước tốt nhất trên thế giới và tôi thường hát bài "chúng ta chẳng có gì phải ghen tị."
+  HYP: khi tôi còn nhỏ, tôi nghĩ đất nước mình là người giỏi nhất trên hành tinh này, và tôi đã hát một bài hát có tên là "không phải ghen tị."
+
+  REF: tôi đã rất tự hào về đất nước tôi.
+  HYP: và tôi rất tự hào.
+
+  REF: ở trường, chúng tôi dành rất nhiều thời gian để học về cuộc đời của chủ tịch kim ii- sung, nhưng lại không học nhiều về thế giới bên ngoài, ngoại trừ việc hoa kỳ, hàn quốc và nhật bản là kẻ thù của chúng tôi.
+  HYP: ở trường, chúng tôi đã dành rất nhiều thời gian nghiên cứu lịch sử của kim loại, nhưng chúng tôi chưa bao giờ học được nhiều về thế giới ngoài, ngoại trừ nam mỹ, nhật bản là kẻ thù.
+
+[p3] done. logs=/home/huy/ai_final/logs/p3_metrics.json ckpt=/home/huy/ai_final/checkpoints/p3_transformer.pt test_bleu=24.93

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Web Deface Detection",
+  "version": "1.0",
+  "description": "Detect if a website is defaced using a local ResNet50 model.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scan Website"
+  }
+}

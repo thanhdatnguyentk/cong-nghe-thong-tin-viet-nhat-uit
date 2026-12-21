@@ -1,0 +1,201 @@
+﻿Device: cuda
+[Benchmark][ResNet][Train] epoch=1/20 batch=1/391 loss=2.54666
+[Benchmark][ResNet][Train] epoch=1/20 batch=50/391 loss=1.36956
+[Benchmark][ResNet][Train] epoch=1/20 batch=100/391 loss=1.55113
+[Benchmark][ResNet][Train] epoch=1/20 batch=150/391 loss=1.27684
+[Benchmark][ResNet][Train] epoch=1/20 batch=200/391 loss=1.07333
+[Benchmark][ResNet][Train] epoch=1/20 batch=250/391 loss=1.12714
+[Benchmark][ResNet][Train] epoch=1/20 batch=300/391 loss=1.08440
+[Benchmark][ResNet][Train] epoch=1/20 batch=350/391 loss=0.91458
+[Benchmark][ResNet][Train] epoch=1/20 batch=391/391 loss=1.02021
+[Benchmark][ResNet] epoch=1/20 loss=1.28333 train_acc=0.5310 val_acc=0.6515 time_ms=84125
+[Benchmark][ResNet][Train] epoch=2/20 batch=1/391 loss=0.84093
+[Benchmark][ResNet][Train] epoch=2/20 batch=50/391 loss=0.80468
+[Benchmark][ResNet][Train] epoch=2/20 batch=100/391 loss=0.84730
+[Benchmark][ResNet][Train] epoch=2/20 batch=150/391 loss=0.80608
+[Benchmark][ResNet][Train] epoch=2/20 batch=200/391 loss=0.80625
+[Benchmark][ResNet][Train] epoch=2/20 batch=250/391 loss=0.77724
+[Benchmark][ResNet][Train] epoch=2/20 batch=300/391 loss=0.77656
+[Benchmark][ResNet][Train] epoch=2/20 batch=350/391 loss=0.64485
+[Benchmark][ResNet][Train] epoch=2/20 batch=391/391 loss=0.81364
+[Benchmark][ResNet] epoch=2/20 loss=0.77787 train_acc=0.7231 val_acc=0.7200 time_ms=87987
+[Benchmark][ResNet][Train] epoch=3/20 batch=1/391 loss=0.56943
+[Benchmark][ResNet][Train] epoch=3/20 batch=50/391 loss=0.53439
+[Benchmark][ResNet][Train] epoch=3/20 batch=100/391 loss=0.64056
+[Benchmark][ResNet][Train] epoch=3/20 batch=150/391 loss=0.59847
+[Benchmark][ResNet][Train] epoch=3/20 batch=200/391 loss=0.59879
+[Benchmark][ResNet][Train] epoch=3/20 batch=250/391 loss=0.57477
+[Benchmark][ResNet][Train] epoch=3/20 batch=300/391 loss=0.52927
+[Benchmark][ResNet][Train] epoch=3/20 batch=350/391 loss=0.56528
+[Benchmark][ResNet][Train] epoch=3/20 batch=391/391 loss=0.55938
+[Benchmark][ResNet] epoch=3/20 loss=0.57188 train_acc=0.8004 val_acc=0.7660 time_ms=93246
+[Benchmark][ResNet][Train] epoch=4/20 batch=1/391 loss=0.41015
+[Benchmark][ResNet][Train] epoch=4/20 batch=50/391 loss=0.46180
+[Benchmark][ResNet][Train] epoch=4/20 batch=100/391 loss=0.53466
+[Benchmark][ResNet][Train] epoch=4/20 batch=150/391 loss=0.48031
+[Benchmark][ResNet][Train] epoch=4/20 batch=200/391 loss=0.45616
+[Benchmark][ResNet][Train] epoch=4/20 batch=250/391 loss=0.42632
+[Benchmark][ResNet][Train] epoch=4/20 batch=300/391 loss=0.32217
+[Benchmark][ResNet][Train] epoch=4/20 batch=350/391 loss=0.43218
+[Benchmark][ResNet][Train] epoch=4/20 batch=391/391 loss=0.30289
+[Benchmark][ResNet] epoch=4/20 loss=0.43812 train_acc=0.8487 val_acc=0.7637 time_ms=92761
+[Benchmark][ResNet][Train] epoch=5/20 batch=1/391 loss=0.29392
+[Benchmark][ResNet][Train] epoch=5/20 batch=50/391 loss=0.38991
+[Benchmark][ResNet][Train] epoch=5/20 batch=100/391 loss=0.41957
+[Benchmark][ResNet][Train] epoch=5/20 batch=150/391 loss=0.36414
+[Benchmark][ResNet][Train] epoch=5/20 batch=200/391 loss=0.32138
+[Benchmark][ResNet][Train] epoch=5/20 batch=250/391 loss=0.36078
+[Benchmark][ResNet][Train] epoch=5/20 batch=300/391 loss=0.35913
+[Benchmark][ResNet][Train] epoch=5/20 batch=350/391 loss=0.31214
+[Benchmark][ResNet][Train] epoch=5/20 batch=391/391 loss=0.21333
+[Benchmark][ResNet] epoch=5/20 loss=0.33134 train_acc=0.8846 val_acc=0.7422 time_ms=95875
+[Benchmark][ResNet][Train] epoch=6/20 batch=1/391 loss=0.24985
+[Benchmark][ResNet][Train] epoch=6/20 batch=50/391 loss=0.30176
+[Benchmark][ResNet][Train] epoch=6/20 batch=100/391 loss=0.29016
+[Benchmark][ResNet][Train] epoch=6/20 batch=150/391 loss=0.22003
+[Benchmark][ResNet][Train] epoch=6/20 batch=200/391 loss=0.31172
+[Benchmark][ResNet][Train] epoch=6/20 batch=250/391 loss=0.19918
+[Benchmark][ResNet][Train] epoch=6/20 batch=300/391 loss=0.21840
+[Benchmark][ResNet][Train] epoch=6/20 batch=350/391 loss=0.24117
+[Benchmark][ResNet][Train] epoch=6/20 batch=391/391 loss=0.15542
+[Benchmark][ResNet] epoch=6/20 loss=0.25562 train_acc=0.9110 val_acc=0.7477 time_ms=95319
+[Benchmark][ResNet][Train] epoch=7/20 batch=1/391 loss=0.13961
+[Benchmark][ResNet][Train] epoch=7/20 batch=50/391 loss=0.17300
+[Benchmark][ResNet][Train] epoch=7/20 batch=100/391 loss=0.20242
+[Benchmark][ResNet][Train] epoch=7/20 batch=150/391 loss=0.22601
+[Benchmark][ResNet][Train] epoch=7/20 batch=200/391 loss=0.20273
+[Benchmark][ResNet][Train] epoch=7/20 batch=250/391 loss=0.10741
+[Benchmark][ResNet][Train] epoch=7/20 batch=300/391 loss=0.19901
+[Benchmark][ResNet][Train] epoch=7/20 batch=350/391 loss=0.20397
+[Benchmark][ResNet][Train] epoch=7/20 batch=391/391 loss=0.06954
+[Benchmark][ResNet] epoch=7/20 loss=0.19342 train_acc=0.9308 val_acc=0.7915 time_ms=96782
+[Benchmark][ResNet][Train] epoch=8/20 batch=1/391 loss=0.07788
+[Benchmark][ResNet][Train] epoch=8/20 batch=50/391 loss=0.10519
+[Benchmark][ResNet][Train] epoch=8/20 batch=100/391 loss=0.16337
+[Benchmark][ResNet][Train] epoch=8/20 batch=150/391 loss=0.13160
+[Benchmark][ResNet][Train] epoch=8/20 batch=200/391 loss=0.13619
+[Benchmark][ResNet][Train] epoch=8/20 batch=250/391 loss=0.10767
+[Benchmark][ResNet][Train] epoch=8/20 batch=300/391 loss=0.13730
+[Benchmark][ResNet][Train] epoch=8/20 batch=350/391 loss=0.07809
+[Benchmark][ResNet][Train] epoch=8/20 batch=391/391 loss=0.12841
+[Benchmark][ResNet] epoch=8/20 loss=0.13803 train_acc=0.9506 val_acc=0.8063 time_ms=94192
+[Benchmark][ResNet][Train] epoch=9/20 batch=1/391 loss=0.10636
+[Benchmark][ResNet][Train] epoch=9/20 batch=50/391 loss=0.06238
+[Benchmark][ResNet][Train] epoch=9/20 batch=100/391 loss=0.08510
+[Benchmark][ResNet][Train] epoch=9/20 batch=150/391 loss=0.10368
+[Benchmark][ResNet][Train] epoch=9/20 batch=200/391 loss=0.12406
+[Benchmark][ResNet][Train] epoch=9/20 batch=250/391 loss=0.08483
+[Benchmark][ResNet][Train] epoch=9/20 batch=300/391 loss=0.05415
+[Benchmark][ResNet][Train] epoch=9/20 batch=350/391 loss=0.11613
+[Benchmark][ResNet][Train] epoch=9/20 batch=391/391 loss=0.02431
+[Benchmark][ResNet] epoch=9/20 loss=0.10033 train_acc=0.9646 val_acc=0.7953 time_ms=133376
+[Benchmark][ResNet][Train] epoch=10/20 batch=1/391 loss=0.07663
+[Benchmark][ResNet][Train] epoch=10/20 batch=50/391 loss=0.03481
+[Benchmark][ResNet][Train] epoch=10/20 batch=100/391 loss=0.10579
+[Benchmark][ResNet][Train] epoch=10/20 batch=150/391 loss=0.06895
+[Benchmark][ResNet][Train] epoch=10/20 batch=200/391 loss=0.14457
+[Benchmark][ResNet][Train] epoch=10/20 batch=250/391 loss=0.05093
+[Benchmark][ResNet][Train] epoch=10/20 batch=300/391 loss=0.03450
+[Benchmark][ResNet][Train] epoch=10/20 batch=350/391 loss=0.04869
+[Benchmark][ResNet][Train] epoch=10/20 batch=391/391 loss=0.07320
+[Benchmark][ResNet] epoch=10/20 loss=0.08347 train_acc=0.9708 val_acc=0.7973 time_ms=132095
+[Benchmark][ResNet][Train] epoch=11/20 batch=1/391 loss=0.06988
+[Benchmark][ResNet][Train] epoch=11/20 batch=50/391 loss=0.05211
+[Benchmark][ResNet][Train] epoch=11/20 batch=100/391 loss=0.03311
+[Benchmark][ResNet][Train] epoch=11/20 batch=150/391 loss=0.02556
+[Benchmark][ResNet][Train] epoch=11/20 batch=200/391 loss=0.05291
+[Benchmark][ResNet][Train] epoch=11/20 batch=250/391 loss=0.03394
+[Benchmark][ResNet][Train] epoch=11/20 batch=300/391 loss=0.07554
+[Benchmark][ResNet][Train] epoch=11/20 batch=350/391 loss=0.07107
+[Benchmark][ResNet][Train] epoch=11/20 batch=391/391 loss=0.09266
+[Benchmark][ResNet] epoch=11/20 loss=0.06968 train_acc=0.9755 val_acc=0.8182 time_ms=97434
+[Benchmark][ResNet][Train] epoch=12/20 batch=1/391 loss=0.06167
+[Benchmark][ResNet][Train] epoch=12/20 batch=50/391 loss=0.04096
+[Benchmark][ResNet][Train] epoch=12/20 batch=100/391 loss=0.04163
+[Benchmark][ResNet][Train] epoch=12/20 batch=150/391 loss=0.09646
+[Benchmark][ResNet][Train] epoch=12/20 batch=200/391 loss=0.02884
+[Benchmark][ResNet][Train] epoch=12/20 batch=250/391 loss=0.06369
+[Benchmark][ResNet][Train] epoch=12/20 batch=300/391 loss=0.04867
+[Benchmark][ResNet][Train] epoch=12/20 batch=350/391 loss=0.04425
+[Benchmark][ResNet][Train] epoch=12/20 batch=391/391 loss=0.01079
+[Benchmark][ResNet] epoch=12/20 loss=0.05857 train_acc=0.9795 val_acc=0.8159 time_ms=98007
+[Benchmark][ResNet][Train] epoch=13/20 batch=1/391 loss=0.01982
+[Benchmark][ResNet][Train] epoch=13/20 batch=50/391 loss=0.05722
+[Benchmark][ResNet][Train] epoch=13/20 batch=100/391 loss=0.04149
+[Benchmark][ResNet][Train] epoch=13/20 batch=150/391 loss=0.04032
+[Benchmark][ResNet][Train] epoch=13/20 batch=200/391 loss=0.03512
+[Benchmark][ResNet][Train] epoch=13/20 batch=250/391 loss=0.07549
+[Benchmark][ResNet][Train] epoch=13/20 batch=300/391 loss=0.05652
+[Benchmark][ResNet][Train] epoch=13/20 batch=350/391 loss=0.00955
+[Benchmark][ResNet][Train] epoch=13/20 batch=391/391 loss=0.02518
+[Benchmark][ResNet] epoch=13/20 loss=0.04657 train_acc=0.9836 val_acc=0.8164 time_ms=99121
+[Benchmark][ResNet][Train] epoch=14/20 batch=1/391 loss=0.02794
+[Benchmark][ResNet][Train] epoch=14/20 batch=50/391 loss=0.01192
+[Benchmark][ResNet][Train] epoch=14/20 batch=100/391 loss=0.01915
+[Benchmark][ResNet][Train] epoch=14/20 batch=150/391 loss=0.04407
+[Benchmark][ResNet][Train] epoch=14/20 batch=200/391 loss=0.07239
+[Benchmark][ResNet][Train] epoch=14/20 batch=250/391 loss=0.06230
+[Benchmark][ResNet][Train] epoch=14/20 batch=300/391 loss=0.03136
+[Benchmark][ResNet][Train] epoch=14/20 batch=350/391 loss=0.01272
+[Benchmark][ResNet][Train] epoch=14/20 batch=391/391 loss=0.01944
+[Benchmark][ResNet] epoch=14/20 loss=0.04376 train_acc=0.9844 val_acc=0.8049 time_ms=99944
+[Benchmark][ResNet][Train] epoch=15/20 batch=1/391 loss=0.04909
+[Benchmark][ResNet][Train] epoch=15/20 batch=50/391 loss=0.05325
+[Benchmark][ResNet][Train] epoch=15/20 batch=100/391 loss=0.08126
+[Benchmark][ResNet][Train] epoch=15/20 batch=150/391 loss=0.01051
+[Benchmark][ResNet][Train] epoch=15/20 batch=200/391 loss=0.07822
+[Benchmark][ResNet][Train] epoch=15/20 batch=250/391 loss=0.02645
+[Benchmark][ResNet][Train] epoch=15/20 batch=300/391 loss=0.06260
+[Benchmark][ResNet][Train] epoch=15/20 batch=350/391 loss=0.02664
+[Benchmark][ResNet][Train] epoch=15/20 batch=391/391 loss=0.01646
+[Benchmark][ResNet] epoch=15/20 loss=0.04228 train_acc=0.9848 val_acc=0.8181 time_ms=95289
+[Benchmark][ResNet][Train] epoch=16/20 batch=1/391 loss=0.01222
+[Benchmark][ResNet][Train] epoch=16/20 batch=50/391 loss=0.05077
+[Benchmark][ResNet][Train] epoch=16/20 batch=100/391 loss=0.03243
+[Benchmark][ResNet][Train] epoch=16/20 batch=150/391 loss=0.09388
+[Benchmark][ResNet][Train] epoch=16/20 batch=200/391 loss=0.01062
+[Benchmark][ResNet][Train] epoch=16/20 batch=250/391 loss=0.02729
+[Benchmark][ResNet][Train] epoch=16/20 batch=300/391 loss=0.05889
+[Benchmark][ResNet][Train] epoch=16/20 batch=350/391 loss=0.05515
+[Benchmark][ResNet][Train] epoch=16/20 batch=391/391 loss=0.00753
+[Benchmark][ResNet] epoch=16/20 loss=0.03657 train_acc=0.9873 val_acc=0.8198 time_ms=95130
+[Benchmark][ResNet][Train] epoch=17/20 batch=1/391 loss=0.03110
+[Benchmark][ResNet][Train] epoch=17/20 batch=50/391 loss=0.04712
+[Benchmark][ResNet][Train] epoch=17/20 batch=100/391 loss=0.07899
+[Benchmark][ResNet][Train] epoch=17/20 batch=150/391 loss=0.01372
+[Benchmark][ResNet][Train] epoch=17/20 batch=200/391 loss=0.04688
+[Benchmark][ResNet][Train] epoch=17/20 batch=250/391 loss=0.04754
+[Benchmark][ResNet][Train] epoch=17/20 batch=300/391 loss=0.07881
+[Benchmark][ResNet][Train] epoch=17/20 batch=350/391 loss=0.02959
+[Benchmark][ResNet][Train] epoch=17/20 batch=391/391 loss=0.03892
+[Benchmark][ResNet] epoch=17/20 loss=0.04333 train_acc=0.9849 val_acc=0.8193 time_ms=100125
+[Benchmark][ResNet][Train] epoch=18/20 batch=1/391 loss=0.01359
+[Benchmark][ResNet][Train] epoch=18/20 batch=50/391 loss=0.01823
+[Benchmark][ResNet][Train] epoch=18/20 batch=100/391 loss=0.03551
+[Benchmark][ResNet][Train] epoch=18/20 batch=150/391 loss=0.06702
+[Benchmark][ResNet][Train] epoch=18/20 batch=200/391 loss=0.03439
+[Benchmark][ResNet][Train] epoch=18/20 batch=250/391 loss=0.04220
+[Benchmark][ResNet][Train] epoch=18/20 batch=300/391 loss=0.03865
+[Benchmark][ResNet][Train] epoch=18/20 batch=350/391 loss=0.03985
+[Benchmark][ResNet][Train] epoch=18/20 batch=391/391 loss=0.02736
+[Benchmark][ResNet] epoch=18/20 loss=0.03238 train_acc=0.9881 val_acc=0.8343 time_ms=100112
+[Benchmark][ResNet][Train] epoch=19/20 batch=1/391 loss=0.06478
+[Benchmark][ResNet][Train] epoch=19/20 batch=50/391 loss=0.07617
+[Benchmark][ResNet][Train] epoch=19/20 batch=100/391 loss=0.06841
+[Benchmark][ResNet][Train] epoch=19/20 batch=150/391 loss=0.01907
+[Benchmark][ResNet][Train] epoch=19/20 batch=200/391 loss=0.01512
+[Benchmark][ResNet][Train] epoch=19/20 batch=250/391 loss=0.02305
+[Benchmark][ResNet][Train] epoch=19/20 batch=300/391 loss=0.02050
+[Benchmark][ResNet][Train] epoch=19/20 batch=350/391 loss=0.00628
+[Benchmark][ResNet][Train] epoch=19/20 batch=391/391 loss=0.03033
+[Benchmark][ResNet] epoch=19/20 loss=0.03065 train_acc=0.9892 val_acc=0.8199 time_ms=100069
+[Benchmark][ResNet][Train] epoch=20/20 batch=1/391 loss=0.05856
+[Benchmark][ResNet][Train] epoch=20/20 batch=50/391 loss=0.02325
+[Benchmark][ResNet][Train] epoch=20/20 batch=100/391 loss=0.03378
+[Benchmark][ResNet][Train] epoch=20/20 batch=150/391 loss=0.01576
+[Benchmark][ResNet][Train] epoch=20/20 batch=200/391 loss=0.01401
+[Benchmark][ResNet][Train] epoch=20/20 batch=250/391 loss=0.01739
+[Benchmark][ResNet][Train] epoch=20/20 batch=300/391 loss=0.03990
+[Benchmark][ResNet][Train] epoch=20/20 batch=350/391 loss=0.11137
+[Benchmark][ResNet][Train] epoch=20/20 batch=391/391 loss=0.04128
+[Benchmark][ResNet] epoch=20/20 loss=0.03202 train_acc=0.9886 val_acc=0.8221 time_ms=103031

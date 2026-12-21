@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Learnie Project | IE104 | Nhóm Learnie | 2025 -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Về chúng tôi | Learnie</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+  <!-- ===== HEADER: Logo + Navigation + Theme Toggle ===== -->
+  <header class="site-header">
+    <div class="site-header__navbar container">
+      <a class="site-header__brand" href="index.html" aria-label="Learnie">
+        <img class="brand-logo-image" src="images/icons/Learnie_logo.svg" alt="" aria-hidden="true" loading="lazy" width="426" height="143" />
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mainNav">
+        <span class="menu-toggle__icon">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a class="main-nav__link" href="index.html">Trang&nbsp;chủ</a>
+        <a class="main-nav__link" href="courses.html">Khóa&nbsp;học</a>
+        <a class="main-nav__link main-nav__link--active" href="about.html">Về&nbsp;chúng&nbsp;tôi</a>
+        <a class="main-nav__link" href="contact.html">Liên&nbsp;hệ</a>
+      </nav>
+      <div class="site-header__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO: Giới thiệu tổng quan về Learnie ===== -->
+    <section class="hero-section hero-section--about reveal">
+      <div class="hero-section__inner container">
+        <p class="hero-section__eyebrow">Về Learnie</p>
+        <h1 class="hero-section__title">Learnie – Học tiếng&nbsp;Anh thông&nbsp;minh, tự nhiên và đầy cảm hứng.</h1>
+        <p class="hero-section__description">Chúng tôi tạo ra trải nghiệm học giúp bạn vừa giỏi hơn mỗi ngày, vừa thật sự tận hưởng hành&nbsp;trình học tiếng&nbsp;Anh.</p>
+      </div>
+    </section>
+
+    <!-- ===== STORY: Câu chuyện và mục tiêu của Learnie ===== -->
+    <section class="section section--story reveal">
+      <div class="container story-grid">
+        <div class="story-grid__content">
+          <p>Learnie ra đời với mục tiêu biến việc học tiếng&nbsp;Anh trở nên dễ dàng, thú vị và phù hợp với mọi người – dù bạn là học sinh, sinh viên hay người đi làm.</p>
+          <p>Chúng tôi tin rằng học ngôn ngữ không chỉ là ghi nhớ từ&nbsp;vựng và ngữ pháp, mà còn là hành&nbsp;trình khám phá văn hóa, mở rộng tư duy và tự tin giao tiếp trong cuộc sống hàng ngày.</p>
+          <p>Với phương pháp học qua quiz tương tác, hình ảnh – âm thanh sinh động và giải&nbsp;thích chi tiết, Learnie giúp bạn chinh phục tiếng&nbsp;Anh một cách tự nhiên, hiệu quả và bền vững.</p>
+        </div>
+        <figure class="story-grid__media">
+          <picture>
+            <source srcset="images/tech.webp" type="image/webp" />
+            <img src="images/tech.jpg" alt="Học viên Learnie luyện tập tiếng Anh trực tuyến" loading="lazy" width="1019" height="720" />
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== VALUES: Giá trị cốt lõi của Learnie ===== -->
+    <section class="section section--values reveal">
+      <div class="container">
+        <div class="section__heading">
+          <h2 class="section__title">Giá trị cốt lõi</h2>
+          <p class="section__description">Những nguyên tắc định hướng mọi hoạt động của chúng tôi</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card">
+            <span class="value-card__icon" aria-hidden="true">🟢</span>
+            <h3 class="value-card__title">Mục tiêu</h3>
+            <p class="value-card__description">Giúp bạn học tiếng&nbsp;Anh hiệu quả và tự tin trong mọi tình huống.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-card__icon" aria-hidden="true">💙</span>
+            <h3 class="value-card__title">Tận tâm</h3>
+            <p class="value-card__description">Cam kết mang đến trải nghiệm học&nbsp;tập tốt nhất cho từng học&nbsp;viên.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-card__icon" aria-hidden="true">🤝</span>
+            <h3 class="value-card__title">Cộng đồng</h3>
+            <p class="value-card__description">Xây dựng cộng đồng học&nbsp;viên cùng chia sẻ, hỗ trợ và phát triển.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEAM: Giới thiệu thành viên nhóm ===== -->
+    <section class="section section--team reveal">
+      <div class="container">
+        <div class="section__heading">
+          <h2 class="section__title">Đội ngũ của chúng tôi</h2>
+        <p class="section__description">Learnie không chỉ là một dự án học&nbsp;tập, mà là nơi chúng tôi biến niềm yêu thích Công&nbsp;nghệ thành động lực giúp người khác học tốt&nbsp;hơn mỗi&nbsp;ngày.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-card__photo">
+              <img src="images/members/NhungTTH.jpg" alt="Trần Thị Hoàng Nhung" loading="lazy" width="800" height="800" />
+            </div>
+            <h3 class="team-card__name">Trần Thị Hoàng Nhung</h3>
+            <p class="team-card__role">Thành viên</p>
+            <p class="team-card__quote">“Mỗi quiz là một bước nhỏ để bạn tự&nbsp;tin&nbsp;hơn.”</p>
+          </article>
+          <article class="team-card team-card--lead">
+            <div class="team-card__photo">
+              <img src="images/members/NgaLNP.jpg" alt="Lê Ngọc Phương Nga" loading="lazy" width="800" height="800" />
+            </div>
+            <h3 class="team-card__name">Lê Ngọc Phương Nga</h3>
+            <p class="team-card__role">Trưởng nhóm</p>
+            <p class="team-card__quote">“Thiết kế để học viên luôn thấy học là niềm&nbsp;vui.”</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card__photo">
+              <img src="images/members/PhucNDQ.jpg" alt="Nguyễn Đặng Quang Phúc" loading="lazy" width="800" height="800" />
+            </div>
+            <h3 class="team-card__name">Nguyễn Đặng Quang Phúc</h3>
+            <p class="team-card__role">Thành viên</p>
+            <p class="team-card__quote">“Công nghệ chỉ thực sự ý nghĩa khi giúp con người học tốt&nbsp;hơn.”</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA: Kêu gọi người dùng liên hệ ===== -->
+    <section class="hero-section hero-section--cta reveal">
+      <div class="hero-section__inner container">
+        <h2 class="hero-section__subtitle">Bạn có câu&nbsp;hỏi hoặc góp ý cho Learnie?</h2>
+        <p class="hero-section__description">Chúng tôi luôn sẵn&nbsp;sàng lắng nghe và đồng hành cùng bạn trên hành&nbsp;trình học tiếng&nbsp;Anh.</p>
+        <div class="hero-section__actions">
+          <a class="btn btn--primary" href="contact.html">Liên&nbsp;hệ với chúng tôi <span class="btn__icon">➜</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: Liên kết nhanh + mạng xã hội + giờ làm việc ===== -->
+  <footer class="footer">
+    <div class="footer__grid container">
+      <div class="footer__column footer__column--brand">
+        <div class="footer__brand">
+          <img class="footer__brand-logo" src="images/icons/Learnie_logo.svg" alt="Learnie" loading="lazy" width="426" height="143" />
+          <p class="footer__description">Học tiếng&nbsp;Anh thông&nbsp;minh&nbsp;hơn, dễ&nbsp;hơn và vui&nbsp;hơn.</p>
+        </div>
+      </div>
+      <div class="footer__column">
+        <h3 class="footer__heading">Liên kết nhanh</h3>
+        <ul class="footer__links">
+          <li><a class="footer__link" href="index.html">Trang&nbsp;chủ</a></li>
+          <li><a class="footer__link" href="courses.html">Khóa&nbsp;học</a></li>
+          <li><a class="footer__link" href="about.html">Về&nbsp;chúng&nbsp;tôi</a></li>
+          <li><a class="footer__link" href="contact.html">Liên&nbsp;hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer__column">
+        <h3 class="footer__heading">Kết nối với chúng tôi</h3>
+        <ul class="footer__links footer__links--icons">
+          <li>
+            <a class="footer__link-icon" href="https://facebook.com" target="_blank" rel="noopener">
+              <img src="images/icons/facebook.svg" alt="Learnie trên Facebook" loading="lazy" width="28" height="28" />
+            </a>
+          </li>
+          <li>
+            <a class="footer__link-icon" href="https://instagram.com" target="_blank" rel="noopener">
+              <img src="images/icons/instagram.svg" alt="Learnie trên Instagram" loading="lazy" width="28" height="28" />
+            </a>
+          </li>
+          <li>
+            <a class="footer__link-icon" href="mailto:contact@learnie.vn">
+              <img src="images/icons/gmail.svg" alt="Gửi email cho Learnie" loading="lazy" width="28" height="28" />
+            </a>
+          </li>
+        </ul>
+        <div class="footer__hours">
+          <h4 class="footer__hours-title">Giờ làm việc</h4>
+          <p class="footer__hours-text">Thứ 2 – Thứ 6: 09:00 – 18:00<br />Thứ 7: 09:00 – 12:00<br /><span>(Nghỉ Chủ nhật và ngày lễ)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner container">© 2025 Learnie. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

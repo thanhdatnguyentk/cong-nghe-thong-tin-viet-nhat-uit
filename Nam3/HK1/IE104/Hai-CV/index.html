@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mẫu CV Chuyên Nghiệp - Chỉnh sửa và Tải xuống</title>
+    <link rel="stylesheet" href="Hai.css">
+    <!-- Google Fonts for professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>@keyframes loading {
+    0% {
+        transform: rotate(0)
+    }
+
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar {
+    height: 6px;
+    width: 6px
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar-track {
+    background: transparent
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar-thumb {
+    background: #dfdfdf;
+    border-radius: 4px
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar-thumb:hover {
+    background: #d4d4d4
+}</style><style>.translated-content .ytCoreImageHost {
+    visibility: visible;
+}</style></head>
+<body>
+
+    <div class="toolbar">
+        <button id="download-btn" class="download-button">
+            <i class="fas fa-download"></i> Tải CV (PDF)
+        </button>
+    </div>
+
+    <div class="cv-container" id="cv-container">
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-pic-container">
+                    <label for="profile-pic-upload" class="profile-pic-label">
+                        <img src="./imgs/Hai.png" alt="Ảnh đại diện" class="profile-pic" id="profile-pic-img">
+                    </label>
+                    <input type="file" id="profile-pic-upload" accept="image/*" style="display: none;">
+                </div>
+                <h1 class="name">LÊ TRUNG HẢI</h1>
+                <p class="title">Lập Trình Viên Full-Stack</p>
+            </div>
+
+            <div class="contact-section">
+                <h3 class="sidebar-title">LIÊN HỆ</h3>
+                <ul>
+                    <li class=""><i class="fas fa-phone"></i> <span class="">0123 456 789</span></li>
+                    <li class=""><i class="fas fa-envelope"></i> <span class="">email@example.com</span></li>
+                    <li class=""><i class="fas fa-map-marker-alt"></i> <span class="">Quận 1, TP. Hồ Chí Minh</span></li>
+                    <li class=""><i class="fab fa-linkedin"></i> <span class="">linkedin.com/in/your-profile</span></li>
+                    <li class=""><i class="fab fa-github"></i> <span class="">github.com/your-username</span></li>
+                </ul>
+            </div>
+
+            <div class="skills-section">
+                <h3 class="sidebar-title">KỸ NĂNG</h3>
+                <ul>
+                    <li class="">HTML, CSS, JavaScript</li>
+                    <li class="">React, Vue.js</li>
+                    <li class="">Node.js, Express</li>
+                    <li class="">SQL, MongoDB</li>
+                    <li class="">Git, Docker</li>
+                </ul>
+            </div>
+
+            <div class="languages-section">
+                <h3 class="sidebar-title">NGÔN NGỮ</h3>
+                <ul>
+                    <li class="">Tiếng Việt (Bản xứ)</li>
+                    <li class="">Tiếng Anh (Giao tiếp tốt)</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="summary-section">
+                <h2 class="">TÓM TẮT BẢN THÂN</h2>
+                <p class="">
+                    Là một lập trình viên có hơn 3 năm kinh nghiệm trong việc phát triển các ứng dụng web hiệ12312312n đại. Có kinh nghiệm làm việc với cả front-end và ba&nbsp;</p>
+            </section>
+
+            <section class="experience-section">
+                <h2 class="">KINH NGHIỆM LÀM VIỆC</h2>
+                <div class="job">
+                    <h3 class="">Lập Trình Viên Front-end - Công ty ABC</h3>
+                    <p class="date">01/2021 - Hiện tại</p>
+                    <ul>
+                        <li class="">Phát triển giao diện người dùng cho các sản phẩm web bằng React.js.</li>
+                        <li class="">Tối ưu hóa hiệu suất và trải nghiệm người dùng trên các trình duyệt khác nhau.</li>
+                        <li class="">Làm việc với đội ngũ thiết kế để chuyển đổi file Figma/Sketch thành code.</li>
+                    </ul>
+                </div>
+                <div class="job">
+                    <h3 class="">Thực Tập Sinh Back-end - Công ty XYZ</h3>
+                    <p class="date">06/2020 - 12/2020</p>
+                    <ul>
+                        <li class="">Xây dựng và bảo trì các API RESTful bằng Node.js và Express.</li>
+                        <li class="">Thiết kế và quản lý cơ sở dữ liệu MongoDB.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="education-section">
+                <h2 class="">HỌC VẤN</h2>
+                <div class="education-item">
+                    <h3 class="">Kỹ sư Công nghệ thông tin - Đại học Bách Khoa</h3>
+                    <p class="date">2016 - 2020</p>
+                    <p class="">Tốt nghiệp loại Giỏi, GPA: 3.2/4.0</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="Hai.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+<div class="host-lopnbnfpjmgpbppclhclehhgafnifija" style="position: relative; z-index: 2147483647;"></div><div id="highlighter--hover-tools" style="display: none;">
+    <div id="highlighter--hover-tools--container">
+        <div class="highlighter--icon highlighter--icon-copy" title="Copy"></div>
+        <div class="highlighter--icon highlighter--icon-change-color" title="Change Color"></div>
+        <div class="highlighter--icon highlighter--icon-delete" title="Delete"></div>
+    </div>
+</div></body></html>
