@@ -1,0 +1,25 @@
+@startuml
+start
+:Khách hàng;
+if (Có tài khoản?) then (Không)
+  :Đăng ký tài khoản;
+else (Có)
+  :Đăng nhập;
+endif
+
+:Truy cập website / ứng dụng;
+:Chọn sản phẩm;
+:Thêm vào giỏ hàng;
+:Kiểm tra giỏ hàng;
+:Đặt hàng;
+
+if (Phương thức thanh toán?) then (Tiền mặt)
+  :Chọn thanh toán tiền mặt khi nhận hàng;
+else (Online)
+  :Thanh toán qua thẻ / ví điện tử  / internet banking;
+endif
+
+:Nhận xác nhận đơn hàng;
+:Đơn hàng hoàn tất;
+stop
+@enduml

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Code Mining & UML Pipeline</title>
+  <link rel="stylesheet" href="../static/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>Code Mining &amp; UML Pipeline Demo</h1>
+  </header>
+  <main>
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <h2>Upload Code (ZIP)</h2>
+      <input type="file" id="codeUpload" accept=".zip" />
+      <button id="uploadBtn">Upload</button>
+    </section>
+
+    <!-- Clone Section -->
+    <section class="clone-section">
+      <h2>Clone GitHub Repos</h2>
+      <label>Query: <input type="text" id="cloneQuery" value="python" /></label>
+      <label>Max Results: <input type="number" id="cloneMax" value="5" min="1" /></label>
+      <button id="cloneBtn">Clone</button>
+    </section>
+
+    <!-- Pipeline Section -->
+    <section class="pipeline-section">
+      <h2>Run Pipeline</h2>
+      <label>Project (optional): <input type="text" id="pipelineProject" placeholder="project_1" /></label>
+      <label>Diagram Type:
+        <select id="pipelineKind">
+          <option value="class">Class Diagram</option>
+          <!-- <option value="sequence">Sequence Diagram</option> -->
+        </select>
+      </label>
+      <label>Mode:
+        <select id="pipelineMode">
+          <option value="full">Full</option>
+        </select>
+      </label>
+      <button id="pipelineBtn">Run Pipeline</button>
+    </section>
+
+    <!-- Output Section -->
+    <section class="output">
+      <h2>Output</h2>
+      <pre id="output"></pre>
+    </section>
+  </main>
+  <script src="/static/main.js"></script>
+</body>
+</html>

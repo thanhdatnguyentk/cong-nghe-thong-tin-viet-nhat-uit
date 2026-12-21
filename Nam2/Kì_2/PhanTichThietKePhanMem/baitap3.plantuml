@@ -1,0 +1,66 @@
+@startuml
+
+start
+
+:Độc giả đăng nhập vào hệ thống;
+:Độc giả tìm kiếm sách;
+if (Sách có sẵn?) then (Có)
+    :Đăng ký mượn sách;
+    :Thủ thư xác nhận yêu cầu;
+    if (Mượn thành công?) then (Có)
+        :Cập nhật trạng thái sách;
+    else (Không)
+        :Thông báo lỗi;
+    endif
+else (Không)
+    :Độc giả có muốn đặt trước không?;
+    if (Có) then (Có)
+        :Đặt trước sách;
+    else (Không)
+        :Kết thúc;
+    endif
+endif
+
+stop
+@enduml
+
+== Trả Sách ==
+
+@startuml
+start
+:Độc giả đăng nhập vào hệ thống;
+:Truy cập danh sách sách đã mượn;
+:Chọn sách cần trả;
+:Thủ thư xác nhận trả sách;
+if (Sách bị hư hỏng/mất?) then (Có)
+    :Hệ thống tính phí phạt;
+endif
+:Cập nhật trạng thái sách;
+
+stop
+@enduml
+
+== Quản lý Sách ==
+@startuml
+start
+
+:Thủ thư đăng nhập vào hệ thống;
+:Chọn thao tác quản lý sách;
+switch (Thao tác?)
+    case (Thêm sách mới)
+        :Nhập thông tin sách;
+    case (Chỉnh sửa thông tin sách)
+        :Chỉnh sửa dữ liệu sách;
+    case (Xóa sách)
+        :Kiểm tra điều kiện xóa;
+        if (Xóa được?) then (Có)
+            :Xóa sách khỏi hệ thống;
+        else (Không)
+            :Thông báo lỗi;
+        endif
+endswitch
+:Hệ thống cập nhật dữ liệu;
+
+stop
+
+@enduml

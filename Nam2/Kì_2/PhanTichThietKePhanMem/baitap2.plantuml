@@ -1,0 +1,48 @@
+@startuml
+
+class NguoiDung {
+    - id: int
+    - hoTen: string
+    - email: string
+}
+
+class SinhVien {
+    - maSinhVien: int
+    - danhSachMonHoc: List<MonHoc>
+    + dangKyMonHoc(monHoc: MonHoc)
+    + huyDangKyMonHoc(monHoc: MonHoc)
+    + xemDanhSachMonHoc()
+}
+
+class GiangVien {
+    - maGiangVien: int
+    - danhSachMonDay: List<MonHoc>
+    + chamDiem(sinhVien: SinhVien, monHoc: MonHoc, diem: float)
+    + xemDanhSachSinhVien(monHoc: MonHoc)
+}
+
+class QuanTriVien {
+    + themMonHoc(monHoc: MonHoc)
+    + xoaMonHoc(monHoc: MonHoc)
+    + suaMonHoc(monHoc: MonHoc)
+    + phanCongGiangVien(monHoc: MonHoc, giangVien: GiangVien)
+}
+
+class MonHoc {
+    - maMonHoc: int
+    - tenMonHoc: string
+    - soTinChi: int
+    - giangVien: GiangVien
+    - danhSachSinhVien: List<SinhVien>
+    + themSinhVien(sinhVien: SinhVien)
+    + xoaSinhVien(sinhVien: SinhVien)
+}
+
+NguoiDung <|-- SinhVien
+NguoiDung <|-- GiangVien
+NguoiDung <|-- QuanTriVien
+SinhVien "*" -- "*" MonHoc : dangKy
+GiangVien "1" -- "*" MonHoc : giangDay
+MonHoc "*" -- "*" SinhVien : dangKy
+
+@enduml

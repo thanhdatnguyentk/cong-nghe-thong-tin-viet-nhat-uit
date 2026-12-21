@@ -1,0 +1,34 @@
+@startuml
+
+actor ĐộcGiả
+participant "Giao diện hệ thống" as UI
+participant "Hệ thống quản lý thư viện" as LibrarySystem
+participant "CSDL Sách" as BookDatabase
+participant "Thủ thư" as Librarian
+
+ĐộcGiả -> UI: Đăng nhập
+UI -> LibrarySystem: Gửi yêu cầu xác thực
+LibrarySystem -> LibrarySystem: Xác thực thông tin
+LibrarySystem -> UI: Kết quả đăng nhập
+
+ĐộcGiả -> UI: Tìm kiếm sách
+UI -> LibrarySystem: Gửi từ khóa tìm kiếm
+LibrarySystem -> BookDatabase: Truy vấn dữ liệu
+BookDatabase -> LibrarySystem: Trả về danh sách sách
+LibrarySystem -> UI: Hiển thị danh sách sách
+
+ĐộcGiả -> UI: Chọn sách để mượn
+UI -> LibrarySystem: Kiểm tra tình trạng sách
+LibrarySystem -> BookDatabase: Kiểm tra số lượng
+BookDatabase -> LibrarySystem: Kết quả kiểm tra
+
+alt Sách có sẵn
+    LibrarySystem -> Librarian: Gửi yêu cầu mượn sách
+    Librarian -> LibrarySystem: Xác nhận mượn sách
+    LibrarySystem -> BookDatabase: Cập nhật trạng thái sách
+    LibrarySystem -> UI: Thông báo mượn sách thành công
+else Sách đã hết
+    LibrarySystem -> UI: Thông báo hết sách, gợi ý đặt trước
+
+
+@enduml

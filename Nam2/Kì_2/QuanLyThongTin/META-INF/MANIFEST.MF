@@ -1,0 +1,82 @@
+Manifest-Version: 1.0
+Created-By: 11.0.25 (Oracle Corporation)
+
+Name: 0x0804.ini
+SHA-256-Digest: 31sSc2m/3wkmSmmjjA2Zk0D1CUi+0WJMQp3fF7Sel8s=
+
+Name: 1040.mst
+SHA-256-Digest: 40U2JVdLvHSHx+ZJezL1UtBWNlvevNTMhQSmuFwgtno=
+
+Name: 1028.mst
+SHA-256-Digest: jW5VfndCuTsZZpfwzskjjy9btOcrvfORnN9qvk56evc=
+
+Name: Oracle Database 23ai Free.msi
+SHA-256-Digest: MqZg6n7rcjZdjguN5WCJKxa4KyoNU7ZzisNGNdog7Q0=
+
+Name: 1031.mst
+SHA-256-Digest: 8qSQBsd+m9ayD3TKnFKJtCRS+J5zHnS/iJxw6K+uCN0=
+
+Name: 0x0410.ini
+SHA-256-Digest: SxNCi6q3QFoRJe/ZPzVph1zRlHezhgjU3S/izNOGHg8=
+
+Name: 1046.mst
+SHA-256-Digest: S3PpKpl+0PEiBhGxAyB/Pswci7ZXn4U6vmyqCjE8te8=
+
+Name: 0x0407.ini
+SHA-256-Digest: tNK/jd7uHirMXfqhSsYCpp9SGVw46rRmBAj9h5rUGlY=
+
+Name: Setup.ini
+SHA-256-Digest: QJwQvR+5MQFEzw5Mqdpd4un9ZCb+T3H7PH/qc7Ww/9M=
+
+Name: 2052.mst
+SHA-256-Digest: qYA4b+uNa0JeHdeNb1HlB5dqVfd1LK7vJlyRIV/CMZY=
+
+Name: DB.cab
+SHA-256-Digest: ATo+MEdHujzMVU4nuxBqc9I3yhsyI7oZEzDddd1QJDE=
+
+Name: 0x040a.ini
+SHA-256-Digest: TkLZbPJCJNPtQ+fhQie5b947QyNWNkgPiGHbCwSP/d8=
+
+Name: 0x0411.ini
+SHA-256-Digest: Pwd4U4ICo1SDwIT7CxCfaTqYU/ZNZFLapckqx1Ygqtw=
+
+Name: 1034.mst
+SHA-256-Digest: i5xJGWXqad+3Hr7LY5v2Cz3M10+hguHURbZcsgRaLns=
+
+Name: ISSetupPrerequisites/{8AD2FD1D-5968-4AD0-95CA-A6CF96F331FE}/vcredi
+ st_x64.exe
+SHA-256-Digest: Tf6DyREkzVQvQiL+LDlsq+rGF7tvWb3L34n9bw3woy8=
+
+Name: 0x0416.ini
+SHA-256-Digest: r1TbJslGS3phDX63Pwbza0OsUeh5rE0hoccOtFJKKyQ=
+
+Name: FREEInstall.rsp
+SHA-256-Digest: q1mvMiSC60Gxmpx7zaF6+l84rswksgugdAH5LY/TxLs=
+
+Name: 0x0412.ini
+SHA-256-Digest: lBbHtV0f2dwG8g4ePrusE1chcRODNVPUlYbjOTYFKcc=
+
+Name: 1042.mst
+SHA-256-Digest: atd4f0GImCE7f4ieykNmCXa0AP+sZYvtUjLAZAsfb6Y=
+
+Name: 1033.mst
+SHA-256-Digest: lUusynDPipBBsXFlG6iDWKrtDc2X8HEPtoZ52Hjtfno=
+
+Name: setup.exe
+SHA-256-Digest: omGchNvW2O223knKAMqq9MWSWQhlFeJLoO/4a4j1jC4=
+
+Name: 0x040c.ini
+SHA-256-Digest: 0xsSD3nC+4zW8/1+3iIKMMo7uE5NPIsFwbzIM3NNE88=
+
+Name: 0x0409.ini
+SHA-256-Digest: zbMW1/mqLYVOso96MzQmpVzGX6fTGwvfiuEI5hFYPSk=
+
+Name: 1041.mst
+SHA-256-Digest: n59XoO504KohOsV74FeDTD6dWAqfDIvwJRB8BcdS4F4=
+
+Name: 0x0404.ini
+SHA-256-Digest: XTHgCaNjJQMqsVIdKxyhpb6Ju5adGUjU/pnDh7EFXbE=
+
+Name: 1036.mst
+SHA-256-Digest: m3FphqC1pAzIyKr78PzEKbbn65Z0CmVPsX8vFxJZvCQ=
+

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchlist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">UIT Pinance</div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('watchlist') }}" class="active">Watchlist</a>
+      <a href="{{ url_for('markets')}}">Markets</a>
+      <a href="{{ url_for('pending_orders')}}">Orders</a>     
+               <a href="{{ url_for('reports') }}" >Reports</a>
+  
+      <a href="{{ url_for('help_page')}}">Help</a>
+ 
+    </nav>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="breadcrumbs">Watchlist</div>
+      <div class="topbar-search">
+        <!-- Unified search: tìm theo ticker hoặc tên công ty -->
+        <form action="{{ url_for('company_search') }}" method="get" class="search-form">
+          <input
+            type="text"
+            name="query"
+            class="search-input"
+            placeholder="Nhập mã hoặc tên công ty..."
+            required
+          />
+         <button type="submit" class="search-button">🔍</button>
+        </form>
+      </div>
+
+      <div class="topbar-right">
+        <div class="profile-menu">
+          <img src="{{ url_for('static', filename='images/avatar.png') }}" alt="Avatar" class="avatar" onclick="toggleProfileDropdown()">
+          <div id="profileDropdown" class="dropdown-content">
+            <div class="user-info">
+              <img src="{{ url_for('static', filename='images/avatar.png') }}" alt="Avatar" class="avatar-lg">
+              <div>
+                <p class="name">{{ user.first_name }} {{ user.last_name }}</p>
+                <p class="email">{{ user_email }}</p>
+              </div>
+            </div>
+  
+            <a href="{{ url_for('edit_profile') }}">Chỉnh sửa hồ sơ</a>
+            <a href="{{ url_for('asset_distribution') }}">Phân bổ tài sản</a>
+            <a href="{{ url_for('transactions') }}">Lịch sử giao dịch</a>
+            <a href="{{ url_for('deposit') }}">Nạp tiền</a>
+            <a href="{{ url_for('withdraw') }}">Rút tiền</a>
+            <a href="{{ url_for('logout') }}">Đăng xuất</a>
+          </div>
+        </div>
+    </header>
+    <section class="accounts-table">
+      <h2>Danh sách cổ phiếu đang nắm giữ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Mã</th>
+            <th>Công ty</th>
+            <th>Số lượng</th>
+            <!-- <th>Giá trung bình</th> -->
+            <th>Ngày</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in portfolios %}
+          <tr>
+            <td>{{ p.portfolios_id }}</td>
+            <td>{{ p.ticker_symbol }}</td>
+            <td>{{ p.company_name }}</td>
+            <td>{{ p.quantity }}</td>
+            <!-- <td>{{ p.current_price }}</td> -->
+            <td>{{ p.date.strftime('%Y-%m-%d') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+<script>
+    function toggleProfileDropdown() {
+      document.getElementById('profileDropdown').classList.toggle('show');
+    }
+    window.onclick = function(event) {
+      if (!event.target.matches('.avatar')) {
+        var dropdowns = document.getElementsByClassName('dropdown-content');
+        for (var i = 0; i < dropdowns.length; i++) {
+          var openDropdown = dropdowns[i];
+          if (openDropdown.classList.contains('show')) {
+            openDropdown.classList.remove('show');
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

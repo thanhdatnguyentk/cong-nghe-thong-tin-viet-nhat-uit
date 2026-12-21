@@ -1,0 +1,15 @@
+#Do not leave any parameter with empty value
+#Install Directory location, username can be replaced with current user
+INSTALLDIR=C:\app\[USERNAME]\product\23ai\
+#Database password, All users are set with this password, Remove the value once installation is complete
+PASSWORD=passwordvalue
+#If listener port is set to 0, available port will be allocated starting from 1521 automatically
+LISTENER_PORT=0
+#Specify char set of the database
+CHAR_SET=AL32UTF8
+#Specify the database domain for the db unique name specification
+DB_DOMAIN=
+#Specify TRUE for performing software only install
+SOFTWARE_ONLY=FALSE
+#Specify TRUE if installer should modify directory permissions when ACL is incorrect
+MODIFY_DIRECTORY_PERMISSIONS=FALSE

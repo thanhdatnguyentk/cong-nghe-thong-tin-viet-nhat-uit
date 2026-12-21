@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trợ giúp</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">UIT Pinance</div>
+      <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('watchlist') }}">Watchlist</a>
+        <a href="{{ url_for('markets') }}">Markets</a>
+        <a href="{{ url_for('pending_orders') }}">Orders</a>
+        <a href="{{ url_for('reports') }}" >Reports</a>
+        <a href="{{ url_for('help_page') }}" class="active">Help</a>
+      </nav>
+    </aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">Trợ giúp</div>
+        
+        <div class="topbar-right">
+          <div class="profile-menu">
+            <img src="{{ url_for('static', filename='images/avatar.png') }}" alt="Avatar" class="avatar" onclick="toggleProfileDropdown()"/>
+            <div id="profileDropdown" class="dropdown-content">
+              <div class="user-info">
+                <img src="{{ url_for('static', filename='images/avatar.png') }}" alt="Avatar" class="avatar-lg"/>
+                <div>
+                  <p class="name">{{ user.first_name }} {{ user.last_name }}</p>
+                  <p class="email">{{ user_email }}</p>
+                </div>
+              </div>
+              <a href="{{ url_for('edit_profile') }}">Chỉnh sửa hồ sơ</a>
+              <a href="{{ url_for('asset_distribution') }}">Phân bổ tài sản</a>
+              <a href="{{ url_for('transactions') }}">Lịch sử giao dịch</a>
+              <a href="{{ url_for('deposit') }}">Nạp tiền</a>
+              <a href="{{ url_for('withdraw') }}">Rút tiền</a>
+              <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section class="help-content" style="padding:2rem; background:#fff; border-radius:8px;">
+        <h1>Trung tâm trợ giúp</h1>
+        <div class="help-video">
+       <h2>Video hướng dẫn sử dụng</h2>
+       <div class="video-container">
+
+         <video controls style="max-width:100%; height:auto;">
+           <source src="{{ url_for('static', filename='videos/DemoQLTT2.mp4') }}" type="video/mp4">
+         </video>
+
+       </div>
+     </div>
+
+        <p>Chào mừng bạn đến với trang trợ giúp. Dưới đây là hướng dẫn chi tiết các bước sử dụng chính và giải đáp các câu hỏi thường gặp.</p>
+        <h2>Hướng dẫn chi tiết các tính năng</h2>
+        <ol>
+          <li><strong>Đăng ký & Đăng nhập:</strong>
+            <ul>
+              <li>Truy cập <em>/register</em> để tạo tài khoản.</li>
+              <li>Điền đầy đủ thông tin và bấm "Đăng ký".</li>
+              <li>Đăng nhập tại <em>/login</em> với email và mật khẩu.</li>
+            </ul>
+          </li>
+          <li><strong>Bảng điều khiển (Dashboard):</strong>
+            <ul>
+              <li>Xem tổng quan tài khoản, số dư và giao dịch.</li>
+            </ul>
+          </li>
+          <li><strong>Thị trường (Markets):</strong>
+            <ul>
+              <li>Xem giá, khối lượng và biểu đồ lịch sử giá.</li>
+            </ul>
+          </li>
+          <li><strong>Đặt lệnh (Orders):</strong>
+            <ul>
+              <li>Chọn BUY/SELL, nhập giá, khối lượng, TP/SL (nếu cần), bấm "Đặt lệnh".</li>
+            </ul>
+          </li>
+          <li><strong>Watchlist:</strong>
+            <ul>
+              <li>Tự động hiển thị các cổ phiếu bạn đã mua.</li>
+            </ul>
+          </li>
+          <li><strong>Lịch sử giao dịch:</strong>
+            <ul>
+              <li>Xem các giao dịch đã thực hiện.</li>
+            </ul>
+          </li>
+          <li><strong>Nạp/Rút tiền:</strong>
+            <ul>
+              <li>Chọn tài khoản, nhập số tiền và xác nhận.</li>
+            </ul>
+          </li>
+          <li><strong>Hồ sơ cá nhân:</strong>
+            <ul>
+              <li>Cập nhật thông tin cá nhân và mật khẩu.</li>
+            </ul>
+          </li>
+        </ol>
+        <h2>Câu hỏi thường gặp</h2>
+        <!-- 30 FAQs below -->
+        {% for i in range(1,31) %}
+          {% set q = '' %}
+          {% set a = '' %}
+          {% if i == 1 %}
+            {% set q = 'Làm sao để đăng ký tài khoản?' %}
+            {% set a = 'Vào trang Đăng ký, điền đầy đủ thông tin và nhấn "Đăng ký" để tạo tài khoản.' %}
+          {% elif i == 2 %}
+            {% set q = 'Làm sao để đăng nhập?' %}
+            {% set a = 'Vào trang Đăng nhập, nhập email và mật khẩu, sau đó nhấn "Đăng nhập".' %}
+          {% elif i == 3 %}
+            {% set q = 'Quên mật khẩu, phải làm sao?' %}
+            {% set a = 'Nhấn "Quên mật khẩu", nhập email để nhận hướng dẫn đặt lại mật khẩu.' %}
+          {% elif i == 4 %}
+            {% set q = 'Tại sao tôi không thể đăng ký?' %}
+            {% set a = 'Kiểm tra xem email đã được đăng ký chưa và đảm bảo điền đúng định dạng.' %}
+          {% elif i == 5 %}
+            {% set q = 'Làm sao để nạp tiền vào tài khoản?' %}
+            {% set a = 'Vào trang Nạp tiền, chọn tài khoản, nhập số tiền và xác nhận.' %}
+          {% elif i == 6 %}
+            {% set q = 'Tôi đã nạp tiền nhưng số dư không cập nhật?' %}
+            {% set a = 'Kiểm tra log giao dịch và thử tải lại trang. Nếu vẫn không đúng, liên hệ support.' %}
+          {% elif i == 7 %}
+            {% set q = 'Làm sao để rút tiền?' %}
+            {% set a = 'Vào trang Rút tiền, chọn tài khoản, nhập số tiền và xác nhận.' %}
+          {% elif i == 8 %}
+            {% set q = 'Tại sao lệnh rút bị từ chối?' %}
+            {% set a = 'Bạn cần đảm bảo số dư đủ để rút tiền.' %}
+          {% elif i == 9 %}
+            {% set q = 'Làm sao để đặt lệnh mua/bán?' %}
+            {% set a = 'Vào trang chi tiết cổ phiếu, chọn BUY/SELL, nhập giá và lượng, nhấn "Đặt lệnh".' %}
+          {% elif i == 10 %}
+            {% set q = 'Tại sao lệnh mua của tôi bị từ chối?' %}
+            {% set a = 'Kiểm tra số dư tài khoản phải lớn hơn giá * khối lượng.' %}
+          {% elif i == 11 %}
+            {% set q = 'Tại sao lệnh bán của tôi bị từ chối?' %}
+            {% set a = 'Bạn phải có đủ số cổ phiếu trong danh mục để bán.' %}
+          {% elif i == 12 %}
+            {% set q = 'Lệnh của tôi đang ở trạng thái gì?' %}
+            {% set a = 'Bạn có thể xem trạng thái lệnh trong trang Pending Orders.' %}
+          {% elif i == 13 %}
+            {% set q = 'Làm sao hủy lệnh đang chờ?' %}
+            {% set a = 'Vào trang Pending Orders, chọn lệnh và nhấn "Hủy lệnh".' %}
+          {% elif i == 14 %}
+            {% set q = 'Tôi thấy báo lỗi kết nối CSDL?' %}
+            {% set a = 'Kiểm tra kết nối mạng hoặc thử khởi động lại dịch vụ.' %}
+          {% elif i == 15 %}
+            {% set q = 'Làm sao để xem danh mục đầu tư?' %}
+            {% set a = 'Vào trang Watchlist để xem các cổ phiếu bạn đang nắm giữ.' %}
+          {% elif i == 16 %}
+            {% set q = 'Tại sao Watchlist trống?' %}
+            {% set a = 'Nếu chưa mua cổ phiếu, Watchlist sẽ không hiển thị gì.' %}
+          {% elif i == 17 %}
+            {% set q = 'Làm sao để xem lịch sử giao dịch?' %}
+            {% set a = 'Vào trang Transaction History để xem toàn bộ giao dịch.' %}
+          {% elif i == 18 %}
+            {% set q = 'Lịch sử giao dịch có lưu lại bao lâu?' %}
+            {% set a = 'Hiện tại lưu trữ toàn bộ lịch sử từ khi khởi tạo tài khoản.' %}
+          {% elif i == 19 %}
+            {% set q = 'Làm sao để xem giá cổ phiếu theo thời gian thực?' %}
+            {% set a = 'Truy cập trang Markets để xem giá mới nhất và khối lượng.' %}
+          {% elif i == 20 %}
+            {% set q = 'Có giới hạn số lượng cổ phiếu mua/bán không?' %}
+            {% set a = 'Không có giới hạn, nhưng số dư và số cổ phiếu phải đủ điều kiện.' %}
+          {% elif i == 21 %}
+            {% set q = 'Làm sao để đặt Take Profit/Stop Loss?' %}
+            {% set a = 'Tại form đặt lệnh, tích chọn TP/SL và nhập mức giá tương ứng.' %}
+          {% elif i == 22 %}
+            {% set q = 'Take Profit/Stop Loss hoạt động thế nào?' %}
+            {% set a = 'Hệ thống tự động khớp lệnh khi giá chạm ngưỡng TP hoặc SL.' %}
+          {% elif i == 23 %}
+            {% set q = 'Tôi có thể xem file báo cáo tài chính không?' %}
+            {% set a = 'Hiện tính năng này chưa hỗ trợ.' %}
+          {% elif i == 24 %}
+            {% set q = 'Có phí giao dịch không?' %}
+            {% set a = 'Các mức phí tuân theo biểu phí của sàn chứng khoán.' %}
+          {% elif i == 25 %}
+            {% set q = 'Tôi có thể giao dịch ký quỹ không?' %}
+            {% set a = 'Có, nếu tài khoản loại Margin, bạn có thể ký quỹ.' %}
+          {% elif i == 26 %}
+            {% set q = 'Làm sao để nâng cấp tài khoản sang Margin?' %}
+            {% set a = 'Liên hệ bộ phận hỗ trợ để được phê duyệt nâng cấp.' %}
+          {% elif i == 27 %}
+            {% set q = 'Tôi có thể thay đổi phương thức thanh toán không?' %}
+            {% set a = 'Vào trang Profile và chỉnh sửa mục Phương thức thanh toán.' %}
+          {% elif i == 28 %}
+            {% set q = 'Bảo mật tài khoản như thế nào?' %}
+            {% set a = 'Mật khẩu được mã hóa SHA-256, bạn nên đổi định kỳ và bảo mật thông tin.' %}
+          {% elif i == 29 %}
+            {% set q = 'Tôi muốn xóa tài khoản, có được không?' %}
+            {% set a = 'Liên hệ support để xử lý xóa tài khoản và dữ liệu.' %}
+          {% elif i == 30 %}
+            {% set q = 'Làm sao để liên hệ hỗ trợ?' %}
+            {% set a = 'Gửi email đến support@uitpinance.com hoặc gọi hotline 030041975.' %}
+          {% endif %}
+          <h3 style="margin-top:1rem;">{{ i }}. {{ q }}</h3>
+          <p>{{ a }}</p>
+        {% endfor %}
+        <p>Nếu vẫn còn thắc mắc, vui lòng liên hệ <a href="mailto:support@uitpinance.com">support@uitpinance.com</a>.</p>
+      </section>
+    </div>
+  </div>
+  <script>
+    function toggleProfileDropdown() {
+      document.getElementById('profileDropdown').classList.toggle('show');
+    }
+    window.onclick = function(event) {
+      if (!event.target.matches('.avatar')) {
+        document.querySelectorAll('.dropdown-content.show').forEach(c => c.classList.remove('show'));
+      }
+    };
+  </script>
+</body>
+</html>

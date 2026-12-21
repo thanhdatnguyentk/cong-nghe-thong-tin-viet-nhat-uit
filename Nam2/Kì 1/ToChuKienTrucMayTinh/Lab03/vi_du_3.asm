@@ -1,0 +1,3 @@
+.text
+	li $v0, 5 #load mã d?ch v? 5 vào thanh ghi $v0 ??c giá tr? int 
+	syscall # g?i d?ch v? ?ã ???c l?u trong thanh ghi $v0

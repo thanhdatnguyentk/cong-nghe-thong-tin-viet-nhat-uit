@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markets</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    .market-container {
+      padding-left: 0; /* Đẩy bảng sang trái */
+      margin-right: 15px;
+      width: 100%;
+    }
+    
+    .market-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      border: 1px solid #ddd; /* Thêm viền cho toàn bộ bảng */
+    }
+
+    .market-table th, .market-table td {
+      padding: 6px 4px;
+      text-align: right;
+      border: 1px solid #ddd; /* Thêm viền cho mỗi ô */
+    }
+
+    .market-table th {
+      background-color: #f5f5f5;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .market-table tbody tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .ticker-symbol {
+      text-align: left;
+      font-weight: 600;
+    }
+    
+    .ticker-symbol a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    
+    .ticker-symbol a:hover {
+      text-decoration: underline;
+    }
+
+    .positive {
+      color: #22AB94;
+    }
+
+    .negative {
+      color: #F23645;
+    }
+
+    .unchanged {
+      color: #FF9800;
+    }
+
+    .buy-price {
+      color: #22AB94;
+      font-weight: 600;
+    }
+
+    .sell-price {
+      color: #F23645;
+      font-weight: 600;
+    }
+
+    .group-header {
+      background-color: #e9ecef;
+      text-align: center;
+      font-weight: bold;
+      padding: 5px;
+    }
+
+    .ceiling {
+      color: #9C27B0;
+      font-weight: bold;
+    }
+
+    .floor {
+      color: #3F51B5;
+      font-weight: bold;
+    }
+
+    .format-number {
+      text-align: right;
+    }
+
+    .searchbox {
+      padding: 10px 10px; /* Giảm padding bên trái */
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .searchbox input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 1200px) {
+      .market-table td, .market-table th {
+        padding: 5px 3px;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .scrollable-container {
+        width: 100%;
+        overflow-x: auto;
+      }
+      
+      .market-table {
+        min-width: 1200px;
+      }
+    }
+
+    .accounts-table h2 {
+      margin-left: 0; /* Đẩy tiêu đề sang trái */
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">UIT Pinance</div>
+      <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('watchlist') }}">Watchlist</a>
+        <a href="{{ url_for('markets') }}" class="active">Markets</a>
+        <a href="{{ url_for('pending_orders')}}">Orders</a>     
+        <a href="{{ url_for('reports') }}">Reports</a>
+        <a href="{{ url_for('help_page')}}">Help</a>
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">Markets</div>
+        <div class="topbar-search">
+          <!-- Unified search: tìm theo ticker hoặc tên công ty -->
+          <form action="{{ url_for('company_search') }}" method="get" class="search-form">
+            <input
+              type="text"
+              name="query"
+              class="search-input"
+              placeholder="Nhập mã hoặc tên công ty..."
+              required
+            />
+           <button type="submit" class="search-button">🔍</button>
+          </form>
+        </div>
+
+        <div class="topbar-right">
+          <div class="profile-menu">
+            <img src="{{ url_for('static', filename='images/avatar.png') }}" alt="Avatar" class="avatar" onclick="toggleProfileDropdown()" />
+            <div id="profileDropdown" class="dropdown-content">
+              <div class="user-info">
+                <img src="{{ url_for('static', filename='images/avatar.png') }}" alt="Avatar" class="avatar-lg" />
+                <div>
+                  <p class="name">{{ user.first_name }} {{ user.last_name }}</p>
+                  <p class="email">{{ user_email }}</p>
+                </div>
+              </div>
+    
+              <a href="{{ url_for('edit_profile') }}">Chỉnh sửa hồ sơ</a>
+              <a href="{{ url_for('asset_distribution') }}">Phân bổ tài sản</a>
+              <a href="{{ url_for('transactions') }}">Lịch sử giao dịch</a>
+              <a href="{{ url_for('deposit') }}">Nạp tiền</a>
+              <a href="{{ url_for('withdraw') }}">Rút tiền</a>
+              <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="summary-cards">
+        <div class="card">
+          <h3>Tổng số cổ phiếu</h3>
+          <p>{{ market_data|length }}</p>
+        </div>
+        <div class="card">
+          <h3>Market Status</h3>
+          <p>Mở cửa</p>
+        </div>
+      </section>
+      
+      <!-- Search box for filtering the market table -->
+      <div class="searchbox">
+        <input type="text" id="marketSearch" onkeyup="filterMarketTable()" placeholder="Tìm mã cổ phiếu...">
+      </div>
+
+      <section class="accounts-table">
+        <h2>Bảng giá thị trường</h2>
+        <div class="market-container">
+          <div class="scrollable-container">
+            <table class="market-table" id="marketTable">
+              <thead>
+                <tr>
+                  <th rowspan="2">CK</th>
+                  <th rowspan="2">Trần</th>
+                  <th rowspan="2">Sàn</th>
+                  <th rowspan="2">TC</th>
+                  <th colspan="6" class="group-header">Bên mua</th>
+                  <th colspan="6" class="group-header">Bên bán</th>
+                  <th rowspan="2">Tổng KL</th>
+                  <th rowspan="2">Cao</th>
+                  <th rowspan="2">Thấp</th>
+                </tr>
+                <tr>
+                  <th class="buy-price">Giá 3</th>
+                  <th>KL 3</th>
+                  <th class="buy-price">Giá 2</th>
+                  <th>KL 2</th>
+                  <th class="buy-price">Giá 1</th>
+                  <th>KL 1</th>
+                  <th class="sell-price">Giá 1</th>
+                  <th>KL 1</th>
+                  <th class="sell-price">Giá 2</th>
+                  <th>KL 2</th>
+                  <th class="sell-price">Giá 3</th>
+                  <th>KL 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for stock in market_data %}
+                <tr>
+                  <!-- Mã cổ phiếu -->
+                  <td class="ticker-symbol">
+                    <a href="{{ url_for('order_entry', stock_id=stock.stock_id) }}">{{ stock.CK }}</a>
+                  </td>
+                  
+                  <!-- Giá trần -->
+                  <td class="ceiling">{{ "{:,.2f}".format(stock.Trần) if stock.Trần > 0 else 'N/A' }}</td>
+                  
+                  <!-- Giá sàn -->
+                  <td class="floor">{{ "{:,.2f}".format(stock.Sàn) if stock.Sàn > 0 else 'N/A' }}</td>
+                  
+                  <!-- Giá tham chiếu -->
+                  <td>{{ "{:,.2f}".format(stock.TC) if stock.TC > 0 else 'N/A' }}</td>
+                  
+                  <!-- Bên mua - 3 giá cao nhất (từ thấp đến cao) -->
+                  <td class="buy-price">{{ "{:,.2f}".format(stock['Giá 3 Mua']) if stock['Giá 3 Mua'] > 0 else '-' }}</td>
+                  <td>{{ "{:,}".format(stock['KL 3 Mua']|int) if stock['KL 3 Mua'] > 0 else '-' }}</td>
+                  
+                  <td class="buy-price">{{ "{:,.2f}".format(stock['Giá 2 Mua']) if stock['Giá 2 Mua'] > 0 else '-' }}</td>
+                  <td>{{ "{:,}".format(stock['KL 2 Mua']|int) if stock['KL 2 Mua'] > 0 else '-' }}</td>
+                  
+                  <td class="buy-price">{{ "{:,.2f}".format(stock['Giá 1 Mua']) if stock['Giá 1 Mua'] > 0 else '-' }}</td>
+                  <td>{{ "{:,}".format(stock['KL 1 Mua']|int) if stock['KL 1 Mua'] > 0 else '-' }}</td>
+                  
+                  <!-- Bên bán - 3 giá thấp nhất (từ thấp đến cao) -->
+                  <td class="sell-price">{{ "{:,.2f}".format(stock['Giá 1 Bán']) if stock['Giá 1 Bán'] > 0 else '-' }}</td>
+                  <td>{{ "{:,}".format(stock['KL 1 Bán']|int) if stock['KL 1 Bán'] > 0 else '-' }}</td>
+                  
+                  <td class="sell-price">{{ "{:,.2f}".format(stock['Giá 2 Bán']) if stock['Giá 2 Bán'] > 0 else '-' }}</td>
+                  <td>{{ "{:,}".format(stock['KL 2 Bán']|int) if stock['KL 2 Bán'] > 0 else '-' }}</td>
+                  
+                  <td class="sell-price">{{ "{:,.2f}".format(stock['Giá 3 Bán']) if stock['Giá 3 Bán'] > 0 else '-' }}</td>
+                  <td>{{ "{:,}".format(stock['KL 3 Bán']|int) if stock['KL 3 Bán'] > 0 else '-' }}</td>
+                  
+                  <!-- Tổng khối lượng -->
+                  <td class="format-number">{{ "{:,}".format(stock['Tổng KL']|int) if stock['Tổng KL'] > 0 else '0' }}</td>
+                  
+                  <!-- Giá cao nhất -->
+                  <td>{{ "{:,.2f}".format(stock.Cao) if stock.Cao > 0 else 'N/A' }}</td>
+                  
+                  <!-- Giá thấp nhất -->
+                  <td>{{ "{:,.2f}".format(stock.Thấp) if stock.Thấp > 0 else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  
+  <script>
+    function toggleProfileDropdown() {
+      document.getElementById('profileDropdown').classList.toggle('show');
+    }
+    
+    window.onclick = function(event) {
+      if (!event.target.matches('.avatar')) {
+        var dropdowns = document.getElementsByClassName('dropdown-content');
+        for (var i = 0; i < dropdowns.length; i++) {
+          var openDropdown = dropdowns[i];
+          if (openDropdown.classList.contains('show')) {
+            openDropdown.classList.remove('show');
+          }
+        }
+      }
+    }
+    
+    function filterMarketTable() {
+      // Lấy giá trị tìm kiếm
+      var input = document.getElementById("marketSearch");
+      var filter = input.value.toUpperCase();
+      var table = document.getElementById("marketTable");
+      var tr = table.getElementsByTagName("tr");
+      
+      // Lặp qua tất cả các hàng và ẩn những dòng không khớp với tìm kiếm
+      for (var i = 2; i < tr.length; i++) {  // Bắt đầu từ 2 vì có 2 hàng header
+        var td = tr[i].getElementsByTagName("td")[0]; // Cột mã cổ phiếu
+        if (td) {
+          var txtValue = td.textContent || td.innerText;
+          if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            tr[i].style.display = "";
+          } else {
+            tr[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

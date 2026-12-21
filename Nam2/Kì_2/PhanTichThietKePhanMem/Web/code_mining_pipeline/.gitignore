@@ -1,0 +1,63 @@
+# Python virtual environments
+venv/
+env/
+.env/
+.venv/
+nvenv/
+.nvenv
+code_mining_pipeline\nvenv
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# 
+# Data files
+*.zip
+*.csv
+*.xlsx
+*.json
+*.pkl
+*.db
+*.sqlite
+
+# Logs and temp files
+logs/
+*.log
+tmp/
+temp/
+
+# Model files (often large)
+*.h5
+*.model
+*.joblib
+*.pickle
+
+# Environment variables
+.env
+.env.local
+
+# User-specific files
+config.local.yaml
+settings.local.ini
+
+# Project specific directories
+data/raw_code/
+data/processed/
+results/
+output/
+data/

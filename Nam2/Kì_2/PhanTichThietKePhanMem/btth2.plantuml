@@ -1,0 +1,18 @@
+@startuml
+actor "Hệ thống giám sát" as GiamSat
+actor "Hệ thống hiển thị" as HienThi
+actor "Cảm biến đến" as CamBien
+actor "Đồng hồ" as DongHo
+
+rectangle "Hệ thống xe tự hành" {
+  usecase "Di chuyển phương tiện đến trạm" as UC1
+  usecase "Gửi trạng thái đến hệ thống hiển thị" as UC2
+}
+
+GiamSat --> UC1
+CamBien --> UC1
+UC1 --> GiamSat : Phản hồi trạng thái (đã bắt đầu / đã dừng)
+DongHo --> UC2
+UC2 --> HienThi
+
+@enduml

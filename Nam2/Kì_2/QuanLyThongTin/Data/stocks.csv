@@ -1,0 +1,7 @@
+stock_id,company_id,ticker_symbol,total_shares,outstanding_shares,status,issue_date
+1,1,FPT,1000000,900000,Listed,13/12/2006
+2,2,Vinfast,2000000,1800000,Listed,15/08/2023
+3,3,Apple,5000000,4800000,Listed,12/12/1980
+4,4,Microsoft,4500000,4300000,Listed,13/03/1986
+5,5,Google,6000000,5800000,Listed,19/08/2004
+6,6,Meta,5500000,5300000,Listed,18/05/2012

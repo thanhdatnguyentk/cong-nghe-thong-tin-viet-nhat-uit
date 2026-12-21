@@ -1,0 +1,48 @@
+@startuml
+
+actor Member as M
+actor Librarian as L
+actor System as S
+
+' Use Cases
+top to bottom direction
+usecase "Register for a membership card" as UC1
+usecase "Payment" as UC2
+usecase "With cash" as UC2a
+usecase "With eWallet" as UC2b
+usecase "Borrow book" as UC3
+usecase "Return book" as UC4
+usecase "Pre-register if book is not available" as UC5
+usecase "Restock book" as UC6
+usecase "Notify return timings via email" as UC7
+usecase "Notify return timings via phone message" as UC8
+usecase "Notify restock timings via email" as UC9
+usecase "Notify restock timings via phone message" as UC10
+usecase "Extend book loan" as UC11
+
+' Relationships
+M -- UC1
+M -- UC2
+M -- UC3
+M -- UC4
+M -- UC5
+
+L -- UC1
+L -- UC3
+L -- UC4
+L -- UC6
+
+S -- UC7
+S -- UC8
+S -- UC9
+S -- UC10
+
+UC2 --|> UC2a
+UC2 --|> UC2b
+
+UC3 .> UC11 : extends
+UC3 .> UC5 : includes
+UC5 .> UC9 : includes
+UC5 .> UC10 : includes
+
+@enduml

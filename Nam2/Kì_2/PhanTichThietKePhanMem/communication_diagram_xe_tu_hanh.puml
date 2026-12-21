@@ -1,0 +1,220 @@
+@startuml
+title Sequence Diagram - Di chuyển đến trạm Bước 1
+
+actor "Hệ thống giám sát" as MonitorSystem
+participant "Proxy Hệ thống giám sát" as ProxyMonitor
+participant "Bộ điều khiển" as Controller
+participant "Giao diện động cơ" as EngineInterface
+participant "Động cơ" as Engine
+participant "Tình trạng phương tiện" as VehicleStatus
+
+MonitorSystem -> ProxyMonitor : B1.1. Gửi lệnh Di chuyển
+ProxyMonitor -> Controller : B1.2. Gửi lệnh "Di chuyển đến trạm"
+Controller -> EngineInterface : B1.3. Gửi lệnh "Khởi động cơ"
+EngineInterface -> Engine : B1.4. Gửi lệnh "Khởi động động cơ"
+Engine -> EngineInterface : B1.5. Gửi thông báo xác nhận "Đã bắt đầu"
+EngineInterface -> Controller : B1.6. Gửi thông báo xe đã bắt đầu di chuyển
+Controller -> ProxyMonitor : B1.7. Gửi thông báo "Đã khởi hành"
+ProxyMonitor -> MonitorSystem : B1.8. Gửi thông báo "Đã khởi hành"
+
+@enduml
+
+
+@startuml
+title Sequence Diagram - Di chuyển đến trạm Bước 2
+
+actor "Giao diện Cảm biến đến" as SensorUI
+participant "Bộ điều khiển" as Controller
+participant "Tình trạng phương tiện" as VehicleStatus
+participant "Proxy Hệ thống giám sát" as ProxyMonitor
+participant "Hệ thống giám sát" as MonitorSystem
+
+SensorUI -> Controller : B2.1. Gửi thông báo "Đã đến trạm nhà máy"
+Controller -> VehicleStatus : B2.2. Gửi thông báo "Kiểm tra điểm đến"
+VehicleStatus -> Controller : B2.3. Gửi thông báo "Không phải điểm đến"
+Controller -> ProxyMonitor : B2.4. Gửi thông báo "Đã qua trạm"
+ProxyMonitor -> MonitorSystem : B2.5. Gửi thông báo "Đã qua trạm"
+
+@enduml
+
+@startuml
+title Sequence Diagram - Xe tự hành Bước 3
+
+actor "Giao diện Cảm biến đến" as SensorUI
+participant "Bộ điều khiển" as Controller
+participant "Tình trạng phương tiện" as VehicleStatus
+participant "Giao diện động cơ" as EngineInterface
+participant "Động cơ" as Engine
+participant "Giao diện cánh tay robot" as ArmInterface
+participant "Cánh tay robot" as Arm
+participant "Proxy Hệ thống giám sát" as ProxyMonitor
+participant "Hệ thống giám sát" as MonitorSystem
+
+SensorUI -> Controller : B3.1. Gửi thông báo "Đã đến trạm nhà máy"
+Controller -> VehicleStatus : B3.2. Gửi thông báo "Kiểm tra điểm đến"
+VehicleStatus -> Controller : B3.3. Gửi thông báo "Đây là trạm đích hãy xếp 1 thùng hàng"
+Controller -> EngineInterface : B3.4. Gửi lệnh "Dừng động cơ"
+EngineInterface -> Engine : B3.5. Gửi lệnh "Dừng động cơ"
+Engine -> EngineInterface : B3.6. Gửi thông báo xác nhận "Đã dừng"
+EngineInterface -> Controller : B3.7. Gửi thông báo "Đã dừng"
+Controller -> ArmInterface : B3.8. Gửi lệnh "Xếp hàng"
+ArmInterface -> Arm : B3.9. Gửi lệnh "Xếp hàng"
+Arm -> ArmInterface : B3.10. Gửi thông báo xác nhận "Đã hoàn thành xếp hàng"
+ArmInterface -> Controller : B3.11. Gửi thông báo "Đã xếp hàng"
+Controller -> ProxyMonitor : B3.12. Gửi thông báo "Đã xếp hàng"
+ProxyMonitor -> MonitorSystem : B3.13. Gửi thông báo "Đã xếp hàng"
+
+@enduml
+
+
+@startuml
+title Sequence Diagram - Gửi trạng thái phương tiện
+
+actor "Đồng hồ" as Clock
+participant "Bộ hẹn giờ" as Timer
+participant "Tình trạng phương tiện" as VehicleStatus
+participant "Proxy Hệ thống hiển thị" as ProxyDisplay
+participant "Hệ thống hiển thị" as DisplaySystem
+
+Clock -> Timer : Gửi thông báo "Đã đến thời gian gửi trạng thái phương tiện"
+Timer -> VehicleStatus : 1. Gửi thông báo "Trạng thái phương tiện"
+VehicleStatus -> Timer : 2. Gửi về trạng thái phương tiện
+Timer -> ProxyDisplay : 3. Gửi thông báo "Cập nhật trạng thái phương tiện"
+ProxyDisplay -> DisplaySystem : 4. Hiển thị trạng thái phương tiện
+
+@enduml
+
+@startuml
+title Sequence Diagram - Xem danh mục mặt hàng
+
+actor "Khách hàng" as Customer
+participant "Giao diện tương tác KH" as CustomerUI
+participant "Điều phối viên KH" as Coordinator
+participant "Dịch vụ danh mục mặt hàng" as ProductCatalogService
+
+Customer -> CustomerUI : B1. Yêu cầu xem danh mục mặt hàng
+CustomerUI -> Coordinator : B2. Khởi tạo và chuyển yêu cầu
+
+Coordinator -> ProductCatalogService : B3. Yêu cầu thông tin danh mục
+ProductCatalogService --> Coordinator : B4. Gửi thông tin danh mục
+
+Coordinator -> CustomerUI : B5. Chuyển tiếp thông tin danh mục
+CustomerUI -> Customer : B6. Hiển thị danh mục mặt hàng
+
+Customer -> CustomerUI : B7. Chọn danh mục mặt hàng
+CustomerUI -> Coordinator : B8. Chuyển yêu cầu lựa chọn danh mục
+
+Coordinator -> ProductCatalogService : B9. Yêu cầu lựa chọn danh mục
+ProductCatalogService --> Coordinator : B10. Gửi giá và số lượng hàng
+
+Coordinator -> CustomerUI : B11. Chuyển tiếp thông tin giá và số lượng
+CustomerUI -> Customer : B12. Hiển thị thông tin danh mục (giá + số lượng)
+
+@enduml
+
+
+@startuml
+title Sequence Diagram - Tạo đơn hàng
+
+actor "Khách hàng" as Customer
+participant "Giao diện tương tác KH" as CustomerUI
+participant "Điều phối viên KH" as Coordinator
+participant "Dịch vụ tài khoản" as AccountService
+participant "Dịch vụ thẻ tín dụng" as CreditService
+participant "Dịch vụ giao hàng" as DeliveryService
+participant "Dịch vụ email" as EmailService
+
+Customer -> CustomerUI : M1. Gửi yêu cầu đặt hàng
+CustomerUI -> Coordinator : M2. Gửi yêu cầu đặt hàng
+
+Coordinator -> AccountService : M3. Yêu cầu tài khoản
+AccountService --> Coordinator : M4. Trả thông tin tài khoản\n(thẻ tín dụng KH)
+
+Coordinator -> CreditService : M5. Gửi thông tin thẻ +\nYêu cầu ủy quyền tính phí
+CreditService --> Coordinator : M6. Phê duyệt ủy quyền
+
+Coordinator -> DeliveryService : M7. Gửi yêu cầu đặt hàng
+Coordinator -> DeliveryService : M8. (Tiếp tục gửi yêu cầu đặt hàng)
+
+Coordinator -> CustomerUI : M9. Gửi xác nhận đơn hàng
+Coordinator -> EmailService : M9a. Gửi email xác nhận đơn hàng
+
+CustomerUI -> Customer : M10. Xuất xác nhận đơn hàng
+
+@enduml
+
+@startuml
+title Sequence Diagram - Xử lý giao hàng
+
+actor "Nhà cung cấp" as Supplier
+participant "Giao diện tương tác NCC" as SupplierUI
+participant "Điều phối viên NCC" as SupplierCoordinator
+participant "Dịch vụ giao hàng" as DeliveryService
+participant "Dịch vụ kho hàng" as InventoryService
+
+Supplier -> SupplierUI : D1. Yêu cầu lệnh giao hàng mới
+SupplierUI -> SupplierCoordinator : D2. Gửi yêu cầu đến điều phối viên
+
+SupplierCoordinator -> DeliveryService : D3. Yêu cầu chọn lệnh giao hàng
+DeliveryService --> SupplierCoordinator : D4. Gửi lệnh giao hàng
+
+SupplierCoordinator -> InventoryService : D5. Yêu cầu kiểm tra hàng tồn kho
+InventoryService --> SupplierCoordinator : D6. Gửi thông tin mặt hàng
+
+SupplierCoordinator -> SupplierUI : D7. Gửi trạng thái đơn hàng
+SupplierUI -> Supplier : D8. Hiển thị thông tin giao hàng
+
+Supplier -> SupplierUI : D9. Yêu cầu chuẩn bị mặt hàng
+SupplierUI -> SupplierCoordinator : D10. Gửi yêu cầu dự trữ hàng
+
+SupplierCoordinator -> InventoryService : D11. Yêu cầu chuẩn bị hàng
+InventoryService --> SupplierCoordinator : D12. Xác nhận đã chuẩn bị hàng
+
+SupplierCoordinator -> SupplierUI : D13. Gửi trạng thái hàng tồn kho
+SupplierUI -> Supplier : D14. Hiển thị thông tin hàng tồn kho
+
+@enduml
+
+@startuml
+title Sequence Diagram - Xem báo động
+
+actor "Người vận hành giám sát" as Operator
+participant "Giao diện tương tác người vận hành" as OperatorUI
+participant "Dịch vụ báo động" as AlarmService
+
+Operator -> OperatorUI : S1. Yêu cầu xem báo động / đăng ký nhận thông báo
+OperatorUI -> AlarmService : S1.1. Gửi yêu cầu đến dịch vụ báo động
+AlarmService --> OperatorUI : S1.2. Gửi phản hồi (danh sách / xác nhận đăng ký)
+OperatorUI -> Operator : S1.3. Hiển thị thông tin báo động
+
+@enduml
+
+@startuml
+title Sequence Diagram - Xem dữ liệu giám sát
+
+actor "Người vận hành giám sát" as Operator
+participant "Giao diện tương tác người vận hành" as OperatorUI
+participant "Dịch vụ dữ liệu giám sát" as MonitoringDataService
+
+Operator -> OperatorUI : V1. Yêu cầu xem trạng thái giám sát
+OperatorUI -> MonitoringDataService : V1.1. Gửi yêu cầu dữ liệu giám sát
+MonitoringDataService --> OperatorUI : V1.2. Phản hồi dữ liệu trạng thái giám sát
+OperatorUI -> Operator : V1.3. Hiển thị thông tin trạng thái giám sát
+
+@enduml
+
+@startuml
+title Sequence Diagram - Tạo báo động
+
+participant "Cảm biến bên ngoài " as RemoteSensor
+participant "Thành phần cảm biến từ xa" as Sensor
+participant "Dịch vụ báo động" as AlarmService
+participant "Cửa sổ báo động" as AlarmWindow
+actor "Người vận hành giám sát" as Operator
+
+RemoteSensor -> Sensor : M1. Nhận đầu vào báo động từ cảm biến
+Sensor -> AlarmService : M2. Gửi báo động đến dịch vụ báo động
+AlarmService -> AlarmWindow : M3. Gửi thông báo multicast chứa báo động
+AlarmWindow -> Operator : M4. Hiển thị thông tin báo động cho người vận hành
+
+@enduml

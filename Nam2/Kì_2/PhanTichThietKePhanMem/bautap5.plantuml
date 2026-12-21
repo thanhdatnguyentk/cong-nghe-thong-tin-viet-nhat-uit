@@ -1,0 +1,19 @@
+@startuml
+
+
+[*] --> Available : Sách được thêm vào
+
+Available --> Borrowed : Mượn sách\n(Cập nhật trạng thái)
+Available --> Reserved : Đặt trước\n(Thông báo sách đã đặt)
+
+Reserved --> Borrowed : Mượn sách\n(Cập nhật trạng thái)
+Borrowed --> Available : Trả sách\n(Cập nhật trạng thái)
+Borrowed --> LostDamaged : Trả sách nhưng mất/hỏng\n(Xử lý phạt)
+
+Reserved --> LostDamaged : Sách bị mất/hỏng\n(Xử lý phạt)
+Available --> LostDamaged : Sách bị mất/hỏng\n(Xử lý phạt)
+
+LostDamaged --> [*] : Loại bỏ sách
+
+
+@enduml
